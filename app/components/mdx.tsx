@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { MDXRemote, type MDXRemoteProps } from 'next-mdx-remote/rsc';
 import type { ComponentPropsWithoutRef } from 'react';
+import { slugify } from '../lib/slugify';
 import { PaperCard } from './paper-card';
+import { SkillPhase, SkillStep, SkillWorkflow } from './skill-workflow';
 
 type HeadingProps = ComponentPropsWithoutRef<'h1'>;
 type ParagraphProps = ComponentPropsWithoutRef<'p'>;
@@ -9,15 +11,6 @@ type ListProps = ComponentPropsWithoutRef<'ol'>;
 type ListItemProps = ComponentPropsWithoutRef<'li'>;
 type AnchorProps = ComponentPropsWithoutRef<'a'>;
 type BlockquoteProps = ComponentPropsWithoutRef<'blockquote'>;
-
-function slugify(text: string): string {
-	return text
-		.toLowerCase()
-		.trim()
-		.replace(/[^\p{L}\p{N}\s-]/gu, '')
-		.replace(/[\s_-]+/g, '-')
-		.replace(/^-+|-+$/g, '');
-}
 
 export const components = {
 	h1: ({ children, ...props }: HeadingProps) => (
@@ -45,7 +38,7 @@ export const components = {
 		return (
 			<h3
 				id={id}
-				className='text-base md:text-2xl font-bold py-3 text-gray-900 dark:text-gray-100 scroll-mt-20'
+				className='text-base md:text-2xl font-bold py-3 text-gray-900 dark:text-gray-100 scroll-mt-28 md:scroll-mt-20'
 				{...props}
 			>
 				{children}
@@ -170,6 +163,9 @@ export const components = {
 		/>
 	),
 	PaperCard,
+	SkillWorkflow,
+	SkillPhase,
+	SkillStep,
 };
 
 export function CustomMDX(props: MDXRemoteProps) {

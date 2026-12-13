@@ -1,0 +1,214 @@
+---
+title: 'Matt Pocock 和土豆姐的 14 个 Skills，哪些值得我用在日常开发里？'
+publishedAt: '2026-12-13'
+summary: '从需求设计、计划实施到复盘审核，读 Matt Pocock 和 Lauren Tan 的 14 个 Skills，聊聊我会把哪些判断留给自己，哪些交给 AI 去验证，哪些写进代码。'
+draft: false
+tags: [AI, Agent, Skills, Tooling, Tech Blog]
+---
+
+用 AI 写代码时，我有两个看似矛盾的愿望。碰到没想清楚的需求，希望它多问我几句。等它真的开始逐条提问，我又希望它能自己查、自己试，少打断我。
+
+读 [Matt Pocock 的 Skills](https://github.com/mattpocock/skills) 和[土豆姐 Lauren Tan 的 pstack](https://github.com/cursor/plugins/tree/main/pstack) 时，我最先记下来的就是两条关于提问的指令。Matt 要求 Agent 自己查清事实。Lauren 要求 Agent 遇到可以用实验解决的分歧，先做原型。
+
+把这两条放在一起，我就知道以后该怎么分工了。<strong>能查到的事实让 AI 去查，能试出来的差异让 AI 去试，涉及目标和取舍的决定留给我。</strong>
+
+## 两个人怎么用 AI 推进开发
+
+Matt 在[工作流指南](https://www.aihero.dev/skills)里给出了一条从讨论到交付的主线。我很喜欢他对长任务的处理方式。会话随时可能结束，已经讨论清楚的决定却得保留下来。所以他会把术语、决策理由和待办任务分别放到下一位 Agent 找得到的地方。
+
+Lauren 在 [pstack 的说明](https://github.com/cursor/plugins/blob/main/pstack/README.md)里写道，她大多数时候从 `/poteto-mode` 开始。这个入口会识别任务，选择相应的工作流程，再按需调用其他 Skills。读她的源码时，我更关注每一步的触发条件。什么情况下该复现问题，什么时候该比较原型，交付前又该拿出什么证据？
+
+<figure className="my-6 grid overflow-hidden rounded-2xl border border-gray-200 md:grid-cols-2 dark:border-gray-800">
+  <img className="block h-auto w-full" src="/static/blog/matt-pocock-pstack/matt-workflow.svg" width="424" height="434" alt="Matt 先访谈，跨会话时写规格、拆任务，随后实现、审查和复盘。" />
+  <img className="block h-auto w-full" src="/static/blog/matt-pocock-pstack/lauren-workflow.svg" width="424" height="434" alt="Lauren 通过 poteto-mode 按任务选择复现缺陷、采集性能数据或对比原型，最后从真实入口验收。" />
+</figure>
+
+下面沿用技术爬爬虾[视频](https://www.bilibili.com/video/BV1vfyczoE7U/)里的分法，按需求设计、计划实施、复盘审核三个阶段看这 14 个 Skills。小节里的链接直达各自的 `SKILL.md`。
+
+## 需求设计
+
+我会先判断自己到底卡在哪里。目标没说清楚、缺少专业词汇、验收标准太模糊，这三种情况都容易让我产生「再把 Prompt 写长一点」的冲动。读完这六个 Skills，我发现它们各自需要的下一步差别很大。
+
+| 我现在的困惑 | 适合用的 Skill | 希望得到什么 |
+| --- | --- | --- |
+| AI 理解我的意图了吗？ | `in-your-own-words` | 一段能让我纠偏的复述 |
+| 我自己想清楚了吗？ | `grilling` | 需要我拍板的决定 |
+| 这个问题在业内叫什么？ | `reframe` | 可查证的概念和资料 |
+| 怎么判断结果好不好？ | `sharpen` | 带验证方法的请求 |
+| 换个会话还记得约定吗？ | `to-spec` | 一份规格说明书 |
+| 哪一部分可以先交付？ | `to-tickets` | 能独立验收的任务卡 |
+
+### /in-your-own-words 让理解偏差早点暴露
+
+Lauren 的 [in-your-own-words](https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md) 正文只有一句话。
+
+> Restate in your own words what you think the user's goals are and what problem they're trying to solve.
+
+我以前会把「你理解了吗」当成确认。这个问法给了 AI 一个太容易回答的问题。让它换一套措辞讲清楚我想达到什么目的、目前遇到了什么障碍，我才有机会看见它从我的话里推断出了什么。
+
+以后给了很长一段上下文，我会特别留意复述里<strong>多出来的内容</strong>。如果 AI 把我随口提到的一种做法当成硬性要求，这时纠正只要一句话。
+
+### /grilling 把提问的主动权交给 AI
+
+Matt 的 [grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md) 把需求访谈看成一棵决策树。上一轮的回答会改变下一轮还有哪些问题值得问。彼此独立的问题可以一起问，依赖前面答案的问题就先放一放。常见的 [grill-me](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) 也用到了这套方法。
+
+> Finding *facts* is your job, never the user's.
+
+我最想保留的是这句。AI 可以先查仓库，也可以带着建议来问我。它给出建议时，我会一起看建议依赖了哪些假设。很多时候，我对某条假设的异议，恰好能帮我说清楚真正的偏好。
+
+访谈也得有结束的时机。以后我会加一句，<strong>只追问会改变当前交付范围的问题，等我们能说清楚如何验收第一版，就停下来。</strong>
+
+### /reframe 借 AI 学会给问题命名
+
+Lauren 的 [reframe](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md) 先从原始描述和文件里找线索。遇到多种可能的解释，它要给出区分这些解释的信号，再去查真实项目或论文，确认别人确实这样使用这个词。它还会去相邻领域找类似问题，说明哪些经验能借用，类比又在哪里失效。
+
+对我来说，这个 Skill 最有价值的产出是下一轮可以自己搜索的关键词。一个陌生概念值不值得继续深挖，我会看它能否改变我接下来查的资料、提的问题或做的选择。
+
+### /sharpen 给任务补上判断依据
+
+Lauren 的 [sharpen](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md) 会先检查四件事。专业人士还会做哪一步？会从哪份原始材料入手？会用什么具体方法？最后一问尤其值得记住。
+
+> Say what, other than you or me, would show the result is right.
+
+它把这些答案写回请求里，到这里就停下。这个停顿让我有机会在投入时间之前，先判断验证方法靠不靠谱。
+
+我会把这招用在自己也很难判断答案质量的任务上。先让 AI 说清楚什么观察结果会推翻它的建议，再决定要不要让它继续。能通过小实验得到答案的选择，也可以直接交给它去试。
+
+### /to-spec 留住已经谈妥的决定
+
+Matt 的 [to-spec](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md) 里，Spec 指的是<strong>规格说明书</strong>。它把讨论过的需求、预期行为、技术约束和验收标准记下来。实施计划则关心先做哪一步、后做哪一步。开发过程中实现路径可以调整，回头检查成果时仍然需要一份稳定的约定。
+
+这个 Skill 把访谈和整理文档拆开了。我的体会是，AI 在整理时很容易把讨论过的选项顺手写成结论。以后审阅 Spec，我会优先核对其中的决定哪些是我确认过的，哪些还悬着。
+
+Matt 在[使用说明](https://www.aihero.dev/skills-to-spec)里也给了一个省事的判断。一次会话就能完成的改动，可以直接实现。需要跨会话交接时，再花时间把规格写清楚。
+
+### /to-tickets 让每次交付都能产生反馈
+
+Matt 在 [to-tickets](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md) 里用了一条很直接的拆分标准。
+
+> A completed slice is demoable or verifiable on its own.
+
+这就是垂直切片。每张任务卡只负责一个小行为，贯穿实现它所需的各层，列清前置依赖，做完就能单独检查。这样即使整个功能还没完成，我也有机会提前发现方向上的问题。
+
+以后我看 AI 拆出来的任务清单，会先读第一张卡，问一句「这张做完，我能看到什么变化？」如果得等所有卡做完才能回答，我会让它重新拆一次。
+
+## 计划实施
+
+这一阶段，Matt 和 Lauren 都很重视反馈。Matt 把反馈放在每一次小改动之后，Lauren 还要求 Agent 站到用户的位置，亲手把交付的东西用一遍。
+
+<figure className="my-6 grid overflow-hidden rounded-2xl border border-gray-200 md:grid-cols-2 dark:border-gray-800">
+  <img className="block h-auto w-full" src="/static/blog/matt-pocock-pstack/tdd.svg" width="424" height="398" alt="一次验证一个行为，确认测试失败的原因，做最小修改让测试通过，再重构并重跑测试。" />
+  <img className="block h-auto w-full" src="/static/blog/matt-pocock-pstack/verification.svg" width="424" height="398" alt="记录初始状态，沿用户路径操作，核对界面变化与副作用，保存证据。" />
+</figure>
+
+### /create-verification-skill 把验收方法也交给 AI
+
+Lauren 的 [create-verification-skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md) 会为当前项目生成一个专用的验证 Skill。它要弄清楚应用怎么启动、初始数据怎么准备、用户从哪里进入、做完操作后能观察到什么变化。写完还得照自己的说明实际跑通一次。
+
+这里最打动我的是对证据的要求。只看最后的状态，很难知道它是不是由刚才的操作产生的。把操作前的状态、触发动作和操作后的结果连起来，才能看出这条路径到底通不通。
+
+<strong>如果只选一个 Skill 带回长期维护的项目，我会优先选它。</strong> 每次交付都要人手动验收一遍的地方，最值得花时间教会 Agent 自己检查。
+
+### /tdd 先确认测试能发现问题
+
+Matt 的 [tdd](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md) 把测试驱动开发的循环缩到一个行为上。先看到测试因为预期中的原因失败，再写刚好能让它通过的代码，然后重构。完成这一轮，才进入下一个行为。
+
+AI 同时写实现和测试时，两边很容易共享同一个错误假设。先看失败能帮我判断测试究竟在检查什么。我会要求它从公开接口验证行为，并且交代第一次失败的原因。这样以后即使内部实现换了，测试仍然有机会继续发挥作用。
+
+### /handoff 想清楚下一位接手的人需要什么
+
+Matt 的 [handoff](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md) 会先看下一个会话准备做什么，再决定交接文档里要写哪些内容。已经在规格、提交和代码变更里记录过的东西，给出位置就够了。容易变化的状态则需要接手的人重新核实。
+
+我会把交接的篇幅留给最容易随会话消失的信息。哪些办法已经试过，为什么放弃，当时观察到了什么，还有哪条推测没验证。尤其是失败的尝试，光看最终代码往往完全看不出来。
+
+### /bro 在听懂之前先别点头
+
+Lauren 的 [bro](https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md) 很短，作用就是让 AI 用简洁的人话重讲上一条回复。
+
+我想在做技术选择之前多用几次。只要我还说不清接受这个建议会得到什么、又要付出什么代价，就值得让它换个说法。省下来的阅读时间可以用来追问真正影响决定的那一点。
+
+## 复盘审核
+
+这四个 Skills 让我重新考虑，纠正一次 AI 之后，经验应该留在哪里。
+
+| 观察到的现象 | Skill | 值得改进的地方 |
+| --- | --- | --- |
+| 一次任务里绕了很多路 | `retro` | 信息入口和反馈工具 |
+| 同一个错误反复出现 | `correct` | 代码约束与自动检查 |
+| 项目指令越来越长 | `no-prose` | 规则的有效性 |
+| 每次改动都要追很多文件 | `improve-codebase-architecture` | 模块的职责和接口 |
+
+### /retro 回看 AI 当时为什么会卡住
+
+Matt 的 [retro](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md) 从实际会话记录里找改进机会。Agent 在哪里反复搜索？哪次失败本来可以更早发现？现成的检查有没有真正跑起来？
+
+我会先找整段对话里自己介入最多的地方，回到 Agent 做决定的那个时刻，看它当时能拿到哪些信息。如果每次都需要我补同一段背景，就值得给这段信息安排一个稳定、容易找到的入口。
+
+### /correct 让重复的纠正逐渐消失
+
+读 Lauren 的 [correct](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md) 时，我一直在想，如果下一个 Agent 没看到我上次的提醒，它还会犯同样的错吗？Lauren 会把出现过两次的同类错误挑出来，先看能不能从架构上消除犯错的机会。视频里把这套思路画成了一座「信任倒金字塔」。
+
+<figure id="trust-pyramid" className="mx-auto my-6 aspect-[360/508] max-w-[440px] scroll-mt-28 overflow-hidden rounded-2xl border border-gray-200 max-[380px]:-mx-3 sm:aspect-[848/500] sm:max-w-none dark:border-gray-800">
+  <img className="block h-full w-full" src="/static/blog/matt-pocock-pstack/trust-pyramid.svg" alt="信任倒金字塔。从上往下，优先用架构隔离模块，再用类型排除无效状态，用 Lint 或 CI 拦截违规改动，用自动化测试验证行为，最后才把需要判断的规则写进文档。" />
+</figure>
+
+我最想学的是<strong>拿过去犯过的错，验证新加的检查</strong>。先确认那段有问题的代码会触发报错，再确认修正后的代码能通过。只看一次绿色的通过标记，我很难知道这条检查到底有没有用。
+
+以后想往 `AGENTS.md` 里加一句「记得……」时，我会先沿着这张图走一遍。工具能判断的，就让它在出错时告诉 AI 哪里错了、该怎么改。需要人做取舍的，再把判断依据写下来。
+
+### /no-prose 给写进上下文的每条规则算笔账
+
+[no-prose](https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md) 是 Lauren 这套 Skills 里我最想借鉴的一项。它逐条审视给 Agent 看的说明，找出哪些在重复代码、哪些可以由工具执行，剩下需要判断的部分再评估是否值得保留。
+
+她甚至为此设计了<strong>盲评消融实验</strong>。在相同任务下改变提供给 Agent 的指令，隐藏组别后比较交付结果。
+
+| 分组 | 提供给 Agent 的材料 |
+| --- | --- |
+| A | 当前的完整指令和 Skills |
+| B | 只保留项目领域知识 |
+| C | 最少的根目录指令 |
+
+原流程要求每组独立跑三次，提前定好评分和删减标准，还要查记录确认 Agent 实际读了哪些文件。对权限和操作边界的要求，得等真正有效的执行机制接手后再精简。
+
+我最想记住其中一个细节。<strong>一条指令写在仓库里，和 Agent 真正读过并因此改变行为，是两件需要分别验证的事。</strong> 以后评价自己写的 Skill，我会先想好该拿什么任务检验它。
+
+### /improve-codebase-architecture 从 AI 反复追踪的代码看架构
+
+Matt 的 [improve-codebase-architecture](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md) 会优先看近期频繁改动的区域，寻找能用小而稳定的接口封装复杂行为的地方。这类模块叫作深模块（deep module）。它先给出候选位置和改造前后的差异，供人判断哪一处值得动手。
+
+如果 Agent 每次改同一个行为，都要重新理解散落在好几个文件里的约定，我会把这当成一条架构线索。评估重构方案时，我最关心调用方以后能少知道哪些内部细节。这个问题也能帮我判断，新抽出来的一层到底减轻了谁的负担。
+
+## 以后我会怎么用 AI
+
+回到开头，什么时候该让 AI 停下提问，开始动手？我会请它先回答两个问题。<strong>做完以后，用户能看到什么变化？我们怎么验证这个变化？</strong> 如果它的答案和我想的一样，就可以写第一个测试了。
+
+我跟 Matt 学的是把讨论过的决定留给下一位接手的人，跟土豆姐学的是让 AI 拿出能证明结果的证据。把两人的做法放在一起，就有了这张图。每个阶段，我只挑能解决眼前问题的 Skill。
+
+<SkillWorkflow>
+  <SkillPhase phase="Plan" title="规划目标" question="怎样才算做对了？">
+    <SkillStep author="lauren" section="in-your-own-words 让理解偏差早点暴露">让 AI 复述目标</SkillStep>
+    <SkillStep author="matt" section="grilling 把提问的主动权交给 AI">追问关键取舍</SkillStep>
+    <SkillStep author="lauren" section="reframe 借 AI 学会给问题命名">找到专业术语</SkillStep>
+    <SkillStep author="lauren" section="sharpen 给任务补上判断依据">定下验收标准</SkillStep>
+  </SkillPhase>
+  <SkillPhase phase="Spec" title="写规格、拆任务" question="哪一步能单独交付？">
+    <SkillStep author="matt" section="to-spec 留住已经谈妥的决定">写下谈妥的决定</SkillStep>
+    <SkillStep author="matt" section="to-tickets 让每次交付都能产生反馈">拆出可验收的任务卡</SkillStep>
+  </SkillPhase>
+  <SkillPhase phase="Build" title="实施与验收" question="用户真能走通这条路吗？">
+    <SkillStep author="matt" section="tdd 先确认测试能发现问题">先让测试失败，再实现</SkillStep>
+    <SkillStep author="lauren" section="create-verification-skill 把验收方法也交给 AI">写下可复用的验收步骤</SkillStep>
+    <SkillStep author="lauren" section="bro 在听懂之前先别点头">听不懂时换个说法</SkillStep>
+    <SkillStep author="matt" section="handoff 想清楚下一位接手的人需要什么">换会话前交接</SkillStep>
+  </SkillPhase>
+  <SkillPhase phase="Retro" title="复盘与改进" question="哪次提醒可以省掉？">
+    <SkillStep author="matt" section="retro 回看 AI 当时为什么会卡住">找出反复卡住的步骤</SkillStep>
+    <SkillStep author="lauren" section="correct 让重复的纠正逐渐消失">让工具拦住旧错误</SkillStep>
+    <SkillStep author="lauren" section="no-prose 给写进上下文的每条规则算笔账">检验指令是否有用</SkillStep>
+    <SkillStep author="matt" section="improve-codebase-architecture 从 AI 反复追踪的代码看架构">检查模块边界</SkillStep>
+  </SkillPhase>
+</SkillWorkflow>
+
+一次会话能做完的小改动，我会从规划直接跳到实施。需要分几次交付时，再用 `to-spec` 记下约定，用 `to-tickets` 拆出能单独验收的任务。每完成一项，就让 AI 从用户的入口走一遍。哪一步没走通，就回到 `tdd`，先让测试复现它。
+
+等到下一次遇到同类任务，我才知道复盘有没有用。<strong>上次需要我开口提醒的地方，这次 AI 能自己发现并改好吗？</strong>

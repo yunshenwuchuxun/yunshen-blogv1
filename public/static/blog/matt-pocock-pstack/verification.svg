@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 398" role="img" aria-labelledby="title desc">
+  <title id="title">交付前的真实验收</title>
+  <desc id="desc">记录初始状态，沿用户路径操作，核实结果和副作用，保存可以重现的证据。</desc>
+  <style>
+    svg {
+      --paper: #fffbf6; --ink: #29201f; --sub: #665651; --line: #eaded3;
+      --accent: #b84720; --pale: #ffe0ca; --soft: #ffc39e; --white: #fff; --pass: #087862;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --paper: #211a18; --ink: #fff7f0; --sub: #d4bfb5; --line: #4d3e35;
+        --accent: #ffa178; --pale: #66321f; --soft: #98411f; --white: #2e211b; --pass: #6bdbbe;
+      }
+    }
+    text { font: 600 18px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: var(--ink) }
+    .heading { font-size: 22px; font-weight: 700 }
+    .note { font-size: 16px; font-weight: 400; fill: var(--sub) }
+    .cmd { font: 500 15px ui-monospace, Menlo, Consolas, monospace; fill: var(--accent) }
+    .drawing { stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; fill: none }
+  </style>
+  <defs>
+    <g id="window">
+      <rect width="86" height="55" rx="6" x="4" y="4" fill="var(--pale)" stroke="none"/>
+      <rect width="86" height="55" rx="6" fill="var(--white)"/>
+      <path d="M0 14h86"/>
+      <g fill="var(--accent)" stroke="none">
+        <circle cx="8" cy="7" r="1.7"/><circle cx="14" cy="7" r="1.7"/><circle cx="20" cy="7" r="1.7"/>
+      </g>
+      <path stroke="var(--soft)" stroke-width="3" d="M11 26h19M11 34h28M11 42h22"/>
+    </g>
+  </defs>
+  <path fill="var(--paper)" d="M0 0h424v398H0z"/>
+  <text class="heading" x="28" y="45">交付前的真实验收</text>
+  <text class="cmd" x="396" y="44" text-anchor="end">pstack</text>
+  <path d="M28 67h368" stroke="var(--line)"/>
+  <g class="drawing">
+    <path opacity=".7" d="M79 165v23m-5-5 5 5 5-5M79 267v23m-5-5 5 5 5-5"/>
+    <g transform="translate(35 98)">
+      <use href="#window"/>
+      <rect x="49" y="25" width="26" height="17" rx="3" fill="var(--pale)"/>
+      <path d="M57 33.5h10"/>
+    </g>
+    <g transform="translate(35 200)">
+      <use href="#window"/>
+      <rect x="49" y="25" width="26" height="17" rx="3" fill="var(--accent)"/>
+      <path d="M57 33.5h10" stroke="var(--white)"/>
+      <path d="m64 35 5 26 6-8 8 9 5-5-8-8 10-3Z" fill="var(--white)" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M60 17v4m-14-2 4 3m24-1 4-3"/>
+    </g>
+    <g transform="translate(35 302)">
+      <use href="#window"/>
+      <circle cx="63" cy="34" r="13" fill="var(--pass)" stroke="none"/>
+      <path d="m57 34 4 4 8-9" stroke="var(--paper)" stroke-width="2.5"/>
+    </g>
+  </g>
+  <g transform="translate(155)">
+    <text y="122">记录初始状态</text>
+    <text class="note" y="147">准备能重复使用的测试数据</text>
+    <text y="224">沿用户路径操作</text>
+    <text class="note" y="249">从实际入口触发行为</text>
+    <text y="326">核对结果，保存证据</text>
+    <text class="note" y="351">检查界面变化和实际副作用</text>
+  </g>
+</svg>

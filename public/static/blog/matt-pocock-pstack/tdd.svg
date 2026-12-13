@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 398" role="img" aria-labelledby="title desc">
+  <title id="title">开发中的测试循环</title>
+  <desc id="desc">一次只验证一个行为。确认测试失败的原因，最小修改让测试通过，然后重构并重跑测试。</desc>
+  <style>
+    svg {
+      --paper: #fafbfe; --ink: #172139; --sub: #495977; --line: #d7dfed;
+      --blue: #3659cd; --red: #c03849; --green: #087862;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --paper: #141925; --ink: #f5f7ff; --sub: #bbc6df; --line: #394259;
+        --blue: #98b4ff; --red: #ff8a95; --green: #6bdbbe;
+      }
+    }
+    text { font: 600 18px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: var(--ink) }
+    .heading { font-size: 22px; font-weight: 700 }
+    .note { font-size: 16px; font-weight: 400; fill: var(--sub) }
+    .cmd { font: 500 15px ui-monospace, Menlo, Consolas, monospace; fill: var(--blue) }
+    .node { stroke: var(--paper); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none }
+  </style>
+  <defs>
+    <g id="arc">
+      <path d="M26-84A88 88 0 0 1 86 19" fill="none" stroke="currentColor" stroke-width="15" stroke-opacity=".12"/>
+      <path d="M26-84A88 88 0 0 1 86 19" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="m77 13 7 13 12-9Z" fill="currentColor"/>
+    </g>
+  </defs>
+  <path fill="var(--paper)" d="M0 0h424v398H0z"/>
+  <text class="heading" x="28" y="45">开发时的测试循环</text>
+  <text class="cmd" x="396" y="44" text-anchor="end">/tdd</text>
+  <path d="M28 67h368" stroke="var(--line)"/>
+  <g text-anchor="middle">
+    <text x="212" y="100" style="fill:var(--red)">测试失败</text>
+    <text x="212" y="123" class="note">核对失败原因</text>
+    <g transform="translate(212 242)">
+      <use href="#arc" color="var(--red)"/>
+      <use href="#arc" color="var(--green)" transform="rotate(120)"/>
+      <use href="#arc" color="var(--blue)" transform="rotate(240)"/>
+      <circle cy="-88" r="19" fill="var(--red)"/>
+      <path class="node" d="m-6-94 12 12m0-12-12 12"/>
+      <circle cx="76" cy="44" r="19" fill="var(--green)"/>
+      <path class="node" d="m68 44 6 6 11-12"/>
+      <circle cx="-76" cy="44" r="19" fill="var(--blue)"/>
+      <path class="node" d="M-85 40h16l-4-4m6 12h-16l4 4"/>
+      <text y="-5" class="note">一次只验证</text>
+      <text y="21" style="font-size:21px">一个行为</text>
+    </g>
+    <text x="104" y="338" style="fill:var(--blue)">重构代码</text>
+    <text x="104" y="364" class="note">重跑测试，保持通过</text>
+    <text x="320" y="338" style="fill:var(--green)">测试通过</text>
+    <text x="320" y="364" class="note">只做必要的修改</text>
+  </g>
+</svg>

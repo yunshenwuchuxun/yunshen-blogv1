@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 434" role="img" aria-labelledby="title desc">
+  <title id="title">Matt Pocock 的开发流程</title>
+  <desc id="desc">从访谈开始，跨会话时写规格和拆任务，再实现、审查和复盘。</desc>
+  <style>
+    svg {
+      --paper: #fafbfe; --ink: #172139; --sub: #495977; --line: #d7dfed;
+      --accent: #3659cd; --pale: #dce6ff; --tint: #f1f5ff; --white: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --paper: #141925; --ink: #f5f7ff; --sub: #bbc6df; --line: #394259;
+        --accent: #98b4ff; --pale: #364e89; --tint: #233153; --white: #1b243a;
+      }
+    }
+    text { font: 600 18px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: var(--ink) }
+    .name { font-size: 27px; font-weight: 700; letter-spacing: -.7px }
+    .note { font-weight: 400; font-size: 16px; fill: var(--sub) }
+    .cmd { font: 500 15px ui-monospace, Menlo, Consolas, monospace; fill: var(--accent) }
+    .drawing { stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; fill: none }
+  </style>
+  <defs>
+    <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="var(--accent)" opacity=".28"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="edge"><rect x="218" width="206" height="105" fill="url(#fade)"/></mask>
+  </defs>
+  <path fill="var(--paper)" d="M0 0h424v434H0z"/>
+  <path d="M218 0h206v105H218Z" fill="url(#dots)" mask="url(#edge)"/>
+  <text x="28" y="46" class="name">Matt Pocock</text>
+  <text x="29" y="78" class="note">让下一次会话接得上这次的决定</text>
+  <g class="drawing" transform="translate(354 53)">
+    <path fill="var(--pale)" d="m-37 13 32-17 42 19L5 33Z"/>
+    <path fill="var(--tint)" d="m-37 1 32-17 42 19L5 21Z"/>
+    <path fill="var(--white)" d="m-37-11 32-17L37-9 5 9Z"/>
+    <path stroke-width="2.7" d="m-19-11 14-7m-6 11 14-7m-6 11 8-4"/>
+    <path d="M-43-23v-10m-5 5h10M42 23v7m-3.5-3.5h7"/>
+  </g>
+  <path d="M28 105h368" stroke="var(--line)"/>
+  <g class="drawing">
+    <path d="M51 153V375" opacity=".5"/>
+    <path d="m47 190 4 4 4-4m-8 74 4 4 4-4m-8 74 4 4 4-4"/>
+    <g transform="translate(51 155)">
+      <circle r="22" fill="var(--pale)" stroke="none"/>
+      <path fill="var(--white)" d="M-8-10H8a4 4 0 0 1 4 4V3a4 4 0 0 1-4 4H0l-6 5V7h-2a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4Z"/>
+      <path d="M-6-4H6M-6 1H2"/>
+    </g>
+    <g transform="translate(51 229)">
+      <circle r="22" fill="var(--pale)" stroke="none"/>
+      <rect x="-10" y="-12" width="16" height="21" rx="2" fill="var(--white)"/>
+      <path d="M-5-6H2M-5-1h4"/>
+      <path fill="var(--tint)" d="M-1 3H12V5a2 2 0 0 0 0 4v2H-1V9a2 2 0 0 0 0-4Z"/>
+      <path d="M7 4v1m0 4v1"/>
+    </g>
+    <g transform="translate(51 303)">
+      <circle r="22" fill="var(--pale)" stroke="none"/>
+      <path d="m-7-7-7 7 7 7M7-7l7 7-7 7M3-11-3 11" stroke-width="2.4"/>
+    </g>
+    <g transform="translate(51 377)">
+      <circle r="22" fill="var(--accent)" stroke="none"/>
+      <path d="M-10-2a10 10 0 1 1 1.5 7M-11-9l1 7 6-2M0-5v6l4 2" stroke="var(--paper)" stroke-width="2.1"/>
+    </g>
+  </g>
+  <g transform="translate(91)">
+    <text y="151">通过访谈明确目标</text>
+    <text y="174" class="cmd">/grilling</text>
+    <text y="225">跨会话时，写规格、拆任务</text>
+    <text y="248" class="cmd">/to-spec → /to-tickets</text>
+    <text y="299">实现功能，对照约定审查</text>
+    <text y="322" class="cmd">/implement → /code-review</text>
+    <text y="373">复盘这次开发的困难</text>
+    <text y="396" class="cmd">/retro</text>
+  </g>
+</svg>

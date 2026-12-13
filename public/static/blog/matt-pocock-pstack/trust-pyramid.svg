@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">信任倒金字塔</title>
+  <desc id="desc">沿倒金字塔从上往下，依次考虑架构约束、类型约束、自动化检查、自动化测试和文档规则。优先选择能阻止同类错误再次发生的最高一层。</desc>
+  <style>
+    :root {
+      --paper: #fffbf6; --ink: #29201f; --sub: #69554d; --line: #eaded3;
+      --accent: #b84720; --guide: #d69372; --dot: #eac9b0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #211a18; --ink: #fff7f0; --sub: #d4bfb5; --line: #4d3e35;
+        --accent: #ffa178; --guide: #ac7157; --dot: #69432e;
+      }
+    }
+    text { font: 500 18px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: var(--ink) }
+    .heading { font-size: 26px; font-weight: 700 }
+    .subtitle { font-size: 17px; font-weight: 400; fill: var(--sub) }
+    .cmd, .num { font: 600 16px ui-monospace, Menlo, Consolas, monospace }
+    .cmd { text-anchor: end; fill: var(--accent) }
+    .tier { fill: currentColor; text-anchor: middle; font-size: 21px; font-weight: 700 }
+    .num { font-size: 17px; font-weight: 500 }
+    .light { color: #fffaf3 }
+    .dark { color: #492411 }
+    .icons { stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .compact { display: none }
+    @media (max-aspect-ratio: 1/1) {
+      .wide { display: none }
+      .compact { display: inline }
+      .heading { font-size: 23px }
+      .subtitle { font-size: 16px }
+      .tier { font-size: 20px }
+      .caption { fill: currentColor; text-anchor: middle; font-size: 16px; font-weight: 400 }
+    }
+  </style>
+  <defs>
+    <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1.2" fill="var(--dot)"/>
+    </pattern>
+    <linearGradient id="fade" x2="1" y2="0">
+      <stop stop-color="#fff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="corner"><path d="M0 180 168 500H0Z" fill="url(#fade)"/></mask>
+    <g id="heading">
+      <text class="heading">信任倒金字塔</text>
+      <text class="subtitle" y="31">从上往下，优先选择能拦住错误的最高一层</text>
+    </g>
+    <text id="command" class="cmd">/correct</text>
+    <text id="architecture" class="tier"><tspan class="num">01</tspan><tspan dx="11">架构约束</tspan></text>
+    <text id="types" class="tier"><tspan class="num">02</tspan><tspan dx="11">类型约束</tspan></text>
+    <text id="checks" class="tier"><tspan class="num">03</tspan><tspan dx="11">自动化检查</tspan></text>
+    <text id="tests" class="tier"><tspan class="num">04</tspan><tspan dx="11">自动化测试</tspan></text>
+    <text id="docs" class="tier"><tspan class="num">05</tspan><tspan dx="11">文档规则</tspan></text>
+  </defs>
+
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <svg class="wide" viewBox="0 0 848 500">
+    <path d="M0 0H848V500H0Z" fill="url(#grid)" mask="url(#corner)"/>
+    <use href="#heading" x="32" y="42"/>
+    <use href="#command" x="816" y="40"/>
+    <path d="M32 93H816" stroke="var(--line)"/>
+
+    <g id="bands">
+      <path fill="#ad3918" d="M35 114H465Q473 114 470 121L447 172Q445 176 440 176H60Q55 176 53 172L30 121Q27 114 35 114Z"/>
+      <path fill="#c34917" d="M68 188H432Q440 188 437 195L414 246Q412 250 407 250H93Q88 250 86 246L63 195Q60 188 68 188Z"/>
+      <path fill="#ff9a60" d="M101 262H399Q407 262 404 269L381 320Q379 324 374 324H126Q121 324 119 320L96 269Q93 262 101 262Z"/>
+      <path fill="#ffbd88" d="M134 336H366Q374 336 371 343L348 394Q346 398 341 398H159Q154 398 152 394L129 343Q126 336 134 336Z"/>
+      <path fill="#ffdfbc" d="M167 410H333Q341 410 338 417L315 468Q313 472 308 472H192Q187 472 185 468L162 417Q159 410 167 410Z"/>
+    </g>
+    <g transform="translate(250 0)">
+      <use href="#architecture" class="light" y="152"/>
+      <use href="#types" class="light" y="226"/>
+      <use href="#checks" class="dark" y="300"/>
+      <use href="#tests" class="dark" y="374"/>
+      <use href="#docs" class="dark" y="448"/>
+    </g>
+
+    <path d="M471 145H510M438 219H510M405 293H510M372 367H510M339 441H510" stroke="var(--guide)" stroke-width="1.4" stroke-dasharray="3 4"/>
+    <g fill="var(--guide)">
+      <circle cx="510" cy="145" r="3"/><circle cx="510" cy="219" r="3"/>
+      <circle cx="510" cy="293" r="3"/><circle cx="510" cy="367" r="3"/>
+      <circle cx="510" cy="441" r="3"/>
+    </g>
+    <g class="icons" transform="translate(548 0)">
+      <g transform="translate(0 145)">
+        <path d="m0-13 14 7-14 7-14-7ZM-14 0l14 7 14-7M-14 6l14 7 14-7"/>
+      </g>
+      <g transform="translate(0 219)">
+        <path d="m-9-7-6 7 6 7M9-7l6 7-6 7M3-11l-6 22"/>
+      </g>
+      <g transform="translate(0 293)">
+        <rect x="-14" y="-11" width="28" height="22" rx="4"/>
+        <path d="M-14-4h28m-23-3.5h.2m4 0h.2M-5 3l3 3 7-7"/>
+      </g>
+      <g transform="translate(0 367)">
+        <path d="M-6-13H6M-4-13v9L-12 9Q-14 13-9 13H9Q14 13 12 9L4-4v-9M-8 3Q-4 1 0 3T8 3M-3 8h.4M3 7h.4"/>
+      </g>
+      <g transform="translate(0 441)">
+        <path d="M-8-13H3l7 7v16q0 3-3 3H-8q-3 0-3-3v-20q0-3 3-3ZM3-13v7h7M-5 0H4M-5 6H2"/>
+      </g>
+    </g>
+    <g transform="translate(580 0)">
+      <text y="151">划清模块边界，阻止越界调用</text>
+      <text y="225">让无效状态无法通过类型检查</text>
+      <text y="299">用 Lint 或 CI 拦截违规改动</text>
+      <text y="373">用测试验证行为是否符合预期</text>
+      <text y="447">只写需要人来判断的规则</text>
+    </g>
+  </svg>
+
+  <svg class="compact" viewBox="0 0 360 508">
+    <use href="#heading" x="19" y="36"/>
+    <use href="#command" x="341" y="35"/>
+    <g class="light">
+      <path fill="#ad3918" d="M21 90H339Q347 90 345 98L330 157Q329 162 324 162H36Q31 162 30 157L15 98Q13 90 21 90Z"/>
+      <use href="#architecture" x="180" y="121"/>
+      <text class="caption" x="180" y="146">划清模块边界，阻止越界调用</text>
+      <path fill="#c34917" d="M41 172H319Q327 172 325 180L310 239Q309 244 304 244H56Q51 244 50 239L35 180Q33 172 41 172Z"/>
+      <use href="#types" x="180" y="203"/>
+      <text class="caption" x="180" y="228">让无效状态无法通过类型检查</text>
+    </g>
+    <g class="dark">
+      <path fill="#ff9a60" d="M61 254H299Q307 254 305 262L290 321Q289 326 284 326H76Q71 326 70 321L55 262Q53 254 61 254Z"/>
+      <use href="#checks" x="180" y="285"/>
+      <text class="caption" x="180" y="310">用 Lint 或 CI 拦截违规改动</text>
+      <path fill="#ffbd88" d="M81 336H279Q287 336 285 344L270 403Q269 408 264 408H96Q91 408 90 403L75 344Q73 336 81 336Z"/>
+      <use href="#tests" x="180" y="367"/>
+      <text class="caption" x="180" y="392">验证行为是否符合预期</text>
+      <path fill="#ffdfbc" d="M101 418H259Q267 418 265 426L250 485Q249 490 244 490H116Q111 490 110 485L95 426Q93 418 101 418Z"/>
+      <use href="#docs" x="180" y="449"/>
+      <text class="caption" x="180" y="474">写下判断依据</text>
+    </g>
+  </svg>
+</svg>

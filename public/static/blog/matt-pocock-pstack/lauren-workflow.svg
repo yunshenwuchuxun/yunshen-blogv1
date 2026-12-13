@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 434" role="img" aria-labelledby="title desc">
+  <title id="title">Lauren Tan 如何选择工作流程</title>
+  <desc id="desc">从 poteto-mode 开始，根据任务复现缺陷、采集数据或比较原型，在真实环境里验证并保留证据。</desc>
+  <style>
+    svg {
+      --paper: #fffbf6; --ink: #29201f; --sub: #665651; --line: #eaded3;
+      --accent: #b84720; --pale: #ffe0ca; --tint: #fff1e3; --white: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --paper: #211a18; --ink: #fff7f0; --sub: #d4bfb5; --line: #4d3e35;
+        --accent: #ffa178; --pale: #66321f; --tint: #402920; --white: #2e211b;
+      }
+    }
+    text { font: 600 18px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: var(--ink) }
+    .name { font-size: 27px; font-weight: 700; letter-spacing: -.7px }
+    .note { font-weight: 400; font-size: 16px; fill: var(--sub) }
+    .cmd { font: 600 17px ui-monospace, Menlo, Consolas, monospace; fill: var(--accent) }
+    .drawing { stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; fill: none }
+  </style>
+  <defs>
+    <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="var(--accent)" opacity=".32"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="edge"><rect x="218" width="206" height="105" fill="url(#fade)"/></mask>
+    <g id="tile">
+      <path fill="var(--pale)" d="m-15 0 15-8 15 8v6L0 14l-15-8Z"/>
+      <path fill="var(--white)" d="m-15 0 15-8 15 8-15 8Z"/>
+      <path d="M0 8v6"/>
+    </g>
+  </defs>
+  <path fill="var(--paper)" d="M0 0h424v434H0z"/>
+  <path d="M218 0h206v105H218Z" fill="url(#dots)" mask="url(#edge)"/>
+  <text x="28" y="46" class="name">Lauren Tan</text>
+  <text x="29" y="78" class="note">根据任务选择合适的工作流程</text>
+  <g class="drawing" transform="translate(352 50)">
+    <path d="M0-18V4L-29 19M0 4l29 15M0 4v19"/>
+    <use href="#tile" y="-21"/>
+    <use href="#tile" x="-29" y="16"/>
+    <use href="#tile" x="29" y="16"/>
+    <use href="#tile" y="27"/>
+    <path d="m0-24 6 3-6 3-6-3Z" fill="var(--accent)"/>
+    <path d="M-35-16v10m-5-5h10M33-26v7m-3.5-3.5h7"/>
+  </g>
+  <path d="M28 105h368" stroke="var(--line)"/>
+  <g text-anchor="middle">
+    <text x="212" y="141" class="cmd">/poteto-mode</text>
+    <text x="212" y="166" class="note">复述目标，判断任务类型</text>
+    <g class="drawing">
+      <path d="M212 180v26M212 180c0 21-132-1-132 26M212 180c0 21 132-1 132 26" opacity=".7"/>
+      <circle cx="212" cy="180" r="3.3" fill="var(--accent)"/>
+      <g transform="translate(80 233)">
+        <circle r="22" fill="var(--pale)" stroke="none"/>
+        <path d="M-7-3a7 7 0 0 1 14 0v7a7 7 0 0 1-14 0ZM-7-2H7M0-2v13M-3-9l-3-4M3-9l3-4M-7-3l-5-4M7-3l5-4M-7 2h-6M7 2h6M-7 6l-5 4M7 6l5 4"/>
+      </g>
+      <g transform="translate(212 233)">
+        <circle r="22" fill="var(--pale)" stroke="none"/>
+        <path d="M-12 6a13 13 0 1 1 24 0M-9 8h18M0-8v3M-8-5l2 2M8-5l-8 8" stroke-width="2.1"/>
+        <circle cy="3" r="2" fill="var(--accent)"/>
+      </g>
+      <g transform="translate(344 233)">
+        <circle r="22" fill="var(--pale)" stroke="none"/>
+        <rect x="-12" y="-10" width="15" height="16" rx="2" fill="var(--white)"/>
+        <path d="M-12-5H3"/>
+        <rect x="-3" y="-5" width="15" height="16" rx="2" fill="var(--white)"/>
+        <path d="M-3 0H12M1 5h6"/>
+      </g>
+      <path d="M80 318c0 20 132 0 132 24M344 318c0 20-132 0-132 24M212 318v24" opacity=".7"/>
+      <path d="m207 339 5 5 5-5"/>
+    </g>
+    <text x="80" y="280">修复缺陷</text>
+    <text x="80" y="304" class="note">先复现问题</text>
+    <text x="212" y="280">性能优化</text>
+    <text x="212" y="304" class="note">采集运行数据</text>
+    <text x="344" y="280">方案待定</text>
+    <text x="344" y="304" class="note">对比原型</text>
+    <text x="212" y="375">从真实入口验收</text>
+    <text x="212" y="400" class="note">记录操作过程和结果</text>
+  </g>
+</svg>
