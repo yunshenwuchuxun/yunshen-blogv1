@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 606" width="720" height="606" role="img" aria-labelledby="title desc">
+	<title id="title">Adapter 和 LoRA 的分支从哪里开始？</title>
+	<desc id="desc">Adapter 先计算 W₀x，再对结果做非线性残差修正。LoRA 让输入 x 同时经过 W₀ 和低秩分支，两个结果相加。</desc>
+	<defs>
+		<style>
+			text { font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 23px; text-anchor: middle; fill: #dce9f1; font-weight: 500 }
+			.name { font-size: 34px; font-weight: 700 }
+			.teal { fill: #70e2c8 }
+			.gold { fill: #ffce83 }
+			.var { font: italic 28px Georgia, serif; fill: #f7fcff }
+			.block { font-size: 25px; fill: #102431; font-weight: 600 }
+			.flow { stroke: #aac0ce; stroke-width: 2.6; fill: none; marker-end: url(#arrow) }
+		</style>
+		<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#aac0ce"/></marker>
+		<g id="weight">
+			<rect x="-59" y="-25" width="118" height="50" rx="9" fill="#30475a" stroke="#88a1b6" stroke-width="1.5"/>
+			<text class="var" y="9">W₀</text>
+		</g>
+		<g id="sum">
+			<circle r="18" fill="none" stroke="#e4f0f5" stroke-width="2"/>
+			<path d="M-9 0 H9 M0 -9 V9" stroke="#e4f0f5" stroke-width="3"/>
+			<path class="flow" d="M0 18V50"/>
+		</g>
+	</defs>
+	<rect width="720" height="606" fill="#0e2131"/>
+	<path d="M360 36V570" stroke="#345064" stroke-width="1.5"/>
+	<text class="name teal" x="180" y="55">Adapter</text>
+	<text x="180" y="96">先做投影，再修正输出</text>
+	<text class="var" x="176" y="140">x</text>
+	<path class="flow" d="M176 151 V172"/>
+	<use href="#weight" x="176" y="200"/>
+	<path d="M176 225V259" stroke="#aac0ce" stroke-width="2.6"/>
+	<text class="var" x="202" y="254">z</text>
+	<circle cx="176" cy="259" r="5" fill="#70e2c8"/>
+	<path class="flow" d="M176 259 H94 Q80 259 80 273 V456 Q80 470 94 470 H155"/>
+	<path class="flow" d="M176 259 H241 Q255 259 255 273 V288"/>
+	<rect class="teal" x="187" y="291" width="136" height="50" rx="9"/>
+	<text class="block" x="255" y="324">降维 D</text>
+	<path class="flow" d="M255 341V370"/>
+	<rect class="teal" x="187" y="373" width="136" height="50" rx="9"/>
+	<text class="block" x="255" y="406">升维 U</text>
+	<path class="flow" d="M255 423 V456 Q255 470 241 470H197"/>
+	<text x="231" y="364" style="text-anchor:end" class="teal">非线性 σ</text>
+	<use href="#sum" x="176" y="470"/>
+	<text class="var" x="176" y="563">z + Uσ(Dz)</text>
+	<text class="name gold" x="540" y="55">LoRA</text>
+	<text x="540" y="96">两条支路共用输入</text>
+	<text class="var" x="540" y="140">x</text>
+	<circle cx="540" cy="160" r="5" fill="#ffce83"/>
+	<path class="flow" d="M540 160 H463 Q449 160 449 174 V282"/>
+	<path class="flow" d="M540 160 H607 Q621 160 621 174 V209"/>
+	<use href="#weight" x="449" y="310"/>
+	<path class="flow" d="M449 335 V456 Q449 470 463 470H519"/>
+	<rect class="gold" x="553" y="212" width="136" height="50" rx="9"/>
+	<text class="block" x="621" y="245">降维 A</text>
+	<path class="flow" d="M621 262V338"/>
+	<rect class="gold" x="553" y="341" width="136" height="50" rx="9"/>
+	<text class="block" x="621" y="374">升维 B</text>
+	<path class="flow" d="M621 391 V456 Q621 470 607 470H561"/>
+	<text class="gold" x="568" y="430">× s</text>
+	<use href="#sum" x="540" y="470"/>
+	<text class="var" x="540" y="563">W₀x + sBAx</text>
+</svg>

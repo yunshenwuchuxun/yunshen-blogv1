@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" width="720" height="464" role="img" aria-labelledby="title desc">
+	<title id="title">九套任务参数的总量与 GLUE 得分</title>
+	<desc id="desc">全量微调保存九倍参数，得 80.4 分。按任务选宽度保存 1.3 倍，得 80.0 分。固定 64 保存 1.2 倍，得 79.6 分。</desc>
+	<defs>
+		<style>
+			text { font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #172f41; font-size: 25px; font-weight: 500; font-variant-numeric: tabular-nums }
+			.title { font-size: 29px; font-weight: 700 }
+			.sub { fill: #4d6374; font-size: 21px }
+			.num { font-weight: 700; font-size: 27px; text-anchor: end }
+			.ink { fill: #526a80 }
+			.a { fill: #08796b }
+			.b { fill: #166d9c }
+		</style>
+	</defs>
+	<rect width="720" height="464" fill="#fbfcfe"/>
+	<text x="32" y="52" class="title">存下 9 套任务参数，要多大空间？</text>
+	<text x="33" y="92" class="sub">BERT-large　 /　 1× 代表一份预训练模型的参数量</text>
+	<g class="sub" text-anchor="end">
+		<text x="398" y="152" class="sub">每任务训练</text>
+		<text x="548" y="152" class="sub">总参数量</text>
+		<text x="683" y="152" class="sub">GLUE</text>
+	</g>
+	<path d="M32 168H688" stroke="#d3e0e6" stroke-width="2"/>
+	<g>
+		<text x="32" y="211">全量微调</text>
+		<text x="398" y="211" class="num">100%</text>
+		<text x="548" y="211" class="num ink">9.0×</text>
+		<text x="683" y="211" class="num">80.4</text>
+		<rect class="ink" x="32" y="231" width="648" height="18" rx="4"/>
+		<path d="M104 231v18 M176 231v18 M248 231v18 M320 231v18 M392 231v18 M464 231v18 M536 231v18 M608 231v18" stroke="#fbfcfe" stroke-width="3"/>
+	</g>
+	<g>
+		<text x="32" y="301">Adapter · 逐任务选宽度</text>
+		<text x="398" y="301" class="num">3.6%</text>
+		<text x="548" y="301" class="num a">1.3×</text>
+		<text x="683" y="301" class="num">80.0</text>
+		<rect x="32" y="321" width="648" height="18" rx="4" fill="#e6ecf2"/>
+		<rect class="a" x="32" y="321" width="93.6" height="18" rx="4"/>
+	</g>
+	<g>
+		<text x="32" y="391">Adapter · 固定 64</text>
+		<text x="398" y="391" class="num">2.1%</text>
+		<text x="548" y="391" class="num b">1.2×</text>
+		<text x="683" y="391" class="num">79.6</text>
+		<rect x="32" y="411" width="648" height="18" rx="4" fill="#e6ecf2"/>
+		<rect class="b" x="32" y="411" width="86.4" height="18" rx="4"/>
+	</g>
+</svg>

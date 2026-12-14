@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 766" width="720" height="766" role="img" aria-labelledby="title desc">
+	<title id="title">一层 BERT 里的两个 Adapter</title>
+	<desc id="desc">左图展示注意力与前馈网络各接一个 Adapter，随后与子层输入相加，再做层归一化。右图展开 Adapter，投影分支与输入相加。</desc>
+	<defs>
+		<style>
+			text { font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; text-anchor: middle; font-size: 24px; fill: #182f41; font-weight: 500 }
+			.title { font-weight: 700; font-size: 27px }
+			.hint { font-size: 22px; fill: #496171 }
+			.math { font: italic 28px Georgia, serif }
+			.line { fill: none; stroke: #436175; stroke-width: 2.5; marker-end: url(#arrow) }
+			.train { fill: #d2f3e9; stroke: #148271; stroke-width: 2 }
+			.frozen { fill: #e4ebf1; stroke: #9aaebb; stroke-width: 1.5 }
+		</style>
+		<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#436175"/></marker>
+		<g id="sum">
+			<circle r="18" fill="white" stroke="#436175" stroke-width="2"/>
+			<path d="M-9 0 H9 M0 -9 V9" stroke="#27465a" stroke-width="3"/>
+		</g>
+		<g id="sublayer">
+			<path class="line" d="M190 0 H54 Q38 0 38 16 V173 Q38 189 54 189 H170"/>
+			<path class="line" d="M190 0 V26"/>
+			<rect x="77" y="28" width="226" height="54" rx="10" class="frozen"/>
+			<path class="line" d="M190 82 V106"/>
+			<rect x="77" y="108" width="226" height="46" rx="10" class="train"/>
+			<path class="line" d="M190 154 V169"/>
+			<use href="#sum" x="190" y="189"/>
+			<path class="line" d="M190 207 V228"/>
+			<rect x="77" y="230" width="226" height="46" rx="10" class="train"/>
+			<text x="190" y="261">LayerNorm</text>
+			<circle cx="190" r="5" fill="#436175"/>
+		</g>
+	</defs>
+	<rect width="720" height="766" fill="#fbfcfe"/>
+	<text class="title" x="174" y="48">BERT 的一层</text>
+	<rect class="frozen" x="401" y="25" width="23" height="23" rx="4"/>
+	<text class="hint" x="465" y="45">冻结</text>
+	<rect class="train" x="528" y="25" width="23" height="23" rx="4"/>
+	<text class="hint" x="613" y="45">按任务训练</text>
+	<path d="M28 72H692" stroke="#d3e0e6" stroke-width="2"/>
+	<use href="#sublayer" y="116"/>
+	<text x="190" y="179">注意力 + 输出投影</text>
+	<text x="190" y="255">Adapter 1</text>
+	<text class="math" x="190" y="104">x</text>
+	<text class="math" x="216" y="219">z</text>
+	<path class="line" d="M190 392 V429"/>
+	<text class="math" x="218" y="421">h</text>
+	<use href="#sublayer" y="433"/>
+	<text x="190" y="496">前馈网络</text>
+	<text x="190" y="572">Adapter 2</text>
+	<path class="line" d="M190 709 V742"/>
+	<path d="M304 228 L385 110 M304 266 L385 713" fill="none" stroke="#5ba99d" stroke-width="2" stroke-dasharray="5 5"/>
+	<rect x="385" y="105" width="310" height="615" rx="18" fill="#f2faf7" stroke="#93c8bd" stroke-width="2"/>
+	<text class="title" x="540" y="153">Adapter 内部</text>
+	<text class="math" x="516" y="199">z</text>
+	<circle cx="516" cy="217" r="5" fill="#436175"/>
+	<path class="line" d="M516 217 V244"/>
+	<path class="line" d="M516 217 H647 Q662 217 662 232 V595 Q662 610 647 610 H536"/>
+	<rect x="410" y="246" width="212" height="80" rx="10" class="train"/>
+	<text x="516" y="278">降维</text><text class="hint" x="516" y="310">768 → 64</text>
+	<path class="line" d="M516 326 V371"/>
+	<rect x="436" y="373" width="160" height="58" rx="29" fill="#ffe7bd" stroke="#de993d" stroke-width="2"/>
+	<text x="516" y="410">非线性</text>
+	<path class="line" d="M516 431 V475"/>
+	<rect x="410" y="477" width="212" height="80" rx="10" class="train"/>
+	<text x="516" y="509">升维</text><text class="hint" x="516" y="541">64 → 768</text>
+	<path class="line" d="M516 557 V590"/>
+	<use href="#sum" x="516" y="610"/>
+	<path class="line" d="M516 628 V660"/>
+	<text class="math" x="516" y="694">z + Δz</text>
+</svg>
