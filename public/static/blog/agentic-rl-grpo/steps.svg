@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="664" viewBox="0 0 760 664" role="img" aria-labelledby="title desc">
+<title id="title">哪几步真的更新了参数？</title>
+<desc id="desc">四步各取四道题，实心方块表示有分差的组数，不表示题目在批次中的次序。</desc>
+<defs><style>text{font-family: "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}text[font-family]{font-family:inherit}text[font-family^="Menlo"]{font-family:Menlo,Consolas,monospace}text[font-family^="Georgia"]{font-family:Georgia,"Times New Roman",serif}</style><marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#4c6875"/></marker></defs>
+<rect x="0" y="0" width="760" height="664" rx="0" fill="#f8faf8" stroke="none" stroke-width="1"/>
+<text x="33" y="45" font-size="19" font-weight="700" fill="#006e65" text-anchor="start" font-family="Menlo,Consolas,monospace">GRPO   /   03</text>
+<text x="32" y="93" font-size="33" font-weight="700" fill="#102e3d" text-anchor="start" >哪几步真的更新了参数？</text>
+<line x1="32" y1="118" x2="728" y2="118" stroke="#d0dcd9" stroke-width="2" />
+<text x="36" y="170" font-size="25" font-weight="550" fill="#4c6875" text-anchor="start" >步</text>
+<text x="193" y="170" font-size="25" font-weight="550" fill="#4c6875" text-anchor="middle" >答对份数</text>
+<text x="420" y="170" font-size="25" font-weight="550" fill="#4c6875" text-anchor="middle" >有效组 / 4</text>
+<text x="724" y="170" font-size="25" font-weight="550" fill="#4c6875" text-anchor="end" >训练 token</text>
+<rect x="29" y="193" width="702" height="74" rx="10" fill="#e9eeef" stroke="none" stroke-width="1"/>
+<text x="57" y="239" font-size="28" font-weight="650" fill="#102e3d" text-anchor="middle" font-family="Menlo,Consolas,monospace">1</text>
+<text x="195" y="239" font-size="27" font-weight="650" fill="#102e3d" text-anchor="middle" font-family="Menlo,Consolas,monospace">16 / 16</text>
+<rect x="339" y="213" width="35" height="35" rx="6" fill="#fff" stroke="#b2c2c3" stroke-width="1.7"/>
+<rect x="383" y="213" width="35" height="35" rx="6" fill="#fff" stroke="#b2c2c3" stroke-width="1.7"/>
+<rect x="427" y="213" width="35" height="35" rx="6" fill="#fff" stroke="#b2c2c3" stroke-width="1.7"/>
+<rect x="471" y="213" width="35" height="35" rx="6" fill="#fff" stroke="#b2c2c3" stroke-width="1.7"/>
+<text x="703" y="239" font-size="31" font-weight="690" fill="#4c6875" text-anchor="end" font-family="Menlo,Consolas,monospace">0</text>
+<rect x="29" y="286" width="702" height="74" rx="10" fill="#e4f2ed" stroke="none" stroke-width="1"/>
+<text x="57" y="332" font-size="28" font-weight="650" fill="#102e3d" text-anchor="middle" font-family="Menlo,Consolas,monospace">2</text>
+<text x="195" y="332" font-size="27" font-weight="650" fill="#102e3d" text-anchor="middle" font-family="Menlo,Consolas,monospace">14 / 16</text>
+<rect x="339" y="306" width="35" height="35" rx="6" fill="#006e65" stroke="#006e65" stroke-width="1.7"/>
+<rect x="383" y="306" width="35" height="35" rx="6" fill="#fff" stroke="#b2c2c3" stroke-width="1.7"/>
+<rect x="427" y="306" width="35" height="35" rx="6" fill="#fff" stroke="#b2c2c3" stroke-width="1.7"/>
+<rect x="471" y="306" width="35" height="35" rx="6" fill="#fff" stroke="#b2c2c3" stroke-width="1.7"/>
+<text x="703" y="332" font-size="31" font-weight="690" fill="#006e65" text-anchor="end" font-family="Menlo,Consolas,monospace">1,260</text>
+<rect x="29" y="379" width="702" height="74" rx="10" fill="#e4f2ed" stroke="none" stroke-width="1"/>
+<text x="57" y="425" font-size="28" font-weight="650" fill="#102e3d" text-anchor="middle" font-family="Menlo,Consolas,monospace">3</text>
+<text x="195" y="425" font-size="27" font-weight="650" fill="#102e3d" text-anchor="middle" font-family="Menlo,Consolas,monospace">8 / 16</text>
+<rect x="339" y="399" width="35" height="35" rx="6" fill="#006e65" stroke="#006e65" stroke-width="1.7"/>
+<rect x="383" y="399" width="35" height="35" rx="6" fill="#006e65" stroke="#006e65" stroke-width="1.7"/>
+<rect x="427" y="399" width="35" height="35" rx="6" fill="#fff" stroke="#b2c2c3" stroke-width="1.7"/>
+<rect x="471" y="399" width="35" height="35" rx="6" fill="#fff" stroke="#b2c2c3" stroke-width="1.7"/>
+<text x="703" y="425" font-size="31" font-weight="690" fill="#006e65" text-anchor="end" font-family="Menlo,Consolas,monospace">2,634</text>
+<rect x="29" y="472" width="702" height="74" rx="10" fill="#e9eeef" stroke="none" stroke-width="1"/>
+<text x="57" y="518" font-size="28" font-weight="650" fill="#102e3d" text-anchor="middle" font-family="Menlo,Consolas,monospace">4</text>
+<text x="195" y="518" font-size="27" font-weight="650" fill="#102e3d" text-anchor="middle" font-family="Menlo,Consolas,monospace">12 / 16</text>
+<rect x="339" y="492" width="35" height="35" rx="6" fill="#fff" stroke="#b2c2c3" stroke-width="1.7"/>
+<rect x="383" y="492" width="35" height="35" rx="6" fill="#fff" stroke="#b2c2c3" stroke-width="1.7"/>
+<rect x="427" y="492" width="35" height="35" rx="6" fill="#fff" stroke="#b2c2c3" stroke-width="1.7"/>
+<rect x="471" y="492" width="35" height="35" rx="6" fill="#fff" stroke="#b2c2c3" stroke-width="1.7"/>
+<text x="703" y="518" font-size="31" font-weight="690" fill="#4c6875" text-anchor="end" font-family="Menlo,Consolas,monospace">0</text>
+<line x1="32" y1="576" x2="728" y2="576" stroke="#d0dcd9" stroke-width="2" />
+<text x="34" y="624" font-size="27" font-weight="640" fill="#102e3d" text-anchor="start" >16 道题</text>
+<text x="368" y="624" font-size="27" font-weight="640" fill="#006e65" text-anchor="middle" >3 个有效组</text>
+<text x="722" y="624" font-size="26" font-weight="650" fill="#006e65" text-anchor="end" >3,894 tokens</text>
+</svg>

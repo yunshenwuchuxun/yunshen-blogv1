@@ -1,0 +1,194 @@
+---
+title: 'Agentic RL 实验笔记（十）Medical OPD · 两道题都得零分，该改哪一步？'
+publishedAt: '2026-12-17'
+summary: '一道题写了带方框的 C，另一道只写了 C。沿着 GKD 的采样分支，读懂医疗蒸馏教程里的两种教师安排，再回到自己的六道选择题，把格式错误和选项错误分开。'
+draft: false
+image: '/static/blog/agentic-rl-medical-opd/cover.svg'
+tags: [Agentic RL, LLM, Distillation, OPD, Evaluation, Paper Reading, Tech Blog]
+---
+
+<PaperCard
+	title="On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes"
+	description="Rishabh Agarwal 等 · ICLR 2024。领域实验另参考 Datawhale 的 Medical OPD 教程"
+	links={[
+		{ label: "GKD 论文", url: "https://arxiv.org/abs/2306.13649" },
+		{ label: "医疗蒸馏教程", url: "https://datawhalechina.github.io/agentic-rl-lab/experiments/medical-opd/" },
+		{ label: "我的实验代码", url: "https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/distillation.py" },
+	]}
+/>
+
+我给模型出了两份小测验，各三道四选一。训练前各答对零道，训练后还是两个零。
+
+点开留下来的两份答卷，第一份写了 `\boxed{C}`，标准答案是 D。第二份只写了一个 `C`，标准答案也是 C。判分程序很干脆，两份都给了零分。
+
+第一份把字母填进了指定的方框，可惜选错了。第二份挑中了正确的字母，却没把它填进方框。<strong>如果这时再给模型补一轮课，该补学科知识，还是练习怎么交卷？</strong>
+
+第一份来自 MedQA 中文选择题，第二份来自 C-Eval 逻辑题。这里的医学题只用来观察蒸馏和判分过程，答题分数不能用来推断临床能力。
+
+## 练一个科目，为什么还要考另一个科目？
+
+我最开始想看的是专项训练的代价。假如每天只让模型读同一类材料，它在这门课上的成绩提高了，换一门课，还能保留原来的水平吗？
+
+[Datawhale 的 Medical OPD 实验](https://datawhalechina.github.io/agentic-rl-lab/experiments/medical-opd/)正好记录了这样一对成绩。原始 4B 模型做 600 道 MedQA 中文题，答对 433 道。用中文领域数据做三轮监督微调以后，答对了 474 道。多了 41 道。
+
+另一份考卷有 300 道 C-Eval 非医学题。原来答对 245 道，微调后只答对 208 道。少了 37 道。两份卷子题量差了一倍，拿 41 减去 37，说总共多答对四道，会掩盖第二门课掉了十二个多百分点的事实。
+
+能不能请微调后的模型专门教第一门课，再把微调前的模型请回来，提醒学生第二门课原来是怎么做的？先弄懂一位老师怎样上课，再来看两位老师怎么分工。
+
+## 从 GKD 第六行开始读
+
+医疗实验里的两套训练安排来自教程。要理解它们共同用到的在线蒸馏，我翻回了 Agarwal 等人的 GKD 论文。作者研究的是摘要、翻译、数学推理和指令微调。把下面的 $x$ 想成一道选择题，就能读出它和这次实验的联系。
+
+<a href="/static/blog/agentic-rl-medical-opd/gkd-alg1.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看 GKD 算法 1" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-medical-opd/gkd-alg1.png" alt="GKD 算法 1 中，第六行让当前学生采样回答，第八行从已有数据取答案，两条路径在第十行汇合更新学生。" />
+</a>
+
+*图源为 [Agarwal 等，GKD，第 4 页算法 1](https://arxiv.org/pdf/2306.13649#page=4)，点图可放大。这里画的是单教师算法。后面轮流换老师的做法来自教程。*
+
+第一行给了老师、学生和一批现成的问答对。第六行只拿问题 $x$，让现在的学生写出回答 $y$。第八行把问题和现成答案一起拿来。两条路都走到第十行，让老师和学生沿着刚才选定的回答逐个位置预测下一项，比较两边的概率分布，更新学生。
+
+哪一批走第六行，哪一批走第八行？每次更新前抽一个零到一之间的随机数，落在 $\lambda$ 以内就让学生写。把 $\lambda$ 设成一，学生每次都得亲自作答。这时就算现成答案里从来没有单独一个 C，老师也有机会读到只写了 C 的草稿。
+
+<a href="/static/blog/agentic-rl-medical-opd/gkd-fig7-8.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看 GKD 图 7 和图 8" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-medical-opd/gkd-fig7-8.png" alt="论文在 GSM8K 上改变学生生成数据的比例。左图是五种分布差异度量下的正确率增量，右图给出另一组模型的测试正确率。" />
+</a>
+
+*图源为 [GKD，第 8 页图 7、图 8](https://arxiv.org/pdf/2306.13649#page=8)，点图可放大。两图来自数学应用题 GSM8K，纵轴与颜色的含义也不同。*
+
+先看左图第一列。老师是 T5-XL，学生是 T5-Base，用正向 KL 计算分歧。从下往上读，学生自己写的比例从零变成一半，再变成全部，相对原学生的正确率增幅依次为 4.7、6.8 和 8.8 个百分点。最后一列改用反向 KL，三格依次是 5.7、6.9 和 8.0。
+
+右图换成更小的学生，纵轴直接标测试正确率。绿色曲线从零到第一个采样点还往下走了一小段。题目相同，换一个学生，调高比例也未必每次都能多答对几道。把这张数学卷子的趋势带回领域任务时，我只拿它来决定值得试哪条训练路径。
+
+## 两位老师的课怎么排？
+
+先固定学生每次都亲自动笔。假设某一步轮到老师 $k$，学生在前文 $h$ 后面写了一个词 $v$。按[第八篇](/blog/agentic-rl-general-opd)里讲过的采样做法，取两边给这个词的对数概率差。
+
+$$
+A=\log p_k(v\mid h)-\log q(v\mid h)
+$$
+
+举个假设的例子。学生认为接下来应该直接写字母，给这个选择 0.6 的概率。领域老师给 0.3，反馈就是 $\log(0.3/0.6)\approx-0.693$。换成原始模型来批同一个位置，假如它给 0.9，反馈变成 $\log(0.9/0.6)\approx0.405$。批改的人一换，连更新方向都能翻转。
+
+教程没有让两位老师同时给同一个空打分。它给两种排课办法分别起了名字，SAR-OPD 和 IDT-OPD。这两个缩写描述的是[教程里的实验设计](https://datawhalechina.github.io/agentic-rl-lab/experiments/medical-opd/)，在 GKD 原文里找不到它们。
+
+<strong>SAR-OPD 分阶段上课。</strong> 学生从原始模型出发，先做领域题，由经过监督微调的老师批改。完成这一阶段，保留已经学到的学生参数，换到通用题，请原始模型批改。第二阶段的目标是让学生在这类题上的预测重新接近训练前的自己。
+
+<strong>IDT-OPD 交替上课。</strong> 另起一个学生，第一类题配领域老师，第二类题配原始模型，两种训练步按一比一轮换。同一个学生一直学下去。前一次更新已经改变了它下一次会写什么，调换两堂课的顺序，也会改变下一位老师读到的草稿。
+
+注意这里又出现了一个一半。GKD 的 $\lambda=0.5$ 控制有多少批次由学生写回答。交替上课的一比一控制有多少次更新轮到不同的老师。两位老师完全可以各教一半，同时让学生写出全部草稿。
+
+我试着在纸上排了四堂课。第一步读第一批领域题，第二步读第一批通用题，第三步该读哪一批领域题？如果程序直接拿全局步数去查领域题库，就会跳到第三批，把第二批漏过去。教程给两个题库各自记住读到哪里，第三步回来正好从第二批接着练。两份读题进度分开记，学生和优化器的更新历史却是共用的。
+
+### 训练到哪一步停？
+
+我把[教程的评测表](https://datawhalechina.github.io/agentic-rl-lab/experiments/medical-opd/)换成答对的题数。两份卷子的回答上限也不同，分别是 1024 和 8192 个 token。
+
+| 教程里的模型 | MedQA 中文，600 题 | C-Eval 非医学，300 题 |
+| --- | ---: | ---: |
+| 原始模型 | 433 | 245 |
+| 领域监督微调后 | 474 | 208 |
+| 单教师蒸馏 300 步 | 480 | 219 |
+| 再用原始模型教 300 步 | 506 | 254 |
+| 交替训练第 100 步 | 475 | 245 |
+| 交替训练第 200 步 | 459 | 258 |
+
+我原本以为换回原始老师，第一门课的成绩就得往回掉。表里第三行走到第四行，学生又多做对了 26 道领域题。两门课都能涨，是这次记录里很有意思的结果。两种安排的训练长度和学习率也变了，光靠这几行，还不能把差距全算到排课顺序上。
+
+最后两行更难选。再练一百步，第一门少答对 16 道，第二门多答对 13 道。把 900 道题摊在一起，后一次少了三分。如果每门课各占总评的一半呢？
+
+$$
+\Delta=\frac12\left(\frac{-16}{600}+\frac{13}{300}\right)
+\approx0.0083
+$$
+
+总评反倒高了约 0.83 个百分点。哪一步更好，取决于我们是让每道题同分，还是让每门课同分。下次做这样的实验，我会把计分办法写在训练计划里，免得看完结果才挑一种对自己有利的算法。
+
+## 我的实验里只请了一位老师
+
+<details>
+<summary className="cursor-pointer font-semibold">展开对照单教师蒸馏的原始架构图</summary>
+
+<a href="/static/blog/agentic-rl-general-opd/minillm-fig3.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看 MiniLLM 图 3" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-general-opd/minillm-fig3.png" alt="MiniLLM 原文图 3，左侧从教师取样，右侧学生生成、教师评分。" />
+</a>
+
+*原图出自 [Gu 等，MiniLLM，第 3 页图 3](https://arxiv.org/pdf/2306.08543#page=3)。*
+
+用[第八篇](/blog/agentic-rl-general-opd)讲过的图来读这次实验，重点看右半边的箭头。学生写答卷，老师在同一份答卷上给分。这里借用的是两者交换信息的方式。下面的程序只计算实际选中符号的对数概率差，和图里的完整目标有区别。
+
+</details>
+
+这次我在一张 A10 上做了最短的一段。拿 Qwen3.5-4B 当底座，先训练一个领域老师，再从原始底座出发训练学生。没有接着做通用题蒸馏，也没有轮换两位老师。
+
+[教师的四次监督更新](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/distillation.py#L120-L150)用的是中文 medical-o1-reasoning-SFT 的前四条。每条取推理开头至多 112 个 token，再取带答案提示的文本至多 96 个，末尾补一个结束符。把这组 LoRA 存起来，给学生另建一组，学生不能直接继承老师刚才的四步更新。
+
+[学生练习](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/distillation.py#L68-L80)从 MedQA 中文训练集跳过前 32 题，取接下来两道题。老师和学生看到完全一样的题干与选项。两份回答都写满了 128 个 token，第一份平均反馈约为 $-0.00989$，第二份约为 $+0.00381$。程序用这两个回答各更新了一次。
+
+在[上一篇的自蒸馏](/blog/agentic-rl-opsd)里，老师批卷时还会多读一份参考解。这次把两道题的输入长度逐个核对，第一道双方都是 71 个 token，第二道双方都是 77 个。老师的额外信息只来自事先练过的四条样本。究竟靠这几条就能教会学生多少，光看两边的预测出现分歧还没法判断。
+
+还有一处值得对着[训练循环](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/distillation.py#L154-L175)看。第一题一开始，学生选了编号 95772。学生给它的对数概率约为 $-0.923$，老师给了 $-1.222$。差值约为 $-0.299$。程序把这个差固定下来，再让学生读一遍自己的原话，用重新计算的概率除以采样时的概率。这个比值乘上差值，和其他位置一起取平均、变号，才交给优化器。
+
+这一步从头到尾都没查学生有没有选对字母。只要老师和学生对措辞有不同偏好，哪怕两人碰巧选择了同一项，照样能产生梯度。两步的梯度范数分别约为 0.57 和 0.62，只能据此确定发生了更新。
+
+小测验另外取了 MedQA 中文测试集前三题和 C-Eval 逻辑验证集前三题。这里的逻辑题只覆盖一个科目，两份卷子都最多写 128 个 token。把它同教程里几百道题的分数并排排名，连试卷范围都对不上。
+
+![训练前两份保留样本都写了 128 个 token。训练后，第一份只写了 6 个 token 且选项错误，第二份写了 2 个 token 且缺少方框。](/static/blog/agentic-rl-medical-opd/grading.svg)
+
+[这份记录](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/medical-opd/20261126-142954-a1fe01/metrics.json)里变化最大的是长度。训练前两份保留下来的答卷都写满了额度，训练后分别只用 6 个和 2 个 token。只看总分，我差点错过了这件事。
+
+## 一个 C 是怎么被判掉的？
+
+[判分函数](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/distillation.py#L83-L105)先找 `\boxed{...}`。一个方框都没有就直接返回失败。找到多个，只看最后一个，再去掉空白，与参考答案比较。第二份卷子里的 C 连比较字母的那一行都没走到。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开复查两次更新和两份答卷，试着只改方框</summary>
+
+在实验仓库根目录运行。这里额外给单个字母加框，只用来定位判分差异，保留原来的正式成绩。
+
+```python
+from pathlib import Path
+from distillation import grade
+import json
+import re
+
+path = Path("runs/medical-opd/20261126-142954-a1fe01/metrics.json")
+run = json.loads(path.read_text())
+for row in run["history"]:
+    print(row["train_tokens"], row["mean_teacher_minus_student_logp"])
+for name, group in run["eval_after"].items():
+    before = run["eval_before"][name]["examples"][0]
+    after = group["examples"][0]
+    answer = after["answer"].strip()
+    ref = after["reference"]
+    print(name, before["generated_tokens"], after["generated_tokens"])
+    print(answer, ref, grade(answer, ref))
+    if re.fullmatch("[A-D]", answer):
+        print("只补方框", grade(r"\boxed{" + answer + "}", ref))
+```
+
+```text
+每题先保存原回答
+严格判分 = 用原来的判分器给原回答打分
+如果整份回答只含一个大写选项字母
+    另存补上方框后的分数
+其余情况沿用严格分
+分别汇报两套结果，不覆盖原记录
+```
+
+</details>
+
+看见这个例子，很容易顺手把逻辑题的成绩改成 1/3。可评测代码只给每个科目保存了第一道题的全文。假如另外两题也各交了一个正确的裸字母呢？允许这种写法以后，我只知道有<strong>至少一道</strong>能通过，算不出完整的新分数。
+
+下次我会把每道题的原回答都存下来，单列两项统计。多少份答卷能按指定格式读出字母？读出字母的那些答卷里，又有多少真的选对？前一项告诉我交卷出了什么问题，后一项才轮到选项本身。
+
+假设一份新试卷有十题，读出了八个字母，其中六个和标准答案相同。格式通过率是 $8/10$，在能读出来的回答里，选对的比例是 $6/8$。两者相乘，恰好得到严格正确率。
+
+$$
+\frac{8}{10}\times\frac{6}{8}=\frac{6}{10}
+$$
+
+另一个模型交了十份规范答卷，也选对六次。这两个模型的正式成绩相同，前一个还有两题可以先修复格式再查，后一个的四个错误都能直接定位到选项。如果一份都读不出来，第二个比例没有分母，应该记为无法计算。硬填一个零，就又把两种错误混在了一起。
+
+回到最初那两个零。给第二份补一对方框，原判分函数就会放行。给第一份再套多少层方框，也没法把 C 改成 D。至少这一次，检查那几行判分代码，比再跑两步训练更能说明下一步该改什么。
+
+[上一篇 OPSD](/blog/agentic-rl-opsd)　·　[系列导读](/blog/agentic-rl)　·　[下一篇 ALFWorld](/blog/agentic-rl-alfworld)

@@ -1,0 +1,188 @@
+---
+title: 'Agentic RL 实验笔记（四）Search-R1 · 搜来的那段话，也要让模型学着写吗？'
+publishedAt: '2026-12-17'
+summary: '一道电视剧首播年份题，搜索结果里先后出现 2011 和 2006。沿着 Search-R1 的两次检索算一遍哪些位置参与训练，再拆开 510 道问答，看看少搜 324 次为什么还能多答对 58 题。'
+draft: false
+image: '/static/blog/agentic-rl-search-r1/cover.svg'
+tags: [Agentic RL, LLM, RL, Search-R1, Paper Reading, Tech Blog]
+---
+
+<PaperCard
+	title="Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning"
+	description="Bowen Jin、Hansi Zeng 等 · 伊利诺伊大学厄巴纳香槟分校、马萨诸塞大学阿默斯特分校、Google · COLM 2025"
+	links={[
+		{ label: "论文原文", url: "https://arxiv.org/abs/2503.09516" },
+		{ label: "论文图 1 与公式 2", url: "https://arxiv.org/pdf/2503.09516#page=4" },
+		{ label: "搜索算法", url: "https://arxiv.org/pdf/2503.09516#page=6" },
+		{ label: "我的实验代码", url: "https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/agent_tasks.py" },
+	]}
+/>
+
+《House of Anubis》改编自一部荷兰和比利时合拍的电视剧。原版哪一年首播？
+
+我看模型第一次搜回来的百科词条，第一段里就写了两次 2011 年，具体到了月和日。幸好它没急着作答。那两个日期，一个是美版在美国首播的时间，另一个是它在英国首播的时间。
+
+这段文字里还有一个不起眼的剧名，Het Huis Anubis。模型把这个名字单独拿出来，又搜了一遍。这回排在最前面的词条说，原版在 2006 年 9 月首播。模型交了 2006，判对。
+
+翻开[这条训练记录](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/search-r1/20261126-125430-6c7fd4/metrics.json)，我发现长长的一页文字里，最关键的那句“2006 年 9 月首播”恰好被标记成了 `included_in_loss: false`。训练程序费了这么大劲把证据找出来，为什么算损失时又把它跳过去？
+
+## 搜索引擎放在什么位置？
+
+先想一个简单做法。把整道题交给搜索引擎，取出排名靠前的几段材料，和问题拼在一起，让模型读完再答。只要材料里已经有原版剧名和首播日期，这一趟就够了。
+
+麻烦在于，第一轮的查询里连原版的名字都没有。读完第一批资料，我才知道第二次该搜什么。要把这件事教给模型，得让它在回答写到一半时也有机会拿到新材料。
+
+<a href="/static/blog/agentic-rl-search-r1/search-r1-fig1.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看 Search-R1 论文图 1" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-search-r1/search-r1-fig1.png" alt="论文图 1 对比带搜索引擎的 PPO 与 GRPO。两种方法都由策略模型生成查询，由搜索引擎返回材料，再继续生成。" />
+</a>
+
+*图源为 [Jin 等，Search-R1，第 4 页图 1](https://arxiv.org/pdf/2503.09516#page=4)，点图可放大。*
+
+图里有两套训练方法。上面用 PPO，除了负责写字的策略模型，还有一个价值模型，估计写到当前位置，往后大概能拿多少分。下面沿用[第一篇的 GRPO](/blog/agentic-rl-grpo)，同一题答很多次，互相比较，就可以省掉价值模型。两边都留了参考模型，用来约束策略偏离起点的程度。
+
+我读这张图时，先顺着策略模型和搜索引擎之间的箭头走。它们来回一趟，回答就长一截。两边分工很清楚，模型根据已知内容决定要查什么，搜索器决定返回哪些段落。训练时更新写查询、读材料、交答案的模型，搜索器可以一直固定。
+
+### 遇到哪几个字，程序会暂停生成？
+
+[论文表 1](https://arxiv.org/pdf/2503.09516#page=5)给了模型一套简单约定。拿到新信息，先在 `<think>` 里推理。如果还缺知识，就写出像 `<search>Het Huis Anubis first aired year</search>` 这样的查询。材料够了，可以直接把答案写进 `<answer>`。
+
+<a href="/static/blog/agentic-rl-search-r1/search-r1-algorithm1.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看 Search-R1 论文算法 1" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-search-r1/search-r1-algorithm1.png" alt="算法 1 的第 8 行暂停生成，第 12 至 15 行发出搜索，把检索段落追加到轨迹，随后进入新一轮。" />
+</a>
+
+*图源为 [Jin 等，Search-R1，第 6 页算法 1](https://arxiv.org/pdf/2503.09516#page=6)，点图可放大。*
+
+第 8 行等到搜索结束标签、答案结束标签或序列结束符，就把控制权交还给程序。第 12 到 15 行确认这段里有完整的查询，把搜来的内容包进 `<information>`，接在原文后面。下一轮模型读到的前文，已经多了这段材料。
+
+如果检测到完整答案，循环就结束。两种动作都没认出来，论文里的程序会补上一句提醒，让模型重新想想。每轮消耗一次动作预算，防止模型不断查询却不交卷。
+
+从问题开始，到交卷为止，模型和搜索器轮流写下的这些文字，合在一起叫一条轨迹。最后只用答案打分。[公式 4](https://arxiv.org/pdf/2503.09516#page=6)采用精确匹配，记作 EM。作者没有为多查一次、格式漂亮或引用某条证据单独加分。图里的奖励模型在这个任务上用一段比对字符串的程序就能代替。
+
+## 算损失时，怎样跳过一句话又保留它的意思？
+
+假设模型写了 10 个 token 的查询，工具送回 80 个 token 的资料，模型再写 10 个 token 的答案。最后一段里引用了资料中的年份。两个“2006”长得一样，来源却不同。
+
+我给每个位置记一个数 $m_t$，由模型生成就记 1，检索器填进来就记 0。把[论文公式 2](https://arxiv.org/pdf/2503.09516#page=4)里每个位置计算出来的策略目标简记为 $u_t$。它已经包含新旧概率比、优势和裁剪。分配到这一条轨迹的平均值是
+
+$$
+J=\frac{\sum_t m_t u_t}{\sum_t m_t}
+$$
+
+分母是 $10+10=20$。假设查询部分的目标加起来是 4，答案部分加起来是 6，平均就是 $10/20=0.5$。如果只在分子把资料清零，分母还算 100，就只剩 0.1。搜索器多送几段资料，同一句查询受到的激励还会继续变小。
+
+还有一个更根本的问题。模型当时只写了查询，搜出来的百科句子从来没经过它采样。硬要把这些位置也加到策略目标里，相当于奖励模型自己写出那段百科。甚至第一轮搜回来的 2011 年也会跟着这次答对一起受奖。
+
+<strong>遮掉的是预测资料原文的那一项损失。</strong> 当模型要写答案时，前文仍然包含资料。它可以通过注意力去读首播年份，预测答案产生的梯度也能教它怎样利用前面的文字。论文计算策略和参考模型之间的 KL 惩罚时，同样跳过检索器写入的位置。
+
+### 遮掉这些位置，成绩有变化吗？
+
+作者在[实验设置](https://arxiv.org/pdf/2503.09516#page=7)里用 E5 从 2018 年的维基百科检索，每次取三段。把 NQ 和 HotpotQA 的训练集合起来，训练 Qwen2.5 的 3B 和 7B 版本，再到七套问答题上评估。下面摘出[表 4](https://arxiv.org/pdf/2503.09516#page=9)里 7B 基座用 PPO 的一组对照。
+
+| 检索内容如何处理 | TriviaQA | HotpotQA | 七套题平均 |
+| --- | ---: | ---: | ---: |
+| 一起算进损失 | 56.7% | 32.5% | 34.3% |
+| 只作上下文 | 63.8% | 43.3% | 43.1% |
+
+两行都可以搜索。仅仅改变损失计算的范围，HotpotQA 就差了 10.8 个百分点。[表 3](https://arxiv.org/pdf/2503.09516#page=8)还能看到，换成 GRPO，7B 基座的平均成绩从 43.1% 降到 35.0%。换用同尺寸的指令模型，顺序却倒过来，GRPO 得到 39.6%，PPO 得到 38.5%。读论文里最好的那个数字时，得一起记住从哪份权重开始训。
+
+## 把首播年份那道题拆成三次生成
+
+我的实验只取 [HotpotQA 的 distractor 版本](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/modal_tasks.py#L21-L36)。每道题自带一组百科段落，里面混着干扰项。模型一开始只看到问题，搜索器只能在这组段落里找。
+
+[我写的检索函数](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/agent_tasks.py#L37-L49)先把查询、标题和正文各自切成小写单词集合。查询里每有一个不同的词出现在标题，加 3 分，出现在正文，再加 1 分。按分数取前两段，丢掉零分项，每段正文最多保留 650 个字符。
+
+这能解释第二次查询的用处。用原版剧名搜索，标题 Het Huis Anubis 里的三个词全中，光标题就有 9 分。翻译版标题 House of Anubis 只命中最后一个词，拿 3 分。查对了名字，模型才有机会读到另一部剧的日期。
+
+我在一张 A100 40GB 上给 Qwen3.5-4B 挂了秩为 32 的 LoRA。每批两题，每题三条轨迹，最多查两次，每段模型输出最多 160 个 token。[生成循环](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/agent_tasks.py#L118-L188)把每次模型开口前的上下文和它自己续写的部分分开存。
+
+| 模型这次写了什么 | 自己生成的 token | 随后收到的内容 |
+| --- | ---: | --- |
+| 用改编版的剧名查询 | 20 | 改编版的日期和原版剧名 |
+| 提取原版剧名重查 | 15 | 原版首播年份 |
+| 提交 2006 | 48 | 判分结束 |
+
+这条轨迹贡献了 $20+15+48=83$ 个训练位置。[更新时](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/agent_tasks.py#L202-L235)逐段回放。算第三段的概率，前两次问答都在提示里，只有新写的 48 个位置会被打分。这样不用在一条拼好的长字符串里重新找哪些字是工具写的。
+
+我沿用了第一篇的简化更新，只减组均值，不做标准差缩放、概率比裁剪或显式 KL 惩罚，按整批有非零优势的生成位置求平均。判分也加了一点区别，答案对给 1，错给 0，没交出非空答案给 $-0.1$。
+
+回头看首播年份题，同组另一条轨迹真的在第一次搜索后停了下来。它写出 2011 年，还补了一个具体的播出日期，整段话却连答案标签都没带。对照正确轨迹记录的优势 0.7333，可以算出这组平均分约为 $1-0.7333=0.2667$。三份总分约 0.8，余下两份都只能是 $-0.1$。
+
+这就有意思了。多搜一次、换对了剧名、补上完整的答案标签，这三件事同时出现在得分最高的轨迹里。正优势会分到三段输出的每一个位置。只有最后一个总分，程序没法单独告诉模型，第二次搜索里哪个词帮它避开了错误的年份。
+
+这个小改动还让[第二步训练](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/search-r1/20261126-125430-6c7fd4/metrics.json)有点意外。六份答卷全错，程序却用 322 个位置做了更新。总奖励是 $-0.2$，说明有两份没交好答案。只有三条调到工具的轨迹带着非零优势，另外三条同分。于是可以反推出有分差那组的三个分数。
+
+$$
+\begin{aligned}
+r&=[0,-0.1,-0.1]\\
+A&\approx[+0.0667,-0.0333,-0.0333]
+\end{aligned}
+$$
+
+一份答错的回答，靠着完整交卷拿到了正优势。单看优化器走了三步，容易错把其中这一步当成学会了新的事实。
+
+## 少搜 324 次，为什么还能多答对 58 题？
+
+我把[留出评测](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/modal_eval.py#L41-L65)按题目编号拼起来，共 85 批，每批 6 题。每轮生成上限放宽到 192 个 token，改用贪心解码。不开 LoRA 时答对 132 题，调用 834 次。打开以后答对 190 题，调用 510 次。保留 LoRA、关闭搜索直接答，只有 76 题匹配。
+
+最让我意外的是，打开 LoRA 后，510 道题居然每道都恰好搜了一次。于是我按基座原来用了几次搜索把题目分开。
+
+![基座原先搜一次的 186 题净增 1 题，原先搜两次的 324 题净增 57 题。](/static/blog/agentic-rl-search-r1/calls.svg)
+
+<details>
+<summary className="cursor-pointer font-semibold">展开看多轮训练伪代码和 510 题的分组复算</summary>
+
+[评测汇总表](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/summary.md)记了 504 题，基座和微调后分别答对 130 和 186 题。当前快照还存着[最后一批 6 题](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/search-r1/20261127-072242-8f2a68/metrics.json)，基座答对 2 题，微调后答对 4 题。本文按所有不重复的题目 ID 统计，合计 510 题。
+
+```text
+每道题采三次
+    写查询，保存本轮上下文、生成位置和旧概率
+    若还有预算且查询完整，取回材料，放进下一轮的上下文
+    否则判分，结束这条轨迹
+每条轨迹的奖励减去同题均值
+逐轮重算模型生成位置的概率，乘上所属轨迹的优势
+按整批有效位置取平均，做一次更新
+```
+
+在实验仓库根目录运行。每行依次打印基座搜索次数、题数、基座答对、训练后答对、改对和退步。末行打印去掉搜索后的答对数。
+
+```python
+from collections import defaultdict
+from pathlib import Path
+import json
+
+groups = defaultdict(list)
+seen = set()
+direct = 0
+for path in Path("runs/heldout/search-r1").glob("*/metrics.json"):
+    d = json.loads(path.read_text())
+    if d["checkpoint"] != "runs/search-r1/20261126-125430-6c7fd4":
+        continue
+    direct += d["eval_without_tool"]["correct"]
+    for key, a, b in zip(d["eval_question_ids"], d["eval_before"]["outcomes"],
+                         d["eval_after"]["outcomes"], strict=True):
+        assert key not in seen and b["tool_calls"] == 1
+        seen.add(key)
+        groups[a["tool_calls"]].append((a["correct"], b["correct"]))
+for calls, rows in sorted(groups.items()):
+    print(calls, len(rows), sum(a for a, b in rows), sum(b for a, b in rows),
+          sum(b and not a for a, b in rows), sum(a and not b for a, b in rows))
+print(direct)
+```
+
+</details>
+
+原先搜两次的那批题，占了净增的 57 题。可两次运行连第一次查询的措辞都可能变，模型又能自己决定是否重查。要单独测第二次搜索值多少分，我得保留同一个模型和第一轮结果，让它从同一处分别继续搜索和直接交卷。
+
+### 模型真的找到了更多证据吗？
+
+我挑了一道能完整对照的[职业题](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/search-r1/20261126-185802-6d2eb0/metrics.json)。题目问两位电影人共同的职业。基座把两个名字分开，各查一次。打开 LoRA 后，查询里一次放进两个全名，再加上“共同职业”。因为搜索器恰好能返回两段，两个人的资料就一起到了。
+
+看到这里我以为找到了一次检索策略的改进。把最后的答案也拿出来看，两边其实都知道他们是导演。基座把“两人都是导演”这句完整的英文放进答案标签，训练后只写了一个单词 `Director`。只有后者能跟参考答案匹配。其中确实省了一次调用，多出来的那一分却靠缩短答案就能拿到。
+
+这里还要留意日志保存了什么。每批六题的正误和调用次数都在，完整对话只存了第一题。因此可以精确数出共有 85 题改对、27 题退步，却没法从这些日志确定 85 题里究竟多少次靠的是把整句缩成一个词。
+
+还有些退步得仔细读。[这道小麦沙拉题](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/search-r1/20261127-022216-60ad57/metrics.json)问里面通常有哪种红色水果。基座搜两次写了 `Tomato`，拿到 1 分。打开 LoRA 后，一次就搜到正确菜谱，照着原文写了 `tomatoes`，却丢了这分。[判分器](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/agent_tasks.py#L101-L116)会去掉冠词、忽略大小写，没处理单复数。
+
+另一次，[题目要填《俄狄浦斯王》的剧名](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/search-r1/20261127-013014-6d75f2/metrics.json)，训练后的模型搜回两段和弗洛伊德有关的文字，最后填了剧作家的名字。两道题的工具调用都记为成功，因为搜索器都返回了文字。把记录翻到最后，才看得清哪一次需要改判分，哪一次值得再给模型一次找资料的机会。
+
+[上一篇 DAPO](/blog/agentic-rl-dapo)　·　[系列导读](/blog/agentic-rl)　·　[下一篇 ReTool](/blog/agentic-rl-retool)

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="952" viewBox="0 0 760 952" role="img" aria-labelledby="title desc">
+<title id="title">同一套 4B 模型怎样处理图和文字？</title>
+<desc id="desc">32 层按每四层一组排列。投影层中原权重冻结，低秩支路的输出缩放后相加。</desc>
+<defs><style>text{font-family: "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}text[font-family]{font-family:inherit}text[font-family^="Menlo"]{font-family:Menlo,Consolas,monospace}text[font-family^="Georgia"]{font-family:Georgia,"Times New Roman",serif}</style><marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#4c6875"/></marker></defs>
+<rect x="0" y="0" width="760" height="952" rx="0" fill="#f8faf8" stroke="none" stroke-width="1"/>
+<text x="33" y="45" font-size="19" font-weight="700" fill="#006e65" text-anchor="start" font-family="Menlo,Consolas,monospace">FIELD NOTES   /   03</text>
+<text x="32" y="93" font-size="33" font-weight="700" fill="#102e3d" text-anchor="start" >同一套 4B 模型怎样处理图和文字？</text>
+<line x1="32" y1="118" x2="728" y2="118" stroke="#d0dcd9" stroke-width="2" />
+<rect x="37" y="145" width="285" height="66" rx="12" fill="#e2eaef" stroke="none" stroke-width="1"/>
+<text x="179.5" y="186.84" font-size="26" font-weight="650" fill="#102e3d" text-anchor="middle" >文字 → 词向量</text>
+<rect x="363" y="145" width="355" height="66" rx="12" fill="#d5eee6" stroke="none" stroke-width="1"/>
+<text x="540.5" y="186.84" font-size="26" font-weight="650" fill="#006e65" text-anchor="middle" >图片 → 视觉编码器</text>
+<path d="M180 211V246H380V270" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M540 211V246H380" fill="none" stroke="#4c6875" stroke-width="3" />
+<rect x="36" y="274" width="688" height="68" rx="12" fill="#102e3d" stroke="none" stroke-width="1"/>
+<text x="380" y="317.18" font-size="27" font-weight="650" fill="#fffaf0" text-anchor="middle" >在同一条序列里排列图文特征</text>
+<path d="M380 342V384" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="36" y="388" width="688" height="160" rx="14" fill="#ebf1ee" stroke="#cbdcda" stroke-width="2"/>
+<text x="64" y="430" font-size="25" font-weight="650" fill="#102e3d" text-anchor="start" >语言模型 / 每组四层</text>
+<text x="687" y="430" font-size="24" font-weight="650" fill="#006e65" text-anchor="end" >重复 8 次</text>
+<rect x="61" y="455" width="336" height="65" rx="12" fill="#d5eee6" stroke="none" stroke-width="1"/>
+<text x="229" y="496.34" font-size="26" font-weight="650" fill="#006e65" text-anchor="middle" >3 × (DeltaNet + FFN)</text>
+<path d="M399 488h44" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="449" y="455" width="247" height="65" rx="12" fill="#ffe3d2" stroke="none" stroke-width="1"/>
+<text x="572.5" y="495.66" font-size="24" font-weight="650" fill="#bc4428" text-anchor="middle" >门控注意力 + FFN</text>
+<path d="M380 548V579" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="36" y="584" width="688" height="65" rx="12" fill="#102e3d" stroke="none" stroke-width="1"/>
+<text x="380" y="625.68" font-size="27" font-weight="650" fill="#fffaf0" text-anchor="middle" >预测下一枚 token</text>
+<line x1="32" y1="683" x2="728" y2="683" stroke="#d0dcd9" stroke-width="2" />
+<text x="36" y="731" font-size="27" font-weight="700" fill="#102e3d" text-anchor="start" >放大其中一个投影层</text>
+<text x="719" y="731" font-size="24" font-weight="650" fill="#006e65" text-anchor="end" >LoRA  /  r = 32</text>
+<text x="53" y="842" font-size="34" font-weight="600" fill="#102e3d" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-style="italic">x</text>
+<path d="M78 832H114V791H155 M114 832V885H155" fill="none" stroke="#4c6875" stroke-width="3" />
+<rect x="154" y="760" width="332" height="62" rx="12" fill="#e2eaef" stroke="none" stroke-width="1"/>
+<text x="320" y="799.5" font-size="25" font-weight="650" fill="#4c6875" text-anchor="middle" >冻结的权重 W</text>
+<rect x="154" y="854" width="145" height="62" rx="12" fill="#d5eee6" stroke="none" stroke-width="1"/>
+<text x="226.5" y="893.84" font-size="26" font-weight="650" fill="#006e65" text-anchor="middle" >降维 A</text>
+<path d="M299 885H333" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="341" y="854" width="145" height="62" rx="12" fill="#d5eee6" stroke="none" stroke-width="1"/>
+<text x="413.5" y="893.84" font-size="26" font-weight="650" fill="#006e65" text-anchor="middle" >升维 B</text>
+<text x="519" y="875" font-size="23" font-weight="550" fill="#006e65" text-anchor="middle" >× 2</text>
+<path d="M486 791H593V805" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M486 885H593V860" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<circle cx="593" cy="832" r="24" fill="#102e3d" stroke="none" stroke-width="1"/>
+<text x="593" y="842" font-size="32" font-weight="550" fill="#fffaf0" text-anchor="middle" >+</text>
+<path d="M617 832H677" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<text x="706" y="841" font-size="34" font-weight="600" fill="#102e3d" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-style="italic">y</text>
+</svg>

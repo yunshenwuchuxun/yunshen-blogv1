@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1244" viewBox="0 0 760 1244" role="img" aria-labelledby="title desc">
+<title id="title">DeepSeekMath 7B 的一层怎么走？</title>
+<desc id="desc">按官方模型配置和 Llama 架构绘制。注意力和前馈支路各有一次残差相加。输入经过三十层，再经归一化与输出投影得到分数。</desc>
+<defs><style>text{font-family: "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}text[font-family]{font-family:inherit}text[font-family^="Menlo"]{font-family:Menlo,Consolas,monospace}text[font-family^="Georgia"]{font-family:Georgia,"Times New Roman",serif}</style><marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#4c6875"/></marker></defs>
+<rect x="0" y="0" width="760" height="1244" rx="0" fill="#f8faf8" stroke="none" stroke-width="1"/>
+<text x="33" y="45" font-size="19" font-weight="700" fill="#006e65" text-anchor="start" font-family="Menlo,Consolas,monospace">GRPO   /   7B</text>
+<text x="32" y="93" font-size="33" font-weight="700" fill="#102e3d" text-anchor="start" >DeepSeekMath 7B 的一层怎么走？</text>
+<line x1="32" y1="118" x2="728" y2="118" stroke="#d0dcd9" stroke-width="2" />
+<rect x="40" y="146" width="680" height="64" rx="12" fill="#102e3d" stroke="none" stroke-width="1"/>
+<text x="380" y="186.84" font-size="26" font-weight="650" fill="#fffaf0" text-anchor="middle" >题目 + 已生成的前文   →   token ID</text>
+<path d="M380 210 V243" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="110" y="248" width="540" height="61" rx="12" fill="#e6edf0" stroke="none" stroke-width="1"/>
+<text x="380" y="287.34" font-size="26" font-weight="650" fill="#102e3d" text-anchor="middle" >词嵌入    ·    每个位置 4,096 维</text>
+<path d="M380 309 V385" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="33" y="344" width="694" height="670" rx="21" fill="none" stroke="#96b4be" stroke-width="2"/>
+<text x="56" y="383" font-size="24" font-weight="650" fill="#4c6875" text-anchor="start" >Decoder 层</text>
+<text x="705" y="383" font-size="26" font-weight="700" fill="#006e65" text-anchor="end" font-family="Menlo,Consolas,monospace">× 30</text>
+<path d="M380 376V400" fill="none" stroke="#4c6875" stroke-width="3" />
+<circle cx="380" cy="400" r="5" fill="#4c6875" stroke="none" stroke-width="1"/>
+<path d="M380 400 V424" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="189" y="427" width="382" height="54" rx="12" fill="#e6edf0" stroke="none" stroke-width="1"/>
+<text x="380" y="462.5" font-size="25" font-weight="650" fill="#102e3d" text-anchor="middle" >RMSNorm</text>
+<path d="M380 482 V514" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="123" y="519" width="514" height="92" rx="12" fill="#d5eee6" stroke="none" stroke-width="1"/>
+<text x="380" y="555" font-size="28" font-weight="690" fill="#006e65" text-anchor="middle" >多头因果自注意力</text>
+<text x="380" y="592" font-size="25" font-weight="550" fill="#006e65" text-anchor="middle" >RoPE  ·  32 个头 × 128 维</text>
+<path d="M380 611 V641" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<circle cx="380" cy="667" r="21" fill="#102e3d" stroke="none" stroke-width="1"/>
+<text x="380" y="677" font-size="32" font-weight="600" fill="#fffaf0" text-anchor="middle" >+</text>
+<path d="M380 400H79V667H354" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<text x="95" y="646" font-size="24" font-weight="600" fill="#4c6875" text-anchor="start" >原输入</text>
+<path d="M380 689 V726" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<circle cx="380" cy="709" r="5" fill="#4c6875" stroke="none" stroke-width="1"/>
+<rect x="189" y="730" width="382" height="54" rx="12" fill="#e6edf0" stroke="none" stroke-width="1"/>
+<text x="380" y="765.5" font-size="25" font-weight="650" fill="#102e3d" text-anchor="middle" >RMSNorm</text>
+<path d="M380 784 V813" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="123" y="818" width="514" height="90" rx="12" fill="#ffe3d2" stroke="none" stroke-width="1"/>
+<text x="380" y="853" font-size="27" font-weight="680" fill="#bc4428" text-anchor="middle" >SwiGLU 前馈网络</text>
+<text x="380" y="890" font-size="25" font-weight="550" fill="#bc4428" text-anchor="middle" >4,096  →  11,008  →  4,096</text>
+<path d="M380 909 V938" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<circle cx="380" cy="964" r="21" fill="#102e3d" stroke="none" stroke-width="1"/>
+<text x="380" y="974" font-size="32" font-weight="600" fill="#fffaf0" text-anchor="middle" >+</text>
+<path d="M380 709H678V964H406" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<text x="660" y="947" font-size="24" font-weight="600" fill="#4c6875" text-anchor="end" >残差</text>
+<path d="M380 985 V1041" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="55" y="1045" width="650" height="60" rx="12" fill="#e6edf0" stroke="none" stroke-width="1"/>
+<text x="380" y="1084.18" font-size="27" font-weight="650" fill="#102e3d" text-anchor="middle" >最终 RMSNorm  →  词表投影</text>
+<path d="M380 1105 V1135" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="36" y="1140" width="688" height="69" rx="12" fill="#102e3d" stroke="none" stroke-width="1"/>
+<text x="380" y="1183.34" font-size="26" font-weight="650" fill="#fffaf0" text-anchor="middle" >102,400 个分数 → 下一枚 token 的概率</text>
+</svg>

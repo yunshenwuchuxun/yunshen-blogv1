@@ -1,0 +1,207 @@
+---
+title: 'Agentic RL 实验笔记（六）PyTrio-Jev · 五个字段都答对，有多难？'
+publishedAt: '2026-12-17'
+summary: '一张表有五个空，能否一次前向计算全部填完？沿着 Intern-Decision 的两张原图，拆开标签位置、全词表训练和候选概率。把 1,800 个预测拼回 360 条记录，再看看哪些可以放心交给模型。'
+draft: false
+image: '/static/blog/agentic-rl-pytrio-jev/cover.svg'
+tags: [Agentic RL, LLM, SFT, Jev, Paper Reading, Tech Blog]
+---
+
+<PaperCard
+	title="Intern-Decision: Efficient Multimodal Decision Making with Autoregressive Masked Language Modeling"
+	description="Tong Zhu、Zhe Xu、Zefeng He 等 · 2026"
+	links={[
+		{ label: "论文原文", url: "https://arxiv.org/abs/2610.22131" },
+		{ label: "图 1 与图 2", url: "https://arxiv.org/pdf/2610.22131#page=4" },
+		{ label: "上游实验", url: "https://datawhalechina.github.io/agentic-rl-lab/experiments/pytrio-jev/" },
+		{ label: "我的实现", url: "https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/jev.py" },
+	]}
+/>
+
+第一条评测记录上，模型把任务结果从“失败”改成了“成功”。这个判断改对了，整张表的分数却从 4 分掉到了 3 分。
+
+我把两次的输出摊开。原来不用人看的任务，现在模型要人来复核，还顺手把紧急程度从 0 提到了 2。五个格子里改动了三个，改对一个，改错两个。要是程序只看任务是否成功，我会以为这次微调很有用。要是五个格子全对才能自动放行，这条记录前后都过不了关。
+
+前两篇里，模型可以去查资料、写程序，自己决定接下来写什么。这一篇把选择压缩到几组预先列好的选项里。给它一张有五个空的表，能不能只读一次，就把所有选择和各自的把握都交出来？
+
+## 先把一条工单变成几道选择题
+
+PyTrio-Jev 是[上游实验的名字](https://datawhalechina.github.io/agentic-rl-lab/experiments/pytrio-jev/)。这里借用 Jev 这类决策接口的思路，输入一段状态和一组有类型的问题，输出每个问题的候选概率。具体怎么实现，我对照的是公开了训练方法的 [Intern-Decision](https://github.com/InternLM/Intern-Decision)。下面两张原图都来自这篇论文。我的代码用 PyTorch 在 Modal 上跑，训练的是 Qwen3.5-4B 的 LoRA。
+
+<a href="/static/blog/agentic-rl-pytrio-jev/intern-fig1.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看 Intern-Decision 图 1" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-pytrio-jev/intern-fig1.png" alt="Intern-Decision 图 1。重复扣款的工单配有三个字段。输入只含占位符，监督目标分别是 A、C、B。" />
+</a>
+
+*原图出自 [Zhu 等，Intern-Decision，图 1，第 4 页](https://arxiv.org/pdf/2610.22131#page=4)。点图可放大。*
+
+图里的顾客买了耳机，发现自己被扣了两次款，希望尽快退掉多扣的那一笔。三个问题共用这一段话，选项却有三种含义。
+
+- `team` 是类别选择。A 对应账单组，B 对应配送组，C 对应技术支持。这里选 A。
+- `urgency` 是有顺序的等级。按图中的规则，重复扣款属于高优先级，选 C，对应数值 2。
+- `refund_requested` 是布尔判断。顾客明确要求退款，选 B，表示是。
+
+同一个 B，放在第一问是配送组，放到第三问就成了肯定回答。模型只需在每个位置选一个符号，程序负责按该字段的候选表，把符号翻译回业务值。
+
+为什么费劲做这次转换？假如一个候选标签要写四个 token，另一个只要写一个，比较第一个 token 的概率未必能代表完整标签。把合法选项各自分配给一枚 token，同一行分数就能覆盖所有候选。[编码器](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/jev.py#L28-L48)按大写字母、小写字母、数字的顺序分配最多 62 个符号，还会逐个检查分词结果。任何一个符号被拆开，这套读分方法就不能直接用了。
+
+## 关键是占位符前面那一格
+
+<a href="/static/blog/agentic-rl-pytrio-jev/intern-fig2.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看 Intern-Decision 图 2" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-pytrio-jev/intern-fig2.png" alt="Intern-Decision 推理架构。共享状态、候选问题和带占位符的答案骨架，一次因果前向计算后按各字段合法候选归一化。" />
+</a>
+
+*原图出自 [Zhu 等，Intern-Decision，图 2，第 4 页](https://arxiv.org/pdf/2610.22131#page=4)。*
+
+顺着上面三条箭头往下读。状态、问题和候选项都放进提示词。接下来，程序连助手要输出的 JSON 外形也提前写好。字段名、引号、逗号一应俱全，答案的位置只留一个占位符。上一张图里金色面板上的 A、C、B 只拿来计算训练损失，模型读到的输入里没有这些答案。
+
+这里用的还是 Qwen3.5 的因果解码器。它在位置 $t$ 给出的分数，预测的是第 $t+1$ 枚 token。假如第一个占位符从位置 120 开始，账单组、配送组和技术支持的分数就该去第 119 行找。等读到第 120 行，模型已经在预测占位符后面的内容了。
+
+[我的实现](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/jev.py#L50-L71)在拼完每个字段的开引号后，立刻记录当前最后一枚 token 的下标，再拼入普通文本 `decision` 和结束引号。论文用专门的占位标记，这里用一段固定文字占住位置。只要边界记对，即使占位文字拆成了几枚 token，也知道该从哪一行取分数。
+
+最后把所有下标一次性交给模型。如果一条记录有五个字段，就从原来的语言模型输出头读出五行词表分数。整个过程中没有逐字生成 JSON，也没有给五个字段各训练一套分类头。
+
+那么，第三问能抄第一问的答案吗？因果注意力允许它看见前面的字段名和占位文字，也能看见顾客说了什么。可第一问选出的 A 从来没被填回上下文。五问可以同时算完，代价是后面的选择不能直接依赖前面已经选出的结果。需要保证几个字段互相一致时，还得单独检查这层约束。
+
+## 训练和推理，用了两个分母
+
+我第一次读代码时，在这里来回翻了好几遍。同一个位置有一整行词表分数，为什么训练时直接拿去算交叉熵，评测时却要先切出几个数字？
+
+设这一行的原始分数为 $z$，正确符号是 A，完整词表记作 $V$。[论文公式 2](https://arxiv.org/pdf/2610.22131#page=4) 对这个位置计算的损失是
+
+$$
+\ell=-\log\frac{\exp z_A}{\sum_{v\in V}\exp z_v}
+$$
+
+这里连标点、汉字和无关的英文单词都在分母里。训练要教会模型在这个位置写出正确的符号。至于开头的花括号、字段名和顾客原话，它们帮助模型理解任务，不需要模型再背一遍。
+
+到了推理阶段，程序已经知道第一问只有 A、B、C 三种合法答案。[公式 3](https://arxiv.org/pdf/2610.22131#page=5) 只在这三个候选上归一化。先把温度设为 1，就得到
+
+$$
+p(A)=\frac{\exp z_A}{\exp z_A+\exp z_B+\exp z_C}
+$$
+
+举个极端例子。假定在完整词表上，A、B、C 分别占 6%、3%、1%，其他 token 合计占 90%。现在只允许三选一，A 的概率一下变成了 60%。<strong>这 60% 的意思是，在给定的三个选项里，模型更偏向 A。</strong>拿它直接当作工单分对部门的实际成功率，还差一次校准检查。
+
+论文还试了温度缩放，把各候选的分数都除以同一个正数再归一化。温度调高，分布会更平缓，最高分的选项却不变。所以一个模型可以在准确率完全不变的情况下，把“十拿九稳”说得更诚实些。我的实验保留了原始候选概率，没有用这批测试记录去拟合温度。
+
+[原文表 3](https://arxiv.org/pdf/2610.22131#page=8)中，Intern-Decision-4B 在七项评测上的等权平均准确率为 90.02%，单看 Typed Decision 是 1,611/2,000。作者用过 17,880 条训练样本，其中 5,500 条带图。[训练设置](https://arxiv.org/pdf/2610.22131#page=16)里冻结了视觉塔和投影层，微调语言模型。下面我的小实验只用了文本，重点看五个预测怎样落回一条记录。
+
+这里的校准到底怎么检查？可以把所有预测按置信度分组，先看声称自己有八成把握的那一组，实际十次里对了几次。每组都算一次平均置信度与准确率的绝对差，再按各组样本数加权，就得到了常见的校准误差 ECE。
+
+[论文图 4](https://arxiv.org/pdf/2610.22131#page=9)给了一个很直观的例子。在 Jevbench-Hard 的 111 个问题上，4B 模型调温前后都答对 82 个，ECE 却从约 0.133 降到 0.065。作者在另一份数据上选定温度，才到这里检查成效。如果一边看这 111 道题的答案一边选温度，就很难判断换批题目还灵不灵了。
+
+## 24 步微调，哪些位置直接算损失？
+
+我从 [Typed Decisions](https://huggingface.co/datasets/LocalLLaMA/typed-decisions) 的 `all` 配置取训练集偏移 248 开始的 96 条记录，在一张 A100 上训练，每批 4 条，LoRA 秩为 32，学习率 $10^{-4}$。24 批各更新一次。这一篇做的是<strong>监督微调</strong>，每个问题都有标准标签，用不到组内采样、奖励或优势。
+
+翻开[训练记录](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/pytrio-jev/20261126-131614-6fcd99/metrics.json)，每步 `train_tokens` 都是 20。四条记录，每条五个字段，恰好有二十个位置直接计算交叉熵。其余位置仍参与前向计算，梯度也可以沿着注意力传回去。只看这个计数，不能推出模型只读了二十个 token。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开看训练与评测共用的读分过程</summary>
+
+对应 [encode_record](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/jev.py#L28-L63)、[decision_logits](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/jev.py#L66-L71)、[evaluate](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/jev.py#L74-L102) 和 [train_step](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/jev.py#L105-L123)。
+
+```text
+对一条记录
+    给每个字段的候选分配单 token 符号
+    写入字段名与开引号，记下最后一个位置
+    只写固定占位文字，另存正确符号的编号
+    把全部指定位置送入一次因果前向计算
+    训练时
+        每行在完整词表上算正确符号的交叉熵
+        除以整批字段数，累积梯度，整批更新一次
+    评测时
+        每行只保留本字段候选，算 log_softmax
+        取分数最高者，把符号映射回原来的业务值
+```
+
+日志里还有 `max_tokens` 和 `group_size`，它们来自几个任务共用的入口。[Jev 分支](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/modal_tasks.py#L62-L75)没有调用自由生成，不能把这里的组大小当成每条记录采样了几遍。
+
+</details>
+
+训练前后先测了相同的 40 条记录。200 个字段只从答对 101 个变成 103 个，正确标签的平均负对数似然却从 2.003 降到 1.079。一个概率从 0.01 涨到 0.4 的正确选项，即使仍然排第二，负对数似然也会明显下降。准确率只看有没有夺冠，因而察觉不到这类变化。
+
+开头那条记录的 `outcome` 确实翻到了第一名，模型给“成功”的候选概率约为 92.7%。可是它在 `needs_review` 和 `urgency` 上选错了，两个错项的概率分别只有 53.1% 和 52.6%。只看最有把握的那一个格子，整条记录就显得过于乐观。
+
+## 把 1,800 个字段装回 360 张表
+
+我又用[同一份适配器](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/modal_eval.py)从测试集第 40 号记录开始，分九批各取 40 条，前后用相同 ID 配对。把每个格子算一票，基座答对 912 个，打开 LoRA 后答对 1,139 个，准确率从 50.7% 升到 63.3%。
+
+![360 条记录按每条答对的字段数分组。训练前和训练后五项全对的记录分别有 6 条和 55 条，另有 105 条在训练后仍差一项。](/static/blog/agentic-rl-pytrio-jev/records.svg)
+
+换个算法，一条记录五项全对才记 1 分。基座只剩 6 条，微调后有 55 条。原先全对的 6 条里有 3 条退步，另有 52 条新进来。净增 49 条，算到整张表上，最终也只有 15.3% 能一次填对。
+
+我又按记录 ID 的前缀拆了一次。最开始固定测的 40 条全是智能体运行记录，另取的 360 条里才有客服、发票和安全事件。两个批次的题目组成差得很远。
+
+| 数据来源 | 记录数 | 字段答对数，前 → 后 | 整条全对数，前 → 后 |
+| --- | --- | --- | --- |
+| 智能体运行 | 60 | 141 → 153 | 0 → 4 |
+| 客服 | 100 | 289 → 370 | 6 → 31 |
+| 发票处理 | 100 | 257 → 286 | 0 → 8 |
+| 安全事件 | 100 | 225 → 330 | 0 → 12 |
+
+这一拆，两个问题有了不同的答案。哪个场景多填对的格子最多？安全事件，多了 105 个。哪一类多交出了最多张全对的表？客服，净增 25 条。即使两类恰好各有一百条，按不同指标给它们排序，结果也会变。
+
+再看逐格配对，净增的 227 个正确字段来自 469 个由错变对和 242 个由对变错。也就是说，假如旧系统有几个字段原本已经很好用，我得先看这些退步集中在哪里，才知道要不要把所有字段一起切换到新模型。
+
+## 只接收模型最有把握的判断呢？
+
+我最想看的是图里答对四项的那一栏。微调后有 105 条只错了一个格子，比全对的记录还多。如果允许只把一格退回去复核，能省不少工作。难点在于，评测结束后我才知道哪一格错了，真正提交时手上只有概率。
+
+于是我试了一条简单的规则，把置信度至少 90% 的字段挑出来。训练后的 1,800 个字段里有 120 个达标，其中 114 个正确。看起来这部分准确率有 95%。可要求同一张表里的五个字段都达到 90% 时，符合条件的记录有多少？
+
+<strong>零条。</strong>一个字段可以挑出一批相当可靠的预测，五个字段同时过线却连一张表都放不出去。做自动化时，光问“达到这个阈值有多准”，还得加上一句“按实际交付的单位算，能处理多少”。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开复算整条命中率、配对变化和阈值覆盖率</summary>
+
+在[实验仓库](https://github.com/yunshenwuchuxun/agentic-RL)根目录运行。使用 Python 3.10 或更高版本。这里按保存的适配器路径筛选，避免把另外一次短跑混进来。
+
+```python
+from collections import Counter
+from pathlib import Path
+import json
+
+pairs, seen = Counter(), set()
+by_task, flips = Counter(), Counter()
+high = right = auto = 0
+for path in Path("runs/heldout/pytrio-jev").glob("*/metrics.json"):
+    run = json.loads(path.read_text())
+    if run["checkpoint"] != "runs/pytrio-jev/20261126-131614-6fcd99":
+        continue
+    for rid, before, after in zip(run["eval_question_ids"],
+                                 run["eval_before"]["outcomes"],
+                                 run["eval_after"]["outcomes"], strict=True):
+        assert rid not in seen and len(before) == len(after) == 5
+        seen.add(rid)
+        a, b = (sum(f["correct"] for f in group)
+                for group in (before, after))
+        pairs[a, b] += 1
+        task = rid.rsplit("_", 1)[0]
+        for key, val in zip(("n","pre","post","ok0","ok1"),
+                            (1, a, b, a == 5, b == 5)):
+            by_task[task, key] += val
+        for x, y in zip(before, after, strict=True):
+            assert x["field"] == y["field"]
+            flips[x["correct"], y["correct"]] += 1
+        keep = [f for f in after if f["confidence"] >= .90]
+        high += len(keep)
+        right += sum(f["correct"] for f in keep)
+        auto += len(keep) == 5
+
+assert len(seen) == 360
+for side in (0, 1):
+    hist = [sum(v for k, v in pairs.items() if k[side] == i)
+            for i in range(6)]
+    print(hist, sum(i * n for i, n in enumerate(hist)))
+print(pairs[5, 5], high, right, auto)
+print(by_task, flips)
+```
+
+</details>
+
+回头再看第一张表，我会先问使用它的人，究竟是要知道任务有没有完成，还是希望五个字段都能直接写进系统。两种需求可以共用一次模型计算，验收时却得拿出两张不同的成绩单。
+
+下一篇会保留这个有限选项的接口，把输入换成两篇长报告。裁判每次只在 A 和 B 之间选一个。既然符号是由程序临时分配的，交换两篇报告的顺序，裁判还能不能选中同一篇？
+
+[上一篇 ReTool](/blog/agentic-rl-retool)　·　[系列导读](/blog/agentic-rl)　·　[下一篇 Tournament-GRPO](/blog/agentic-rl-tournament-grpo)

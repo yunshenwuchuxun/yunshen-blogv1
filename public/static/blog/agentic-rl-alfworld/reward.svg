@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="748" viewBox="0 0 760 748" role="img" aria-labelledby="ttl d"><title id="ttl">都没找到闹钟，哪条轨迹被鼓励了？</title><desc id="d">第一组四条轨迹的奖励分解及去均值后的优势。前三条优势分别为 0.05、0.05、负 0.13，第四条为 0.03。</desc><g font-family="Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif"><rect x="0" y="0" width="760" height="748" rx="0" fill="#F7FAF9"/>
+<text x="34" y="49" text-anchor="start" font-size="21" fill="#00776E" font-weight="700">ALFWORLD   /   01</text>
+<text x="34" y="99" text-anchor="start" font-size="33" fill="#102C38" font-weight="700">都没找到闹钟，哪条轨迹被鼓励了？</text>
+<path d="M34 123 L726 123" stroke="#DEE7E6" stroke-width="2"/>
+<text x="34" y="165" text-anchor="start" font-size="23" fill="#4D696F" font-weight="600">第一组 · 最多 8 步</text>
+<rect x="342" y="144" width="23" height="23" rx="5" fill="#00776E"/>
+<text x="377" y="165" text-anchor="start" font-size="22" fill="#102C38" font-weight="500">新反馈</text>
+<rect x="514" y="144" width="23" height="23" rx="5" fill="#EA9F49"/>
+<text x="549" y="165" text-anchor="start" font-size="22" fill="#102C38" font-weight="500">拿起物品</text>
+<path d="M443 191 L443 546" stroke="#4D696F" stroke-width="2"/>
+<text x="34" y="236" text-anchor="start" font-size="23" fill="#102C38" font-weight="600">1   取出光盘</text>
+<rect x="190" y="210" width="176" height="34" rx="4" fill="#00776E"/>
+<rect x="366" y="210" width="132" height="34" rx="4" fill="#EA9F49"/>
+<text x="530" y="236" text-anchor="start" font-size="24" fill="#102C38" font-weight="700">0.28</text>
+<rect x="604" y="205" width="118" height="44" rx="12" fill="#E0F1EB"/>
+<text x="663" y="236" text-anchor="middle" font-size="24" fill="#00776E" font-weight="700">+0.05</text>
+<text x="34" y="323" text-anchor="start" font-size="23" fill="#102C38" font-weight="600">2   拿起铅笔</text>
+<rect x="190" y="297" width="176" height="34" rx="4" fill="#00776E"/>
+<rect x="366" y="297" width="132" height="34" rx="4" fill="#EA9F49"/>
+<text x="530" y="323" text-anchor="start" font-size="24" fill="#102C38" font-weight="700">0.28</text>
+<rect x="604" y="292" width="118" height="44" rx="12" fill="#E0F1EB"/>
+<text x="663" y="323" text-anchor="middle" font-size="24" fill="#00776E" font-weight="700">+0.05</text>
+<text x="34" y="410" text-anchor="start" font-size="23" fill="#102C38" font-weight="600">3   空手折返</text>
+<rect x="190" y="384" width="110" height="34" rx="4" fill="#00776E"/>
+<text x="530" y="410" text-anchor="start" font-size="24" fill="#102C38" font-weight="700">0.10</text>
+<rect x="604" y="379" width="118" height="44" rx="12" fill="#FBE6D9"/>
+<text x="663" y="410" text-anchor="middle" font-size="24" fill="#BA4823" font-weight="700">−0.13</text>
+<text x="34" y="497" text-anchor="start" font-size="23" fill="#102C38" font-weight="600">4   挪动光盘</text>
+<rect x="190" y="471" width="154" height="34" rx="4" fill="#00776E"/>
+<rect x="344" y="471" width="132" height="34" rx="4" fill="#EA9F49"/>
+<text x="530" y="497" text-anchor="start" font-size="24" fill="#102C38" font-weight="700">0.26</text>
+<rect x="604" y="466" width="118" height="44" rx="12" fill="#E0F1EB"/>
+<text x="663" y="497" text-anchor="middle" font-size="24" fill="#00776E" font-weight="700">+0.03</text>
+<path d="M443 191 L443 539" stroke="#102C38" stroke-width="2"/>
+<text x="443" y="571" text-anchor="middle" font-size="22" fill="#102C38" font-weight="700">均值  0.23</text>
+<path d="M34 598 L726 598" stroke="#DEE7E6" stroke-width="2"/>
+<text x="34" y="646" text-anchor="start" font-size="25" fill="#102C38" font-weight="650">第 1 条     8 × 0.02 + 0.12 = 0.28</text>
+<text x="34" y="699" text-anchor="start" font-size="23" fill="#4D696F" font-weight="500">减去组均值，每个动作都得到 +0.05 的优势。</text>
+</g></svg>

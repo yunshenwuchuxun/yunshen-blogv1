@@ -1,0 +1,779 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="727" viewBox="0 0 760 727" role="img" aria-labelledby="title desc">
+<title id="title">184 道题里，6 道改变了正误</title>
+<desc id="desc">每格一题。训练前后始终正确 146，始终错误 32，改对 5，退步 1。</desc>
+<defs><style>text{font-family: "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}text[font-family]{font-family:inherit}text[font-family^="Menlo"]{font-family:Menlo,Consolas,monospace}text[font-family^="Georgia"]{font-family:Georgia,"Times New Roman",serif}</style><marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#4c6875"/></marker></defs>
+<rect x="0" y="0" width="760" height="727" rx="0" fill="#f8faf8" stroke="none" stroke-width="1"/>
+<text x="33" y="45" font-size="19" font-weight="700" fill="#006e65" text-anchor="start" font-family="Menlo,Consolas,monospace">GRPO   /   04</text>
+<text x="32" y="93" font-size="33" font-weight="700" fill="#102e3d" text-anchor="start" >184 道题里，6 道改变了正误</text>
+<line x1="32" y1="118" x2="728" y2="118" stroke="#d0dcd9" stroke-width="2" />
+<text x="36" y="167" font-size="24" font-weight="550" fill="#4c6875" text-anchor="start" >每行 23 题，按测试集索引从左到右读</text>
+<text x="84" y="224" font-size="21" font-weight="600" fill="#4c6875" text-anchor="end" font-family="Menlo,Consolas,monospace">10</text>
+<text x="84" y="254" font-size="21" font-weight="600" fill="#4c6875" text-anchor="end" font-family="Menlo,Consolas,monospace">33</text>
+<text x="84" y="284" font-size="21" font-weight="600" fill="#4c6875" text-anchor="end" font-family="Menlo,Consolas,monospace">56</text>
+<text x="84" y="314" font-size="21" font-weight="600" fill="#4c6875" text-anchor="end" font-family="Menlo,Consolas,monospace">79</text>
+<text x="84" y="344" font-size="21" font-weight="600" fill="#4c6875" text-anchor="end" font-family="Menlo,Consolas,monospace">102</text>
+<text x="84" y="374" font-size="21" font-weight="600" fill="#4c6875" text-anchor="end" font-family="Menlo,Consolas,monospace">125</text>
+<text x="84" y="404" font-size="21" font-weight="600" fill="#4c6875" text-anchor="end" font-family="Menlo,Consolas,monospace">148</text>
+<text x="84" y="434" font-size="21" font-weight="600" fill="#4c6875" text-anchor="end" font-family="Menlo,Consolas,monospace">171</text>
+<g>
+<title>第 10 号题 · 都对</title>
+<rect x="105" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 11 号题 · 都对</title>
+<rect x="132" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 12 号题 · 都错</title>
+<rect x="159" y="202" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 13 号题 · 都错</title>
+<rect x="186" y="202" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 14 号题 · 都错</title>
+<rect x="213" y="202" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 15 号题 · 都对</title>
+<rect x="240" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 16 号题 · 都对</title>
+<rect x="267" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 17 号题 · 都对</title>
+<rect x="294" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 18 号题 · 都对</title>
+<rect x="321" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 19 号题 · 都错</title>
+<rect x="348" y="202" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 20 号题 · 都错</title>
+<rect x="375" y="202" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 21 号题 · 都对</title>
+<rect x="402" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 22 号题 · 都对</title>
+<rect x="429" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 23 号题 · 都对</title>
+<rect x="456" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 24 号题 · 都对</title>
+<rect x="483" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 25 号题 · 都对</title>
+<rect x="510" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 26 号题 · 都对</title>
+<rect x="537" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 27 号题 · 都对</title>
+<rect x="564" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 28 号题 · 都对</title>
+<rect x="591" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 29 号题 · 都对</title>
+<rect x="618" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 30 号题 · 都对</title>
+<rect x="645" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 31 号题 · 都对</title>
+<rect x="672" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 32 号题 · 都对</title>
+<rect x="699" y="202" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 33 号题 · 都对</title>
+<rect x="105" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 34 号题 · 都对</title>
+<rect x="132" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 35 号题 · 都对</title>
+<rect x="159" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 36 号题 · 都对</title>
+<rect x="186" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 37 号题 · 都错</title>
+<rect x="213" y="232" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 38 号题 · 都对</title>
+<rect x="240" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 39 号题 · 都错</title>
+<rect x="267" y="232" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 40 号题 · 都对</title>
+<rect x="294" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 41 号题 · 都对</title>
+<rect x="321" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 42 号题 · 都对</title>
+<rect x="348" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 43 号题 · 都错</title>
+<rect x="375" y="232" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 44 号题 · 都对</title>
+<rect x="402" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 45 号题 · 都对</title>
+<rect x="429" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 46 号题 · 都对</title>
+<rect x="456" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 47 号题 · 都对</title>
+<rect x="483" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 48 号题 · 都对</title>
+<rect x="510" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 49 号题 · 都对</title>
+<rect x="537" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 50 号题 · 都对</title>
+<rect x="564" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 51 号题 · 都对</title>
+<rect x="591" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 52 号题 · 都错</title>
+<rect x="618" y="232" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 53 号题 · 都对</title>
+<rect x="645" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 54 号题 · 都对</title>
+<rect x="672" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 55 号题 · 都对</title>
+<rect x="699" y="232" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 56 号题 · 都对</title>
+<rect x="105" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 57 号题 · 都对</title>
+<rect x="132" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 58 号题 · 都错</title>
+<rect x="159" y="262" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 59 号题 · 都对</title>
+<rect x="186" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 60 号题 · 都对</title>
+<rect x="213" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 61 号题 · 都错</title>
+<rect x="240" y="262" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 62 号题 · 都错</title>
+<rect x="267" y="262" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 63 号题 · 都对</title>
+<rect x="294" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 64 号题 · 都对</title>
+<rect x="321" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 65 号题 · 都对</title>
+<rect x="348" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 66 号题 · 都对</title>
+<rect x="375" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 67 号题 · 都对</title>
+<rect x="402" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 68 号题 · 都对</title>
+<rect x="429" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 69 号题 · 都对</title>
+<rect x="456" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 70 号题 · 错变对</title>
+<rect x="483" y="262" width="23" height="24" rx="6" fill="#00786b" stroke="none" stroke-width="1"/>
+<text x="494.5" y="282" font-size="23" font-weight="750" fill="white" text-anchor="middle" >+</text>
+</g>
+<g>
+<title>第 71 号题 · 都对</title>
+<rect x="510" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 72 号题 · 都对</title>
+<rect x="537" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 73 号题 · 都对</title>
+<rect x="564" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 74 号题 · 都对</title>
+<rect x="591" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 75 号题 · 都错</title>
+<rect x="618" y="262" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 76 号题 · 都对</title>
+<rect x="645" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 77 号题 · 都对</title>
+<rect x="672" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 78 号题 · 都对</title>
+<rect x="699" y="262" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 79 号题 · 都对</title>
+<rect x="105" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 80 号题 · 都对</title>
+<rect x="132" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 81 号题 · 都对</title>
+<rect x="159" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 82 号题 · 都对</title>
+<rect x="186" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 83 号题 · 都对</title>
+<rect x="213" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 84 号题 · 都对</title>
+<rect x="240" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 85 号题 · 都对</title>
+<rect x="267" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 86 号题 · 都对</title>
+<rect x="294" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 87 号题 · 都错</title>
+<rect x="321" y="292" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 88 号题 · 都对</title>
+<rect x="348" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 89 号题 · 都错</title>
+<rect x="375" y="292" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 90 号题 · 都对</title>
+<rect x="402" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 91 号题 · 都对</title>
+<rect x="429" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 92 号题 · 都对</title>
+<rect x="456" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 93 号题 · 都错</title>
+<rect x="483" y="292" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 94 号题 · 都对</title>
+<rect x="510" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 95 号题 · 都对</title>
+<rect x="537" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 96 号题 · 都对</title>
+<rect x="564" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 97 号题 · 都错</title>
+<rect x="591" y="292" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 98 号题 · 都对</title>
+<rect x="618" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 99 号题 · 都对</title>
+<rect x="645" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 100 号题 · 都对</title>
+<rect x="672" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 101 号题 · 都对</title>
+<rect x="699" y="292" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 102 号题 · 错变对</title>
+<rect x="105" y="322" width="23" height="24" rx="6" fill="#00786b" stroke="none" stroke-width="1"/>
+<text x="116.5" y="342" font-size="23" font-weight="750" fill="white" text-anchor="middle" >+</text>
+</g>
+<g>
+<title>第 103 号题 · 都对</title>
+<rect x="132" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 104 号题 · 都对</title>
+<rect x="159" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 105 号题 · 都对</title>
+<rect x="186" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 106 号题 · 都对</title>
+<rect x="213" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 107 号题 · 都对</title>
+<rect x="240" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 108 号题 · 都对</title>
+<rect x="267" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 109 号题 · 都对</title>
+<rect x="294" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 110 号题 · 都对</title>
+<rect x="321" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 111 号题 · 都对</title>
+<rect x="348" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 112 号题 · 都对</title>
+<rect x="375" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 113 号题 · 都对</title>
+<rect x="402" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 114 号题 · 都对</title>
+<rect x="429" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 115 号题 · 都错</title>
+<rect x="456" y="322" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 116 号题 · 都对</title>
+<rect x="483" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 117 号题 · 都对</title>
+<rect x="510" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 118 号题 · 都对</title>
+<rect x="537" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 119 号题 · 都错</title>
+<rect x="564" y="322" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 120 号题 · 都对</title>
+<rect x="591" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 121 号题 · 都对</title>
+<rect x="618" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 122 号题 · 都对</title>
+<rect x="645" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 123 号题 · 都对</title>
+<rect x="672" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 124 号题 · 都对</title>
+<rect x="699" y="322" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 125 号题 · 都对</title>
+<rect x="105" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 126 号题 · 都对</title>
+<rect x="132" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 127 号题 · 都对</title>
+<rect x="159" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 128 号题 · 都对</title>
+<rect x="186" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 129 号题 · 都对</title>
+<rect x="213" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 130 号题 · 都对</title>
+<rect x="240" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 131 号题 · 都错</title>
+<rect x="267" y="352" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 132 号题 · 都对</title>
+<rect x="294" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 133 号题 · 都对</title>
+<rect x="321" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 134 号题 · 都对</title>
+<rect x="348" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 135 号题 · 都对</title>
+<rect x="375" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 136 号题 · 都对</title>
+<rect x="402" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 137 号题 · 都对</title>
+<rect x="429" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 138 号题 · 都对</title>
+<rect x="456" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 139 号题 · 都对</title>
+<rect x="483" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 140 号题 · 都对</title>
+<rect x="510" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 141 号题 · 都对</title>
+<rect x="537" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 142 号题 · 都对</title>
+<rect x="564" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 143 号题 · 都对</title>
+<rect x="591" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 144 号题 · 都对</title>
+<rect x="618" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 145 号题 · 都对</title>
+<rect x="645" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 146 号题 · 都对</title>
+<rect x="672" y="352" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 147 号题 · 都错</title>
+<rect x="699" y="352" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 148 号题 · 都对</title>
+<rect x="105" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 149 号题 · 都对</title>
+<rect x="132" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 150 号题 · 都错</title>
+<rect x="159" y="382" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 151 号题 · 错变对</title>
+<rect x="186" y="382" width="23" height="24" rx="6" fill="#00786b" stroke="none" stroke-width="1"/>
+<text x="197.5" y="402" font-size="23" font-weight="750" fill="white" text-anchor="middle" >+</text>
+</g>
+<g>
+<title>第 152 号题 · 都对</title>
+<rect x="213" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 153 号题 · 都错</title>
+<rect x="240" y="382" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 154 号题 · 都错</title>
+<rect x="267" y="382" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 155 号题 · 都对</title>
+<rect x="294" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 156 号题 · 都错</title>
+<rect x="321" y="382" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 157 号题 · 都错</title>
+<rect x="348" y="382" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 158 号题 · 都对</title>
+<rect x="375" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 159 号题 · 都错</title>
+<rect x="402" y="382" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 160 号题 · 都对</title>
+<rect x="429" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 161 号题 · 都对</title>
+<rect x="456" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 162 号题 · 都错</title>
+<rect x="483" y="382" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 163 号题 · 都错</title>
+<rect x="510" y="382" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 164 号题 · 都对</title>
+<rect x="537" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 165 号题 · 都对</title>
+<rect x="564" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 166 号题 · 都对</title>
+<rect x="591" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 167 号题 · 都对</title>
+<rect x="618" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 168 号题 · 都对</title>
+<rect x="645" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 169 号题 · 都对</title>
+<rect x="672" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 170 号题 · 都对</title>
+<rect x="699" y="382" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 171 号题 · 都对</title>
+<rect x="105" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 172 号题 · 错变对</title>
+<rect x="132" y="412" width="23" height="24" rx="6" fill="#00786b" stroke="none" stroke-width="1"/>
+<text x="143.5" y="432" font-size="23" font-weight="750" fill="white" text-anchor="middle" >+</text>
+</g>
+<g>
+<title>第 173 号题 · 都对</title>
+<rect x="159" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 174 号题 · 都对</title>
+<rect x="186" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 175 号题 · 都对</title>
+<rect x="213" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 176 号题 · 都对</title>
+<rect x="240" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 177 号题 · 都错</title>
+<rect x="267" y="412" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 178 号题 · 都对</title>
+<rect x="294" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 179 号题 · 都对</title>
+<rect x="321" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 180 号题 · 都对</title>
+<rect x="348" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 181 号题 · 都对</title>
+<rect x="375" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 182 号题 · 都对</title>
+<rect x="402" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 183 号题 · 对变错</title>
+<rect x="429" y="412" width="23" height="24" rx="6" fill="#cf452c" stroke="none" stroke-width="1"/>
+<text x="440.5" y="432" font-size="23" font-weight="750" fill="white" text-anchor="middle" >−</text>
+</g>
+<g>
+<title>第 184 号题 · 都错</title>
+<rect x="456" y="412" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 185 号题 · 都对</title>
+<rect x="483" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 186 号题 · 都错</title>
+<rect x="510" y="412" width="23" height="24" rx="3" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 187 号题 · 错变对</title>
+<rect x="537" y="412" width="23" height="24" rx="6" fill="#00786b" stroke="none" stroke-width="1"/>
+<text x="548.5" y="432" font-size="23" font-weight="750" fill="white" text-anchor="middle" >+</text>
+</g>
+<g>
+<title>第 188 号题 · 都对</title>
+<rect x="564" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 189 号题 · 都对</title>
+<rect x="591" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 190 号题 · 都对</title>
+<rect x="618" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 191 号题 · 都对</title>
+<rect x="645" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 192 号题 · 都对</title>
+<rect x="672" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<g>
+<title>第 193 号题 · 都对</title>
+<rect x="699" y="412" width="23" height="24" rx="3" fill="#648598" stroke="none" stroke-width="1"/>
+</g>
+<rect x="36" y="469" width="29" height="29" rx="5" fill="#648598" stroke="none" stroke-width="1"/>
+<text x="79" y="493" font-size="26" font-weight="550" fill="#102e3d" text-anchor="start" >始终正确</text>
+<text x="340" y="493" font-size="29" font-weight="700" fill="#102e3d" text-anchor="end" font-family="Menlo,Consolas,monospace">146</text>
+<rect x="391" y="469" width="29" height="29" rx="5" fill="#c9d3d6" stroke="none" stroke-width="1"/>
+<text x="434" y="493" font-size="26" font-weight="550" fill="#102e3d" text-anchor="start" >始终错误</text>
+<text x="695" y="493" font-size="29" font-weight="700" fill="#102e3d" text-anchor="end" font-family="Menlo,Consolas,monospace">32</text>
+<rect x="36" y="525" width="29" height="29" rx="5" fill="#00786b" stroke="none" stroke-width="1"/>
+<text x="50" y="548" font-size="25" font-weight="700" fill="white" text-anchor="middle" >+</text>
+<text x="79" y="549" font-size="26" font-weight="550" fill="#102e3d" text-anchor="start" >错 → 对</text>
+<text x="340" y="549" font-size="29" font-weight="700" fill="#102e3d" text-anchor="end" font-family="Menlo,Consolas,monospace">5</text>
+<rect x="391" y="525" width="29" height="29" rx="5" fill="#cf452c" stroke="none" stroke-width="1"/>
+<text x="405" y="548" font-size="25" font-weight="700" fill="white" text-anchor="middle" >−</text>
+<text x="434" y="549" font-size="26" font-weight="550" fill="#102e3d" text-anchor="start" >对 → 错</text>
+<text x="695" y="549" font-size="29" font-weight="700" fill="#102e3d" text-anchor="end" font-family="Menlo,Consolas,monospace">1</text>
+<line x1="32" y1="588" x2="728" y2="588" stroke="#d0dcd9" stroke-width="2" />
+<text x="34" y="635" font-size="25" font-weight="660" fill="#006e65" text-anchor="start" >改对</text>
+<text x="132" y="635" font-size="25" font-weight="550" fill="#102e3d" text-anchor="start" font-family="Menlo,Consolas,monospace">70 · 102 · 151 · 172 · 187</text>
+<text x="34" y="685" font-size="25" font-weight="660" fill="#bc4428" text-anchor="start" >退步</text>
+<text x="132" y="685" font-size="25" font-weight="550" fill="#102e3d" text-anchor="start" font-family="Menlo,Consolas,monospace">183</text>
+</svg>

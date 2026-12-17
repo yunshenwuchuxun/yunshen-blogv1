@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="656" viewBox="0 0 760 656" role="img" aria-labelledby="title desc">
+<title id="title">同样是“巴黎”，谁写下了这两个字？</title>
+<desc id="desc">每轮都能看到之前的上下文，只有查询和作答是策略生成的动作。</desc>
+<defs><style>text{font-family: "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}text[font-family]{font-family:inherit}text[font-family^="Menlo"]{font-family:Menlo,Consolas,monospace}text[font-family^="Georgia"]{font-family:Georgia,"Times New Roman",serif}</style><marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#4c6875"/></marker></defs>
+<rect x="0" y="0" width="760" height="656" rx="0" fill="#f8faf8" stroke="none" stroke-width="1"/>
+<text x="33" y="45" font-size="19" font-weight="700" fill="#006e65" text-anchor="start" font-family="Menlo,Consolas,monospace">FIELD NOTES   /   02</text>
+<text x="32" y="93" font-size="33" font-weight="700" fill="#102e3d" text-anchor="start" >同样是“巴黎”，谁写下了这两个字？</text>
+<line x1="32" y1="118" x2="728" y2="118" stroke="#d0dcd9" stroke-width="2" />
+<text x="34" y="166" font-size="25" font-weight="550" fill="#4c6875" text-anchor="start" >一次搜索的简化示例</text>
+<text x="730" y="166" font-size="25" font-weight="550" fill="#4c6875" text-anchor="end" >计入策略损失？</text>
+<line x1="54" y1="214" x2="54" y2="492" stroke="#9ebbb8" stroke-width="3" />
+<circle cx="54" cy="224" r="13" fill="#aac2c2" stroke="#f8faf8" stroke-width="5"/>
+<text x="87" y="233" font-size="26" font-weight="650" fill="#4c6875" text-anchor="start" >问题</text>
+<rect x="169" y="189" width="385" height="70" rx="12" fill="#e5ebed" stroke="none" stroke-width="1"/>
+<text x="192" y="234" font-size="27" font-weight="550" fill="#102e3d" text-anchor="start" >法国的首都是哪里？</text>
+<text x="666" y="233" font-size="27" font-weight="700" fill="#4c6875" text-anchor="middle" >跳过</text>
+<circle cx="54" cy="316" r="13" fill="#006e65" stroke="#f8faf8" stroke-width="5"/>
+<text x="87" y="325" font-size="26" font-weight="650" fill="#006e65" text-anchor="start" >查询</text>
+<rect x="169" y="281" width="385" height="70" rx="12" fill="#d5eee6" stroke="none" stroke-width="1"/>
+<text x="192" y="326" font-size="27" font-weight="550" fill="#102e3d" text-anchor="start" >法国　首都</text>
+<text x="666" y="325" font-size="27" font-weight="700" fill="#006e65" text-anchor="middle" >计入</text>
+<circle cx="54" cy="408" r="13" fill="#aac2c2" stroke="#f8faf8" stroke-width="5"/>
+<text x="87" y="417" font-size="26" font-weight="650" fill="#4c6875" text-anchor="start" >资料</text>
+<rect x="169" y="373" width="385" height="70" rx="12" fill="#e5ebed" stroke="none" stroke-width="1"/>
+<text x="192" y="418" font-size="27" font-weight="550" fill="#102e3d" text-anchor="start" >巴黎是法国首都。</text>
+<text x="666" y="417" font-size="27" font-weight="700" fill="#4c6875" text-anchor="middle" >跳过</text>
+<circle cx="54" cy="500" r="13" fill="#006e65" stroke="#f8faf8" stroke-width="5"/>
+<text x="87" y="509" font-size="26" font-weight="650" fill="#006e65" text-anchor="start" >作答</text>
+<rect x="169" y="465" width="385" height="70" rx="12" fill="#d5eee6" stroke="none" stroke-width="1"/>
+<text x="192" y="510" font-size="27" font-weight="550" fill="#102e3d" text-anchor="start" >巴黎</text>
+<text x="666" y="509" font-size="27" font-weight="700" fill="#006e65" text-anchor="middle" >计入</text>
+<path d="M557 408h22v93h-20" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<line x1="32" y1="572" x2="728" y2="572" stroke="#d0dcd9" stroke-width="2" />
+<text x="34" y="618" font-size="27" font-weight="620" fill="#102e3d" text-anchor="start" >工具写进上下文，模型决定下一步怎么答。</text>
+</svg>

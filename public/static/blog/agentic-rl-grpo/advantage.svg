@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="702" viewBox="0 0 760 702" role="img" aria-labelledby="title desc">
+<title id="title">把四份写信题的分数放到一起</title>
+<desc id="desc">第一份和第四份写完了，得一分，第二份和第三份得零分。</desc>
+<defs><style>text{font-family: "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}text[font-family]{font-family:inherit}text[font-family^="Menlo"]{font-family:Menlo,Consolas,monospace}text[font-family^="Georgia"]{font-family:Georgia,"Times New Roman",serif}</style><marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#4c6875"/></marker></defs>
+<rect x="0" y="0" width="760" height="702" rx="0" fill="#f8faf8" stroke="none" stroke-width="1"/>
+<text x="33" y="45" font-size="19" font-weight="700" fill="#006e65" text-anchor="start" font-family="Menlo,Consolas,monospace">GRPO   /   01</text>
+<text x="32" y="93" font-size="33" font-weight="700" fill="#102e3d" text-anchor="start" >把四份写信题的分数放到一起</text>
+<line x1="32" y1="118" x2="728" y2="118" stroke="#d0dcd9" stroke-width="2" />
+<text x="35" y="172" font-size="25" font-weight="550" fill="#4c6875" text-anchor="start" >答卷结尾</text>
+<text x="346" y="172" font-size="25" font-weight="550" fill="#4c6875" text-anchor="middle" >得分</text>
+<text x="493" y="172" font-size="25" font-weight="550" fill="#4c6875" text-anchor="middle" >减均值</text>
+<text x="651" y="172" font-size="25" font-weight="550" fill="#4c6875" text-anchor="middle" >再除以 σ</text>
+<rect x="30" y="196" width="700" height="73" rx="10" fill="#d5eee6" stroke="none" stroke-width="1"/>
+<circle cx="67" cy="233" r="21" fill="#006e65" stroke="none" stroke-width="1"/>
+<text x="67" y="241" font-size="23" font-weight="650" fill="#fffaf0" text-anchor="middle" font-family="Menlo,Consolas,monospace">1</text>
+<text x="108" y="243" font-size="26" font-weight="650" fill="#102e3d" text-anchor="start" >624</text>
+<text x="346" y="243" font-size="29" font-weight="600" fill="#102e3d" text-anchor="middle" font-family="Menlo,Consolas,monospace">1</text>
+<text x="493" y="243" font-size="30" font-weight="700" fill="#006e65" text-anchor="middle" font-family="Menlo,Consolas,monospace">+0.5</text>
+<text x="651" y="243" font-size="30" font-weight="700" fill="#006e65" text-anchor="middle" font-family="Menlo,Consolas,monospace">+1</text>
+<rect x="30" y="281" width="700" height="73" rx="10" fill="#ffe3d2" stroke="none" stroke-width="1"/>
+<circle cx="67" cy="318" r="21" fill="#bc4428" stroke="none" stroke-width="1"/>
+<text x="67" y="326" font-size="23" font-weight="650" fill="#fffaf0" text-anchor="middle" font-family="Menlo,Consolas,monospace">2</text>
+<text x="108" y="328" font-size="26" font-weight="650" fill="#102e3d" text-anchor="start" >讨论写信频率</text>
+<text x="346" y="328" font-size="29" font-weight="600" fill="#102e3d" text-anchor="middle" font-family="Menlo,Consolas,monospace">0</text>
+<text x="493" y="328" font-size="30" font-weight="700" fill="#bc4428" text-anchor="middle" font-family="Menlo,Consolas,monospace">−0.5</text>
+<text x="651" y="328" font-size="30" font-weight="700" fill="#bc4428" text-anchor="middle" font-family="Menlo,Consolas,monospace">−1</text>
+<rect x="30" y="366" width="700" height="73" rx="10" fill="#ffe3d2" stroke="none" stroke-width="1"/>
+<circle cx="67" cy="403" r="21" fill="#bc4428" stroke="none" stroke-width="1"/>
+<text x="67" y="411" font-size="23" font-weight="650" fill="#fffaf0" text-anchor="middle" font-family="Menlo,Consolas,monospace">3</text>
+<text x="108" y="413" font-size="26" font-weight="650" fill="#102e3d" text-anchor="start" >12 × 50 …</text>
+<text x="346" y="413" font-size="29" font-weight="600" fill="#102e3d" text-anchor="middle" font-family="Menlo,Consolas,monospace">0</text>
+<text x="493" y="413" font-size="30" font-weight="700" fill="#bc4428" text-anchor="middle" font-family="Menlo,Consolas,monospace">−0.5</text>
+<text x="651" y="413" font-size="30" font-weight="700" fill="#bc4428" text-anchor="middle" font-family="Menlo,Consolas,monospace">−1</text>
+<rect x="30" y="451" width="700" height="73" rx="10" fill="#d5eee6" stroke="none" stroke-width="1"/>
+<circle cx="67" cy="488" r="21" fill="#006e65" stroke="none" stroke-width="1"/>
+<text x="67" y="496" font-size="23" font-weight="650" fill="#fffaf0" text-anchor="middle" font-family="Menlo,Consolas,monospace">4</text>
+<text x="108" y="498" font-size="26" font-weight="650" fill="#102e3d" text-anchor="start" >624</text>
+<text x="346" y="498" font-size="29" font-weight="600" fill="#102e3d" text-anchor="middle" font-family="Menlo,Consolas,monospace">1</text>
+<text x="493" y="498" font-size="30" font-weight="700" fill="#006e65" text-anchor="middle" font-family="Menlo,Consolas,monospace">+0.5</text>
+<text x="651" y="498" font-size="30" font-weight="700" fill="#006e65" text-anchor="middle" font-family="Menlo,Consolas,monospace">+1</text>
+<line x1="32" y1="554" x2="728" y2="554" stroke="#d0dcd9" stroke-width="2" />
+<text x="33" y="600" font-size="26" font-weight="550" fill="#4c6875" text-anchor="start" >组均值 = 0.5</text>
+<text x="726" y="600" font-size="26" font-weight="550" fill="#4c6875" text-anchor="end" >总体标准差 σ = 0.5</text>
+<text x="32" y="662" font-size="27" font-weight="650" fill="#006e65" text-anchor="start" >本次实验用到“减均值”这一列。</text>
+</svg>

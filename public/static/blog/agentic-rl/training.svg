@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="897" viewBox="0 0 760 897" role="img" aria-labelledby="title desc">
+<title id="title">模型把答案交出来以后</title>
+<desc id="desc">本系列数学实验中，模型自回归生成。评测拿到回答后进行统计。训练还会利用评分反向传播，改变下一批回答的概率。</desc>
+<defs><style>text{font-family: "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}text[font-family]{font-family:inherit}text[font-family^="Menlo"]{font-family:Menlo,Consolas,monospace}text[font-family^="Georgia"]{font-family:Georgia,"Times New Roman",serif}</style><marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#4c6875"/></marker></defs>
+<rect x="0" y="0" width="760" height="897" rx="0" fill="#f8faf8" stroke="none" stroke-width="1"/>
+<text x="33" y="45" font-size="19" font-weight="700" fill="#006e65" text-anchor="start" font-family="Menlo,Consolas,monospace">FIELD NOTES   /   04</text>
+<text x="32" y="93" font-size="33" font-weight="700" fill="#102e3d" text-anchor="start" >模型把答案交出来以后</text>
+<line x1="32" y1="118" x2="728" y2="118" stroke="#d0dcd9" stroke-width="2" />
+<rect x="36" y="145" width="688" height="63" rx="12" fill="#102e3d" stroke="none" stroke-width="1"/>
+<text x="380" y="185.34" font-size="26" font-weight="650" fill="#fffaf0" text-anchor="middle" >给定一道问题</text>
+<path d="M380 208V242" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="132" y="246" width="496" height="63" rx="12" fill="#d5eee6" stroke="none" stroke-width="1"/>
+<text x="380" y="286.34" font-size="26" font-weight="650" fill="#006e65" text-anchor="middle" >策略模型   ·   计算下一个词的概率</text>
+<path d="M380 309V342" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="132" y="346" width="496" height="63" rx="12" fill="#e9eff1" stroke="none" stroke-width="1"/>
+<text x="380" y="386.34" font-size="26" font-weight="650" fill="#102e3d" text-anchor="middle" >选择 token，接在已有文字后面</text>
+<path d="M628 377H694V277H633" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<text x="658" y="330" font-size="22" font-weight="550" fill="#4c6875" text-anchor="middle" >再写</text>
+<path d="M380 409V445H176M380 445H549" fill="none" stroke="#4c6875" stroke-width="3" />
+<path d="M176 445V476" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M549 445V476" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="34" y="481" width="287" height="63" rx="12" fill="#102e3d" stroke="none" stroke-width="1"/>
+<text x="177.5" y="521.34" font-size="26" font-weight="650" fill="#fffaf0" text-anchor="middle" >答题时</text>
+<rect x="370" y="481" width="358" height="63" rx="12" fill="#006e65" stroke="none" stroke-width="1"/>
+<text x="549" y="521.34" font-size="26" font-weight="650" fill="#fffaf0" text-anchor="middle" >训练时多走几步</text>
+<path d="M177 544V577" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="34" y="582" width="287" height="64" rx="12" fill="#e9eff1" stroke="none" stroke-width="1"/>
+<text x="177.5" y="622.84" font-size="26" font-weight="650" fill="#102e3d" text-anchor="middle" >交出回答</text>
+<path d="M549 544v34" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="370" y="582" width="358" height="64" rx="12" fill="#ffe3d2" stroke="none" stroke-width="1"/>
+<text x="549" y="622.5" font-size="25" font-weight="650" fill="#bc4428" text-anchor="middle" >评分器给分</text>
+<path d="M549 646v34" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="370" y="684" width="358" height="64" rx="12" fill="#ffe3d2" stroke="none" stroke-width="1"/>
+<text x="549" y="724.5" font-size="25" font-weight="650" fill="#bc4428" text-anchor="middle" >同题比较，算优势</text>
+<path d="M549 748v34" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="370" y="786" width="358" height="64" rx="12" fill="#d5eee6" stroke="none" stroke-width="1"/>
+<text x="549" y="826.5" font-size="25" font-weight="650" fill="#006e65" text-anchor="middle" >反向传播，更新 LoRA</text>
+<path d="M370 818H18V276H127" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<text x="184" y="796" font-size="24" font-weight="650" fill="#006e65" text-anchor="middle" >下一批再采样</text>
+</svg>

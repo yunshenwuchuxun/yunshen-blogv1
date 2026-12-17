@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1132" viewBox="0 0 760 1132" role="img" aria-labelledby="title desc">
+<title id="title">Algorithm 1 里的三层循环</title>
+<desc id="desc">最外层固定参考策略。每批固定旧策略采样。内层更新当前策略。整轮采样结束后，奖励模型才继续训练。</desc>
+<defs><style>text{font-family: "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}text[font-family]{font-family:inherit}text[font-family^="Menlo"]{font-family:Menlo,Consolas,monospace}text[font-family^="Georgia"]{font-family:Georgia,"Times New Roman",serif}</style><marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#4c6875"/></marker></defs>
+<rect x="0" y="0" width="760" height="1132" rx="0" fill="#f8faf8" stroke="none" stroke-width="1"/>
+<text x="33" y="45" font-size="19" font-weight="700" fill="#006e65" text-anchor="start" font-family="Menlo,Consolas,monospace">GRPO   /   02</text>
+<text x="32" y="93" font-size="33" font-weight="700" fill="#102e3d" text-anchor="start" >Algorithm 1 里的三层循环</text>
+<line x1="32" y1="118" x2="728" y2="118" stroke="#d0dcd9" stroke-width="2" />
+<rect x="38" y="146" width="684" height="64" rx="12" fill="#102e3d" stroke="none" stroke-width="1"/>
+<text x="380" y="187.18" font-size="27" font-weight="650" fill="#fffaf0" text-anchor="middle" >初始策略    ←    指令微调后的模型</text>
+<path d="M380 210V235" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="32" y="239" width="696" height="799" rx="20" fill="#e3ebf0" stroke="none" stroke-width="1"/>
+<text x="61" y="289" font-size="28" font-weight="730" fill="#102e3d" text-anchor="start" >每轮   I</text>
+<text x="697" y="289" font-size="27" font-weight="620" fill="#102e3d" text-anchor="end" >固定本轮参考策略</text>
+<rect x="62" y="318" width="636" height="569" rx="18" fill="#d5eee6" stroke="none" stroke-width="1"/>
+<text x="88" y="367" font-size="28" font-weight="720" fill="#006e65" text-anchor="start" >每批   M</text>
+<text x="673" y="367" font-size="26" font-weight="620" fill="#006e65" text-anchor="end" >刷新旧策略，抽取一批题</text>
+<rect x="98" y="396" width="564" height="60" rx="12" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="380" y="434.84" font-size="26" font-weight="650" fill="#102e3d" text-anchor="middle" >每道题生成 G 份回答</text>
+<path d="M380 456V483" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="98" y="487" width="564" height="60" rx="12" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="380" y="525.84" font-size="26" font-weight="650" fill="#102e3d" text-anchor="middle" >奖励模型评分，按题计算优势</text>
+<path d="M380 547V578" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="97" y="582" width="566" height="263" rx="15" fill="#ffe3d2" stroke="none" stroke-width="1"/>
+<text x="125" y="630" font-size="27" font-weight="680" fill="#bc4428" text-anchor="start" >每次更新   μ</text>
+<text x="638" y="630" font-size="24" font-weight="580" fill="#bc4428" text-anchor="end" >复用这批回答</text>
+<rect x="127" y="660" width="470" height="59" rx="12" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="362" y="698.34" font-size="26" font-weight="650" fill="#102e3d" text-anchor="middle" >重算当前概率，求目标值</text>
+<path d="M362 719V750" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="127" y="754" width="470" height="59" rx="12" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="362" y="792.34" font-size="26" font-weight="650" fill="#102e3d" text-anchor="middle" >反向传播，更新当前策略</text>
+<path d="M597 783H631V690H603" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M380 886V917" fill="none" stroke="#4c6875" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="67" y="922" width="625" height="75" rx="12" fill="#102e3d" stroke="none" stroke-width="1"/>
+<text x="379.5" y="968" font-size="25" font-weight="650" fill="#fffaf0" text-anchor="middle" >用新样本与回放数据继续训练奖励模型</text>
+<text x="380" y="1093" font-size="25" font-weight="580" fill="#4c6875" text-anchor="middle" >下一轮会用更新后的策略重新设置参考点。</text>
+</svg>

@@ -1,0 +1,245 @@
+---
+title: 'Agentic RL 实验笔记（一）GRPO · 四份答案，两对两错，模型该向谁学？'
+publishedAt: '2026-12-17'
+summary: '对着 DeepSeekMath 原图读 GRPO，用一道写信题算出四份回答的优势。再看 Qwen3.5-4B 的训练记录，为什么一批回答答对了 75%，模型却一次也没更新？'
+draft: false
+image: '/static/blog/agentic-rl-grpo/cover.svg'
+tags: [Agentic RL, LLM, RL, GRPO, Paper Reading, Tech Blog]
+---
+
+<PaperCard
+	title="DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+	description="Zhihong Shao、Peiyi Wang 等 · DeepSeek-AI、清华大学、北京大学 · 2024"
+	links={[
+		{ label: "论文原文", url: "https://arxiv.org/abs/2402.03300" },
+		{ label: "论文图 4 与公式 3", url: "https://arxiv.org/pdf/2402.03300#page=13" },
+		{ label: "算法原文", url: "https://arxiv.org/pdf/2402.03300#page=14" },
+		{ label: "我的实验代码", url: "https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/grpo.py" },
+	]}
+/>
+
+James 每周给两位朋友写两次信，每次给每人写 3 页。一年按 52 周算，他要写多少页？
+
+我让模型答了四次。第一份和第四份写出了 624，第二份还在纠结“每周两次”怎么理解。第三份最可惜，已经算出每周 12 页，接着写到 $12 \times 50 = 600$，又写了个 $12 \times$，就用完了生成额度。
+
+按最终答案打分，两份 1 分，两份 0 分。<strong>第三份已经算对了每周的页数，训练时能拿到部分分吗？</strong>
+
+## 从 PPO 到 GRPO，少了哪个模型？
+
+[DeepSeekMath](https://arxiv.org/abs/2402.03300) 从一个 7B 代码模型出发，分三步训练它解数学题。作者先把筛选出的数学网页与代码、论文等混合起来继续预训练，得到 Base。接着用约 77.6 万条解题示范做监督微调，得到 Instruct。最后让模型自己作答，根据得分调整参数，得到 RL 版。
+
+拿写信题来说，监督微调时，老师可以直接示范 $3\times2\times2\times52=624$。到了强化学习阶段，模型可能先算每人一年收到几页，也可能先算一周总共写几页。两种写法都有机会拿高分。
+
+论文提出的 GRPO（Group Relative Policy Optimization，组相对策略优化）用在最后一步。模型仍用解码器逐个预测下一个 token。看图里黄色方框的变化，就能找到 GRPO 的创新点。
+
+<a href="/static/blog/agentic-rl-grpo/deepseekmath-fig4.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看论文图 4" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-grpo/deepseekmath-fig4.png" alt="DeepSeekMath 图 4。PPO 训练策略模型和价值模型，GRPO 用同题多份回答的分数估计优势，只更新策略模型。" />
+</a>
+
+*图源为 [Shao 等，DeepSeekMath，图 4](https://arxiv.org/pdf/2402.03300#page=13)，点图可放大。黄色表示参与训练，蓝色表示暂时冻结。*
+
+上半图是 PPO。策略模型（Policy Model）读入题目 $q$，生成回答 $o$。奖励模型给整份回答打分。价值模型（Value Model）则要预测，写到“每周 12 页”时，照模型现在的水平继续写，最后大概能得多少分？
+
+假设最后拿到 1 分。如果之前估计能拿 0.8 分，就比预期好 0.2 分。如果只预期拿 0.1 分，就超出了整整 0.9 分。这种相对预期的好坏叫<strong>优势</strong>。图里的 GAE 会综合多个位置的估计来算优势。为了估计这条基线，可能要额外训练一个和策略模型差不多大的网络。
+
+再看下半图。黄色的价值模型消失了，取而代之的是一列回答 $o_1,\ldots,o_G$。GRPO 让策略模型把同一道题做很多次，用这些回答的平均分当作基线。这样省下了训练价值模型的开销，代价是每道题需要多次生成。[论文实验](https://arxiv.org/pdf/2402.03300#page=15)里，每题采样 64 次。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开看图中 Policy Model 的内部结构</summary>
+
+DeepSeekMath 7B 的 [Base](https://huggingface.co/deepseek-ai/deepseek-math-7b-base/blob/main/config.json) 和 [RL](https://huggingface.co/deepseek-ai/deepseek-math-7b-rl/blob/main/config.json) 版本都用 30 层 Llama 解码器。下图按官方配置绘制。每读入一段前文，模型就给出下一个 token 的概率分布。
+
+![DeepSeekMath 7B 解码器按官方配置绘制。每层包含因果自注意力和前馈网络，隐藏维度为 4096，共 32 个注意力头。](/static/blog/agentic-rl-grpo/decoder.svg)
+
+</details>
+
+## 四份答案怎么算优势？
+
+拿写信题试一次。四个分数是 $[1,0,0,1]$，平均分是 $0.5$。按论文的[结果监督](https://arxiv.org/pdf/2402.03300#page=14)做法，每份回答的分数先减去组均值，再除以组内标准差。
+
+$$
+A_i=\frac{r_i-\operatorname{mean}(r)}{\operatorname{std}(r)}
+$$
+
+![四份回答减去均值得到正负 0.5，按总体标准差 0.5 缩放后得到正负 1。我的实验只减均值。](/static/blog/agentic-rl-grpo/advantage.svg)
+
+这里用总体标准差 $0.5$，所以第一、四份的优势是 $+1$，第二、三份是 $-1$。正值鼓励模型在相同前文下提高这些 token 的概率，负值则反过来。
+
+如果第四份也没写完呢？分数变成 $[1,0,0,0]$，均值降到 $0.25$，标准差约为 $0.433$。第一份还是写了 624，优势却从 $1$ 变成了 $0.75/0.433\approx1.73$。其余三份各得约 $-0.58$。<strong>同一份正确答案，在一组里越难得，得到的正向权重就越大。</strong>如果四份同分，标准差为零，不能直接套公式。我的代码会跳过这一组。
+
+只看结果时，第三份答卷拿不到部分分。整份回答里的每个 token 都分到同一个优势，连“每周 12 页”也分到了 $-1$。论文还讨论了[过程监督](https://arxiv.org/pdf/2402.03300#page=14)，把推理拆开，在每一步末尾打分。这样才有机会分清模型在哪一步算对了，又从哪里开始走偏。
+
+## 把公式放回 Algorithm 1
+
+![迭代版 GRPO 的三层循环。每轮固定参考策略，每批刷新旧策略并采样，最内层用这批回答更新当前策略。](/static/blog/agentic-rl-grpo/algorithm.svg)
+
+读[算法原文](https://arxiv.org/pdf/2402.03300#page=14)时，我一开始把“旧策略”和“参考策略”当成了同一份模型。假设第一批训练把模型从甲更新到乙。第二批写答案的旧策略已经换成乙，参考策略还停在甲。
+
+**旧策略用来衡量同一个 token 的概率变了多少。** 固定题目和已经写出的前文，把当前策略选中这个 token 的概率除以旧策略当时的概率，记作 $\rho$。比如从 20% 升到 25%，概率比就是 1.25。
+
+把优势 $A$ 乘上这个比值，就能看出训练方向。$A$ 为正时，增大 $\rho$ 能提高目标值。$A$ 为负时，减小 $\rho$ 才有利。论文还沿用了 PPO 的裁剪，下面是[公式 3](https://arxiv.org/pdf/2402.03300#page=13) 中单个 token 对应的部分。
+
+$$
+\min(\rho A,c(\rho)A)-\beta D_{\mathrm{KL}}
+$$
+
+$c(\rho)$ 表示裁剪后的概率比。假设裁剪范围是 0.8 到 1.2，且 $A=1$，那么刚才的 1.25 和 1.2 取较小值，只算 1.2。即便把概率从 25% 继续推到 30%，这一项也不会再增加。
+
+**参考策略管的是整轮训练累积的偏移。** 每批只改一点，几批之后也可能离甲很远。图 4 下半部分标着 KL 的弧线对应公式最后一项，它衡量当前策略和参考策略的分布差异。系数 $\beta$ 越大，偏离参考策略的代价越高。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开看 12 行伪代码和负优势的裁剪例子</summary>
+
+```text
+01  从指令微调权重初始化当前策略
+02  重复 I 轮
+03      记录当前策略，作为本轮的参考策略
+04      重复 M 个批次
+05          抽取一批问题
+06          记录当前策略，作为本批的旧策略
+07          用旧策略为每题采样 G 份回答，保存旧概率
+08          用奖励模型评价这些回答
+09          同题内比较，把优势分到每个回答位置
+10          复用当前批次，重复 μ 次
+11              重算当前概率，沿目标函数的梯度更新策略
+12      用本轮数据和历史样本继续训练奖励模型
+```
+
+第 12 行和第 4 行对齐。整轮结束，作者才把新样本和 10% 的历史数据混合，继续训练奖励模型。论文主实验中每批只更新一次，即 $\mu=1$。
+
+一般把概率比限制在 $[1-\epsilon,1+\epsilon]$ 之间。沿用上面的例子，取 $\epsilon=0.2$。若 $A=-1$，且 $\rho=0.5$，裁剪前后分别得到 $-0.5$ 和 $-0.8$。取较小的 $-0.8$，所以继续压低概率也没有额外收益。KL 项另算。
+
+最后，论文先在每份回答的 token 上取平均，再对组内回答取平均。这样一份长答案和一份短答案在组内占同样的权重。
+
+</details>
+
+## 模型学会了更多题吗？
+
+看[论文表 5](https://arxiv.org/pdf/2402.03300#page=12)中不调用工具、逐步推理的结果。从 Instruct 到 RL，GSM8K 的准确率从 82.9% 升到 88.2%，MATH 从 46.8% 升到 51.7%。
+
+多拿的分数来自以前完全不会做的题，还是以前偶尔能做对、现在更常做对的题？
+
+在[图 7 的实验](https://arxiv.org/pdf/2402.03300#page=21)里，作者让模型每题作答 $K$ 次。只要有一份答对就算通过，叫 Pass@K。让这些回答投票，得票最多的答案正确才算通过，叫 Maj@K。比如写信题做五次，原来一次答 624、四次答 312，后来四次答 624、一次答 312。两组都通过了 Pass@5，只有后一组通过了 Maj@5。
+
+论文中，多数票成绩提高了，至少答对一次的成绩却没有相应提高。这也提醒我，看自己实验的分数时，得把前后两份答案找出来对照。
+
+## 采样四步，为什么只更新了两次？
+
+我在一张 A10 上给 Qwen3.5-4B 挂了秩为 32 的 LoRA，取 GSM8K 训练集前 16 道题。每批 4 题，每题采样 4 次，每份最多写 384 个 token。
+
+[判分函数](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/grpo.py#L43-L58)取最后一个方框里的数字，跟标准答案比。写出 `\boxed{624.0}` 能拿到 1 分，只列出正确算式却没有交出方框答案，得 0 分。
+
+我用的是简化版 GRPO。算优势时只减均值，不除以标准差。更新时省去概率比裁剪和显式 KL 惩罚，按有效组的回答 token 总数取平均。因此，长回答占的比重更大。
+
+![四步分别答对 16、14、8、12 份。有效组依次是 0、1、2、0，进入训练的回答 token 为 0、1260、2634、0。](/static/blog/agentic-rl-grpo/steps.svg)
+
+第一步 16 份回答全对，每题都没有组内分差，优化器没动。
+
+翻开[第二步的记录](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/grpo/20261126-122214-e3f247/metrics.json)，16 份答对了 14 份。两份零分都出在写信题。其余三题各自的平均分都是 1，每份减掉 1，优势就全归零了。于是，<strong>第一次更新只用了开头那四份答卷</strong>，优势依次是 $+0.5,-0.5,-0.5,+0.5$。
+
+四份答卷合起来有 1,260 个 token。采样时，程序已经记下每个 token 被选中时的对数概率。现在让模型沿着原文再读一遍，在相同位置重新算概率。这次保留梯度，才能沿着概率比把信号传回 LoRA 参数。
+
+采样后还没更新参数。假如新旧概率相等，比值都是 1，模型还能学吗？
+
+能。把采样时存下来的对数概率记作常数 $x_0$，重算得到的对数概率记作 $x$。概率比是 $e^{x-x_0}$。在 $x=x_0$ 处，它的值是 1，对 $x$ 的导数也是 1。乘上优势后，正负两种信号都能传回去。这批四份答卷累积出的梯度范数约为 $0.499$，优化器走了第一步。
+
+第三步又有两组贡献了 2,634 个 token，优化器走了第二步。
+
+第四步答对了 12 份，正确率 75%，怎么连一次更新都没有？把答案按题排开，三组全对、一组全错，四组各自都没有分差。如果把四个错误分到四道题里，正确率仍是 75%，却会有四组可以学。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开看第二步的梯度和复算代码</summary>
+
+在[实验仓库](https://github.com/yunshenwuchuxun/agentic-RL/tree/42b3b87bafd835c200a63a278a2ab3ad8bea2249)根目录用 Python 读取训练日志，核对写信题的回答末尾和优势。
+
+```python
+from pathlib import Path
+from statistics import mean
+import json
+
+run = Path("runs/grpo/20261126-122214-e3f247")
+step = json.loads((run / "metrics.json").read_text())["history"][1]
+answers = step["examples"]
+center = mean(a["reward"] for a in answers)
+for a in answers:
+    weight = a["reward"] - center
+    assert weight == a["advantage"]
+    print(f"{weight:+.1f}", repr(a["answer"][-36:]))
+```
+
+下面抽出[训练循环](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/grpo.py#L207-L237)中的 [GRPO 损失](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/grpo.py#L137-L155)。这四份回答共 1,260 个 token，所以每份的分母都是 1,260。四份梯度累加完，优化器才走一步。
+
+```python
+for prompt, rollout, advantage in training_samples:
+    new_logp = completion_logprobs(model, prompt, rollout.tokens)
+    log_ratio = new_logp - rollout.old_logprobs
+    loss = -(log_ratio.exp() * advantage).sum() / train_tokens
+    loss.backward()
+```
+
+这里用新旧概率相等的情形说明梯度从哪里来。实际日志里，逐个 token 采样和整段重算得到的对数概率有差异，第二步最大的绝对差约为 0.367。
+
+若要重跑，配置好 Modal 后执行以下命令会启动云端 GPU 作业。
+
+```bash
+modal run modal_train.py --algorithm grpo \
+  --steps 4 --batch-size 4 --group-size 4 \
+  --max-tokens 384 --seed 43 --math-dataset gsm8k \
+  --train-offset 0 --eval-offset 4 --eval-size 6
+```
+
+</details>
+
+## 多答对四道题，变的是哪几道？
+
+训练前后先用相同的 6 道题做测试，答对数从 5 降到了 4。我用[同一份 LoRA 另测了 184 道题](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/modal_eval.py)，开关 LoRA 各跑一次，均用贪心生成，上限仍为 384 个 token。这次从 147 道升到了 151 道。
+
+![184 道题的配对结果。146 题始终正确，32 题始终错误，5 题改对，第 183 题由对变错。](/static/blog/agentic-rl-grpo/paired.svg)
+
+净增 4 道，实际有 6 道换了结果。5 道改对的题里，3 道原先写到上限还没写完，后来写完了。唯一退步的第 183 题恰好相反。
+
+[第 172 题](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/grpo/20261127-051259-6e8a79/metrics.json)问四只鸟的年龄之和。基座已经列出了四只鸟的年龄，写着写着却开始怀疑两个名字指的是同一只鸟，直到用完 384 个 token。打开 LoRA 后，它把最后一步加法做完了，$19+16+8+8=51$。
+
+我又把全部 184 道题的截断标记对了一遍。训练前有 27 份回答被截断，训练后有 26 份，只少了 1 份。逐题看才发现，4 道从截断变成写完，另有 3 道反过来。只看总数，这些变化几乎全抵消了。
+
+[第 187 题](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/grpo/20261127-064136-9ee34f/metrics.json)问借 100 美元，月利率 2%，三个月后还多少。题目没说利息是否计入下一期本金。基座按复利算出 $100\times1.02^3\approx106.12$，打开 LoRA 后改按单利算出 $100+3\times2=106$。标准答案采用单利，后者得了分。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开复算 184 道题的配对结果</summary>
+
+在仓库根目录用 Python 3.10 或更高版本运行。先从[评测记录](https://github.com/yunshenwuchuxun/agentic-RL/tree/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/grpo)中筛出这份适配器和生成上限，再逐题检查正误与截断标记。
+
+```python
+from collections import Counter
+from pathlib import Path
+import json
+
+checkpoint = "runs/grpo/20261126-122214-e3f247"
+pairs, limits, seen = Counter(), Counter(), set()
+for path in sorted(Path("runs/heldout/grpo").glob("*/metrics.json")):
+    batch = json.loads(path.read_text())
+    if batch["checkpoint"] != checkpoint or batch["max_tokens"] != 384:
+        continue
+    rows = zip(batch["eval_question_ids"],
+               batch["eval_before"]["outcomes"],
+               batch["eval_after"]["outcomes"], strict=True)
+    for i, (qid, before, after) in enumerate(rows, batch["offset"]):
+        assert qid not in seen
+        seen.add(qid)
+        pair = (before["correct"], after["correct"])
+        pairs[pair] += 1
+        limits[before["truncated"], after["truncated"]] += 1
+        if pair[0] != pair[1]:
+            print(i, pair, before["truncated"], after["truncated"])
+assert len(seen) == 184
+print(pairs)
+print(limits)
+```
+
+</details>
+
+这次多拿的 4 分里，有的来自终于写完的答案，有的来自更符合标准答案的计算假设。仅凭这一次训练，还不能断言模型的数学推理能力提高了。
+
+回到开头那份停在 $12\times$ 的答卷。下一步我想固定这两份权重和同一批题，把生成上限一起放宽到 768。如果两边都能写完，这 6 道题里还有几道会改变结果？
+
+[系列导读](/blog/agentic-rl)　·　[下一篇 GSPO](/blog/agentic-rl-gspo)　·　[训练与评测记录](https://github.com/yunshenwuchuxun/agentic-RL/tree/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs)

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="631" viewBox="0 0 760 631" role="img" aria-labelledby="title desc">
+<title id="title">裁剪比例里的分母有多大？</title>
+<desc id="desc">每格是一份回答，计数而非原采样顺序。第二步四份中一份、第三步十六份中九份触发裁剪。</desc>
+<style>text {font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="760" height="631" fill="#f8faf8" rx="0" stroke="none" stroke-width="2"/>
+<text x="32" y="44" font-size="20" fill="#006e65" font-weight="700" text-anchor="start" >GSPO　/　01</text>
+<text x="32" y="94" font-size="33" fill="#102e3d" font-weight="700" text-anchor="start" >裁剪比例里的分母有多大？</text>
+<line x1="32" y1="118" x2="728" y2="118" stroke="#cbd9d9" stroke-width="2"/>
+<text x="34" y="180" font-size="29" fill="#102e3d" font-weight="720" text-anchor="start" >第 2 步</text>
+<text x="165" y="180" font-size="24" fill="#4c6875" font-weight="580" text-anchor="start" >1,260 个回答 token</text>
+<text x="722" y="180" font-size="28" fill="#006e65" font-weight="700" text-anchor="end" >1 / 4 = 25%</text>
+<rect x="34" y="208" width="35" height="61" fill="#006e65" rx="7" stroke="none" stroke-width="2"/>
+<text x="51.5" y="247" font-size="24" fill="#fff" font-weight="700" text-anchor="middle" >✓</text>
+<rect x="77" y="208" width="35" height="61" fill="#e4ecee" rx="7" stroke="none" stroke-width="2"/>
+<rect x="120" y="208" width="35" height="61" fill="#e4ecee" rx="7" stroke="none" stroke-width="2"/>
+<rect x="163" y="208" width="35" height="61" fill="#e4ecee" rx="7" stroke="none" stroke-width="2"/>
+<line x1="34" y1="325" x2="726" y2="325" stroke="#cbd9d9" stroke-width="2"/>
+<text x="34" y="375" font-size="29" fill="#102e3d" font-weight="720" text-anchor="start" >第 3 步</text>
+<text x="165" y="375" font-size="24" fill="#4c6875" font-weight="580" text-anchor="start" >5,819 个回答 token</text>
+<text x="722" y="375" font-size="28" fill="#006e65" font-weight="700" text-anchor="end" >9 / 16 = 56.25%</text>
+<rect x="34" y="403" width="35" height="61" fill="#006e65" rx="7" stroke="none" stroke-width="2"/>
+<text x="51.5" y="442" font-size="24" fill="#fff" font-weight="700" text-anchor="middle" >✓</text>
+<rect x="77" y="403" width="35" height="61" fill="#006e65" rx="7" stroke="none" stroke-width="2"/>
+<text x="94.5" y="442" font-size="24" fill="#fff" font-weight="700" text-anchor="middle" >✓</text>
+<rect x="120" y="403" width="35" height="61" fill="#006e65" rx="7" stroke="none" stroke-width="2"/>
+<text x="137.5" y="442" font-size="24" fill="#fff" font-weight="700" text-anchor="middle" >✓</text>
+<rect x="163" y="403" width="35" height="61" fill="#006e65" rx="7" stroke="none" stroke-width="2"/>
+<text x="180.5" y="442" font-size="24" fill="#fff" font-weight="700" text-anchor="middle" >✓</text>
+<rect x="206" y="403" width="35" height="61" fill="#006e65" rx="7" stroke="none" stroke-width="2"/>
+<text x="223.5" y="442" font-size="24" fill="#fff" font-weight="700" text-anchor="middle" >✓</text>
+<rect x="249" y="403" width="35" height="61" fill="#006e65" rx="7" stroke="none" stroke-width="2"/>
+<text x="266.5" y="442" font-size="24" fill="#fff" font-weight="700" text-anchor="middle" >✓</text>
+<rect x="292" y="403" width="35" height="61" fill="#006e65" rx="7" stroke="none" stroke-width="2"/>
+<text x="309.5" y="442" font-size="24" fill="#fff" font-weight="700" text-anchor="middle" >✓</text>
+<rect x="335" y="403" width="35" height="61" fill="#006e65" rx="7" stroke="none" stroke-width="2"/>
+<text x="352.5" y="442" font-size="24" fill="#fff" font-weight="700" text-anchor="middle" >✓</text>
+<rect x="378" y="403" width="35" height="61" fill="#006e65" rx="7" stroke="none" stroke-width="2"/>
+<text x="395.5" y="442" font-size="24" fill="#fff" font-weight="700" text-anchor="middle" >✓</text>
+<rect x="421" y="403" width="35" height="61" fill="#e4ecee" rx="7" stroke="none" stroke-width="2"/>
+<rect x="464" y="403" width="35" height="61" fill="#e4ecee" rx="7" stroke="none" stroke-width="2"/>
+<rect x="507" y="403" width="35" height="61" fill="#e4ecee" rx="7" stroke="none" stroke-width="2"/>
+<rect x="550" y="403" width="35" height="61" fill="#e4ecee" rx="7" stroke="none" stroke-width="2"/>
+<rect x="593" y="403" width="35" height="61" fill="#e4ecee" rx="7" stroke="none" stroke-width="2"/>
+<rect x="636" y="403" width="35" height="61" fill="#e4ecee" rx="7" stroke="none" stroke-width="2"/>
+<rect x="679" y="403" width="35" height="61" fill="#e4ecee" rx="7" stroke="none" stroke-width="2"/>
+<line x1="34" y1="504" x2="726" y2="504" stroke="#cbd9d9" stroke-width="2"/>
+<text x="34" y="551" font-size="26" fill="#102e3d" font-weight="600" text-anchor="start" >每格代表一份有效回答，深色表示触发裁剪。</text>
+<text x="34" y="593" font-size="24" fill="#4c6875" font-weight="580" text-anchor="start" >方格只表示数量，日志没有记录是哪一份。</text>
+</svg>

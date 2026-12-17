@@ -1,0 +1,175 @@
+---
+title: 'Agentic RL 实验笔记（十四）Vision GRPO · 给答案写了半个方框，模型终于开始更新了'
+publishedAt: '2026-12-17'
+summary: '把 GeoQA 原论文的几何求解器和 Qwen3.5-4B 的图文输入拆开看。四组自由生成全是零分，换成补全选项后有了五次更新。再翻开三道固定测试题，看看相同的 1/3 遮住了哪些变化。'
+draft: false
+image: '/static/blog/agentic-rl-vision-grpo/cover.svg'
+tags: [Agentic RL, LLM, RL, Vision GRPO, GeoQA, Paper Reading, Tech Blog]
+---
+
+<PaperCard
+	title="GeoQA: A Geometric Question Answering Benchmark Towards Multimodal Numerical Reasoning"
+	description="Jiaqi Chen、Jianheng Tang 等 · Findings of ACL-IJCNLP 2021 · 数据集与几何求解器"
+	links={[
+		{ label: "GeoQA 论文", url: "https://aclanthology.org/2021.findings-acl.46/" },
+		{ label: "GRPO 原文", url: "https://arxiv.org/pdf/2402.03300#page=13" },
+		{ label: "图文策略代码", url: "https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/visual_policy.py" },
+		{ label: "两次运行", url: "https://github.com/yunshenwuchuxun/agentic-RL/tree/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/vision-grpo" },
+	]}
+/>
+
+我给模型一道几何选择题，附上图，最后特意写了一句“只输出一个选项字母”。
+
+它先列出了已知条件，认出了三角形里的角度，又打算建一个坐标系。到第 96 个 token，回答停在了半句话上。整份答案里连一个可以交给判分程序的选项都没有。
+
+同样的题，我把 `\boxed{` 这几个字符提前写好，让它往下接。六次采样得到 D、A、A、C、D、A。标准答案是 A，这次终于有了三个正例和三个负例。
+
+前一次训练，四组数据一次都没更新。换完设置，六组里更新了五次。<strong>这中间究竟是模型学会了看图，还是我终于让它交上了一份能批改的答卷？</strong>
+
+## 先看一道有解题程序的几何题
+
+Vision GRPO 是[实验手册](https://datawhalechina.github.io/agentic-rl-lab/experiments/vision-grpo/)给这组图文训练起的名字。我把它拆成两份材料来读。一份是 GeoQA，作者关心怎样考察看图解题的能力。另一份是[第一篇读过的 DeepSeekMath](/blog/agentic-rl-grpo)，它给出了同题多份答案之间怎样比较的训练方法。
+
+GeoQA 收集了 5,010 道中文几何题。除了题干、图和选项，作者还为题目标了解题程序。先看论文里的例题。它和开头那道实验题是两道不同的题。
+
+<a href="/static/blog/agentic-rl-vision-grpo/chord.png" target="_blank" rel="noopener noreferrer" aria-label="点击放大GeoQA 图 1，已知半径和弓高求弦长，标注包括计算程序和中间结果" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-vision-grpo/chord.png" alt="GeoQA 图 1，已知半径和弓高求弦长，标注包括计算程序和中间结果" />
+</a>
+
+*[Chen 等，GeoQA，图 1，论文第 513 页](https://aclanthology.org/2021.findings-acl.46.pdf#page=1)。点图可以放大看下面三行程序。*
+
+圆的半径是 5，点 E 在半径 OC 上，距离圆周上的 C 点还有 2。弦 AB 过 E，和半径垂直。问 AB 多长？
+
+先算 $OE=5-2=3$。看图找到直角三角形 OEA，用勾股定理得到 $AE=\sqrt{5^2-3^2}=4$。过圆心且垂直于弦的直线平分这条弦，所以 $AB=2\times4=8$，选 D。
+
+把这三步写成程序，第一次相减的结果记成一个临时变量，第二步把半径和这个变量交给求直角边的操作，第三步把结果翻倍。原来算出 4 却忘记翻倍的学生，和第一步就把两段长度相加的学生，在选择题上都拿零分。留下中间程序，就能看出两个人卡在不同的地方。
+
+## 原论文让模型生成什么？
+
+<a href="/static/blog/agentic-rl-vision-grpo/ngs.png" target="_blank" rel="noopener noreferrer" aria-label="点击放大GeoQA 图 2，NGS 的文字编码、图形编码、联合推理、程序解码和三个辅助任务" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-vision-grpo/ngs.png" alt="GeoQA 图 2，NGS 的文字编码、图形编码、联合推理、程序解码和三个辅助任务" />
+</a>
+
+*原图出自 [GeoQA，图 2，论文第 517 页](https://aclanthology.org/2021.findings-acl.46.pdf#page=5)。左半边是做题时的路径，右半边是辅助训练任务。*
+
+作者把自己的模型叫作 Neural Geometric Solver，简称 NGS。沿左边往下走，题干经过 LSTM 编码，几何图经过 ResNet-101 的前几个阶段，各自得到一组特征。接下来的联合推理模块让文字和图形通过注意力交换信息。比如读到“垂直”时，图里相交的两条线就和这句话产生了联系。
+
+最下面的解码器逐步写出操作和参数。执行器拿到候选程序，按顺序试算。程序不合法，或者算出来的数值和选项对不上，就继续试下一份。如果全都失败，系统会报告没有结果。
+
+再看右边。训练图形编码器时，作者让模型判断截下来的小图原本处在哪个位置，还要预测图里有哪些几何元素。一个关注位置，一个关注内容。联合推理模块另外承担知识点分类任务，练习判断一道题可能用到哪些定理。
+
+[论文表 3](https://aclanthology.org/2021.findings-acl.46.pdf#page=7)里，基础版 NGS 总准确率是 56.7%，加上辅助任务后是 60.7%。同一张表还有个有意思的对照。让人只读文字，准确率是 63.0%，给出图以后是 92.3%。这给了我一个很实用的检查办法。想知道模型究竟用了多少图里的信息，可以先固定文字，再看拿掉图会怎样。
+
+## 同一张图，在 Qwen 里占多少位置？
+
+我的实验直接让 Qwen3.5-4B 读图和选项。沿用 [GeoQA 的 Hugging Face 版本](https://huggingface.co/datasets/hz2475/geoQA)，用 `original_split` 区分原来的训练题和测试题。代码读入题干、图片和候选项，把数字标签换成字母供判分。没有把论文里的解题程序交给模型，也没有训练上面那套 NGS。
+
+[图片读入后](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/visual_policy.py#L20-L36)，先转成 RGB，保持长宽比缩到 640 乘 480 以内，再把图片和问题一起送给处理器。它负责整理文字、图像像素和图像网格。训练日志保留了一项容易被忽略的字段，`image_grid_thw`。
+
+开头的第 3721 题，这个字段是 $[1,12,26]$。三个数依次对应时间、高度和宽度方向上的网格数。一张静态图，时间方向只有一格。后两维相乘，共 312 个图像块。
+
+按[这次模型版本的配置](https://huggingface.co/Qwen/Qwen3.5-4B/blob/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/config.json)，视觉编码器有 24 层，隐藏维度为 1,024。图像在空间上每两行两列合并一组，输出维度变为 2,560，和语言模型的隐藏维度对齐。于是这张图对应的视觉特征位置数是
+
+$$
+\frac{1\times12\times26}{2\times2}=78
+$$
+
+这 78 个位置还没算题干、选项和图像起止标记。日志里看到的 96 个 token 是允许模型新生成的长度，不能拿它减掉 78 再算剩下多少字。图片影响的是输入长度和后续计算开销。
+
+这个计算还能检查另外一个问题。测试题里，第 2999 题的网格是 $[1,16,18]$，第 3234 题是 $[1,18,16]$。两张图合并后都占 72 个位置。要是只记录长度，就连哪一张更宽都看不出来。保留网格，才能在复查样本时对照图像的高宽方向。至于点名有没有看清、线条有没有认错，这几个数本身回答不了。
+
+## 图片进了上下文，损失从哪里算起？
+
+假设题目和图片都已经给出，我又把方框开头写进了提示。现在模型只需要接着写一个字母和右花括号。把完整输入记成 $x$，把模型新写的两个 token 记成 $y_1,y_2$。
+
+第一个位置要取的是 $p(y_1\mid x)$，第二个位置要取的是 $p(y_2\mid x,y_1)$。如果把两个答案 token 都拼进去，直接取最后两行预测，就会把标签向后错开一格。
+
+所以[重算概率时](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/visual_policy.py#L39-L49)，程序把回答的最后一个 token 留在输入之外，只拼接前面那部分，同时把注意力掩码和多模态类型标记补齐。然后拿最后两行的词表分数，分别查出实际写下的两个 token。图像和预填的字符都能影响预测，只有模型自己写出的部分会得到策略损失。
+
+每道题独立采样若干次，答对得 1，其他情况得 0。第 $i$ 份的优势沿用简化的组内比较。
+
+$$
+A_i=r_i-\frac{1}{G}\sum_{j=1}^G r_j
+$$
+
+同一份回答里的所有输出位置共用这个优势。每个位置重算出的当前概率除以旧概率，乘上优势，取负后按本组参与训练的 token 总数平均。没有再除以奖励标准差，也没加概率比裁剪和显式 KL 惩罚。
+
+我在这里多核对了一行代码。[生成时](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/visual_policy.py#L52-L65)用的是 1.15 的采样温度。旧对数概率则在生成结束后，用同一份模型重新前向计算，直接对原始分数做归一化。新旧两遍重算使用相同口径，但分母和实际温度采样的分布仍有区别。
+
+## 第一次，十六份回答全是零分
+
+[第一次运行](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/vision-grpo/20261126-144250-85d932/metrics.json)用一张 L40S，前四道训练题各采四份，每份最多写 96 个 token。四组奖励都是四个零。每份减去均值还是零，训练循环跳过反向传播，连 LoRA 适配器也没有保存。
+
+看第 3721 题留存的四份回答，有的整理平行关系，有的准备建系，有的刚写到第一步。它们共同的问题是没有交出完整的方框答案。[判分函数](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/distillation.py#L83-L91)取最后一个完整方框里的内容和参考答案比较，找不到方框直接判错。
+
+这类错误甚至可能发生在中间计算正确的回答上。第 3234 题的一份评测记录里，模型利用两条半径相等，算出顶角为 $180^\circ-50^\circ-50^\circ=80^\circ$，又写到要平分这个角，接着就停了。这样一份回答在老师手里也许还能拿到步骤分，到了这个函数里只留下一个零。
+
+这里要留一点余地。日志里四组分数都在，完整的训练回答只留下了第一组。从这四条样例可以确认格式问题，另外十二份究竟是格式错还是选项错，单靠零分无法区分。
+
+## 第二次，为什么全对的那组反而没更新？
+
+我把 `\boxed{` 接到助手回答的起点，遇到右花括号就停。虽然[配置记录](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/vision-grpo/20261126-150531-a85589/metrics.json)里的上限仍是 96，实际进入[采样函数](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/visual_policy.py#L91-L100)的上限已经缩到 12。前缀只是引导模型往下填，词表依然开放，没有强制它只能选四个字母。
+
+这次还把每题采样数从四份提到六份，训练题数从四道增到六道。第一道还是第 3721 题，网格没变，标准答案还是 A。六份回答里，第二、三、六份选对了。
+
+![第二次运行的六组奖励，答对数分别是 3、3、1、6、3、1。第四组同分，其他五组各有 12 个训练 token。](/static/blog/agentic-rl-vision-grpo/rewards.svg)
+
+第一组平均奖励 0.5。三个 A 分到 $+0.5$，两个 D 和一个 C 分到 $-0.5$。第三组只有一份答对，正确回答的优势升到 $5/6$，其余五份各是 $-1/6$。
+
+唯一跳过的是第四组。六份全对，平均分 1，优势全是零。这个零和第一次的十六个零看起来很像，原因却正好相反。五个有效组各自贡献了 12 个输出 token，全部加起来只有 60 个。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开复算两次训练与三道固定题的答案</summary>
+
+在实验仓库根目录运行下面的代码。第一轮没有单独保存前缀开关，可以直接看样例的开头。
+
+```python
+from pathlib import Path
+from statistics import mean
+import json
+
+root = Path("runs/vision-grpo")
+for name in ["20261126-144250-85d932", "20261126-150531-a85589"]:
+    run = json.loads((root / name / "metrics.json").read_text())
+    rows = run["history"]
+    print(name, sum(t["optimizer_step"] for t in rows),
+          sum(t["train_tokens"] for t in rows))
+    for t in rows:
+        r = t["group_rewards"]
+        print(sum(r), [round(x - mean(r), 3) for x in r])
+    before = run["eval_before"]["examples"]
+    after = run["eval_after"]["examples"]
+    for b, a in zip(before, after, strict=True):
+        assert b["question_id"] == a["question_id"]
+        print(b["question_id"], b["reference"], b["answer"][:16], a["answer"][:16])
+```
+
+</details>
+
+## 两次都是三题对一题，答案变了吗？
+
+[第二次运行的固定评测](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/vision-grpo/20261126-150531-a85589/metrics.json)用相同的方框前缀做贪心生成。训练前，三道题依次选 B、A、C。训练后，变成了 A、A、A。
+
+| 题号 | 标准答案 | 训练前 | 训练后 |
+| --- | --- | --- | --- |
+| 2999 | C | B | A |
+| 3234 | A | A | A |
+| 8839 | B | C | A |
+
+第 3234 题始终答对。另两道从一个错误选项换到了另一个错误选项。只盯着两次相同的 1/3，会漏掉这两次变化。只看最后三个 A，又很容易凭三道题就断定模型偏爱 A。
+
+现在能确认的是，改完生成设置以后，判分函数收到了有对有错的回答，程序因此更新了五次。采样数、长度上限和停止条件也都变了，不能把这五次更新单独归因于那个方框。更何况，六次猜字母也可能产生分差。
+
+不妨做个纸上的对照。假设一道题有四个选项，模型每次都能写对格式，却完全不看图，独立地均匀猜六次。只有全猜对或者全猜错，组内才没有分差。于是出现分差的概率是
+
+$$
+1-(1/4)^6-(3/4)^6\approx82.2\%
+$$
+
+六组题平均会有约 4.93 组出现分差。实际观察到五组，离这个数字很近。这道算术题不能证明模型在乱猜，却足以说明“有几组能产生非零优势”和“看图解题有多准”是两种很不同的量。
+
+我最想补的对照是保持题干、选项顺序和生成设置不变，把原图换成同尺寸的空白图，比较正确选项的概率。这样才有机会回答开头那个问题，模型给出 A 的时候，到底用了多少图里的信息？
+
+下一篇换成天体光谱，图片还会在作答过程中改变。模型可以自己选一段波长，再请工具画一张局部图。这时候，成功要来一张新图和最后判断正确，又成了两笔得分。
+
+[上一篇 AgentOPSD](/blog/agentic-rl-agentopsd)　·　[系列导读](/blog/agentic-rl)　·　[下一篇 Spec-o3](/blog/agentic-rl-spec-o3)

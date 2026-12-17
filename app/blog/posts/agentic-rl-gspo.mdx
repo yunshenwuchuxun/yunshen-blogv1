@@ -1,0 +1,213 @@
+---
+title: 'Agentic RL 实验笔记（二）GSPO · 整段回答的概率变了多少？'
+publishedAt: '2026-12-17'
+summary: '同一道写信题，为什么有的词变得更常见，整份答案出现的概率却没变？从 Qwen 团队的序列级裁剪讲到我在 264 道 GSM8K 题上遇到的一个右括号。'
+draft: false
+image: '/static/blog/agentic-rl-gspo/cover.svg'
+tags: [Agentic RL, LLM, RL, GSPO, Paper Reading, Tech Blog]
+---
+
+<PaperCard
+	title="Group Sequence Policy Optimization"
+	description="Chujie Zheng、Shixuan Liu 等 · Qwen Team · 2025"
+	links={[
+		{ label: "论文原文", url: "https://arxiv.org/abs/2507.18071" },
+		{ label: "公式 5 至 7", url: "https://arxiv.org/pdf/2507.18071#page=3" },
+		{ label: "训练曲线", url: "https://arxiv.org/pdf/2507.18071#page=5" },
+		{ label: "我的实验代码", url: "https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/grpo.py#L124-L154" },
+	]}
+/>
+
+假设模型写到“每周 12 页”，接下来要写“一年 52 周”。为了好算，暂且把这几个字看成前后两个 token。训练前，写出第一个的概率是 0.2，接着写出第二个的概率是 0.6。训练后，两个数分别变成了 0.4 和 0.3。
+
+现在，模型比以前更容易写出完整的“一年 52 周”了吗？
+
+第一个位置的概率翻了一倍，第二个减半。如果把两次变化取平均，$(2+0.5)/2=1.25$，似乎提高了四分之一。可把两步按顺序写完，原来有 $0.2\times0.6=0.12$ 的机会，现在依然是 $0.4\times0.3=0.12$。
+
+同一份回答，用两种算法看，连“有没有变化”都能得到不同的印象。读 GSPO 时，我就是从这两个数开始的。
+
+## 为什么给整段打分，却要逐个词裁剪？
+
+在[上一篇写信题](/blog/agentic-rl-grpo)里，四份答卷的分数是 $[1,0,0,1]$。把每份分数减去平均分，再除以组内标准差，就得到它比同组其他回答好多少。这个量叫优势。只看最终答案时，写出 624 拿到的正优势，会分给这份回答里的每个位置。
+
+接下来才是容易忽略的一步。负责生成这批答卷的模型叫旧策略。训练时，我们让正在调整参数的当前策略也读一遍同样的答卷，问它在每个位置写出那个词的概率是多少。两份概率相除，得到这个位置的概率比。
+
+在 DeepSeekMath 的 GRPO 公式里，每个位置带着自己的概率比进入裁剪。一个词的概率已经提高很多，可以停止继续鼓励它，下一枚词却可能依然在被鼓励。奖励只对整份回答下了一次判断，训练过程中却要为每个位置单独决定这次调整要走多远。
+
+这在长回答里格外明显。假设模型先列提纲，再分情况，最后验算。评分器看见方框里的 624，根本没告诉你“首先”这个词好不好。恰巧这个词在新策略下概率翻倍，应该给它比乘法算式更大的权重吗？
+
+Qwen 团队提出 GSPO（Group Sequence Policy Optimization，组序列策略优化），把衡量变化和裁剪的单位都换成了一份完整回答。模型内部依旧从左到右生成 token。变化发生在模型写完以后，训练程序怎样利用这份回答。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开对照 GSPO 改动前的 GRPO 训练架构</summary>
+
+<a href="/static/blog/agentic-rl-grpo/deepseekmath-fig4.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看原始 GRPO 训练架构" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-grpo/deepseekmath-fig4.png" alt="DeepSeekMath 论文图 4，上方是 PPO，下方是 GRPO 的原始训练架构。" />
+</a>
+
+*原图出自 [Shao 等，DeepSeekMath，图 4，第 13 页](https://arxiv.org/pdf/2402.03300#page=13)。*
+
+读下半图。策略模型还是为同一道题生成一组回答，组内比较仍给每份回答一个优势。GSPO 改动的是从优势回到策略模型的那一步，一份回答只做一次裁剪判断。
+
+</details>
+
+## 从论文公式 7 倒着读
+
+论文没有单独画训练架构图。下面是第 3 页的方法原文。先看最下面的公式 7，再回到中间的优势和上面的优化目标。
+
+<a href="/static/blog/agentic-rl-gspo/gspo-eq5-7.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看 GSPO 的公式 5 至 7" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-gspo/gspo-eq5-7.png" alt="GSPO 原文第 4.1 节，依次列出优化目标、组内优势和按长度归一化的序列概率比。" />
+</a>
+
+*图源为 [Zheng 等，GSPO，第 3 页第 4.1 节，公式 5 至 7](https://arxiv.org/pdf/2507.18071#page=3)，点图可放大。*
+
+用 $x$ 表示问题，$y$ 表示一份长度为 $T$ 的回答。第 $t$ 步要把问题和前面已经写出的内容一起交给模型，记成 $h_t$。下面这个比值只读两个模型在同一位置、同一枚 token 上的概率。
+
+$$
+r_t=\frac{\pi_\theta(y_t\mid h_t)}
+{\pi_{\mathrm{old}}(y_t\mid h_t)}
+$$
+
+从第一枚写到最后一枚，每一步都走原来那条路的机会，要把这些条件概率乘起来。新旧两份连乘积相除，恰好就是 $r_1r_2\cdots r_T$。所以开头应该算 $2\times0.5=1$。
+
+### 连乘以后，为什么还要开根号？
+
+想象一份很短的答案和一份很长的答案。假设每个位置的概率都比原来高了千分之一。写 10 个 token，概率比是 $1.001^{10}\approx1.01$。写 1,000 个，概率比就变成 $1.001^{1000}\approx2.72$。如果按同一个上限 1.2 去裁剪，后一份早就越界了。
+
+作者把连乘积开 $T$ 次方。这样上面两份答卷得到相同的 1.001。实际计算时先取对数，把连乘换成求和，除以长度，再取指数。
+
+$$
+\begin{aligned}
+s&=\left(\prod_{t=1}^{T}r_t\right)^{1/T}\\
+ &=\exp\left(\frac{1}{T}\sum_{t=1}^{T}\log r_t\right)
+\end{aligned}
+$$
+
+这里分清两个量就够了。要问整份答卷出现的概率增加了几倍，用连乘积。要让不同长度的答卷共用一套裁剪尺度，用这个几何平均数 $s$。例如两步的比值是 2 和 0.72，完整回答的概率提高到 1.44 倍，GSPO 用来裁剪的数是 1.2。
+
+### 一个裁剪决定，整份回答共享
+
+公式 6 仍在同题的多份答卷里算优势 $A$。公式 5 则给这份答卷算一个目标值。用 $c(s)$ 表示把 $s$ 限制在给定区间内，最大化下面两项中较小的一项。
+
+$$
+u=\min\big(sA,\ c(s)A\big)
+$$
+
+沿用开头的 $[2,0.5]$，假设这是一份答对的卷子，优势为 1。先用便于手算的裁剪区间 $[0.8,1.2]$。逐个位置算目标，第一项被压到 1.2，第二项保留 0.5，平均是 0.85。按整份算，$s=1$，目标值就是 1。这些数是优化目标里的贡献，不能当作答题得分。
+
+有意思的是梯度。逐个裁剪时，第一个位置已经进了平台，继续提高它的概率，目标也不会再变大。按序列裁剪时，这份回答还在区间内。对任一位置的当前对数概率求导，得到同一个系数。
+
+$$
+\frac{\partial (sA)}{\partial\log \pi_\theta(y_t\mid h_t)}
+=\frac{sA}{T}
+$$
+
+前提是采样记录和优势保持固定，目标选中了未裁剪分支。两个位置各拿到 $1/2$ 的系数。但它们的前文不同，把梯度传回模型后，对参数的影响仍然不同。反过来，整份回答一旦进入裁剪平台，这一项对所有位置的直接梯度就一起消失。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开手算负优势，并核对裁剪方向</summary>
+
+设 $A=-1$，$s=1.5$，区间仍为 $[0.8,1.2]$。两项分别为 $-1.5$ 和 $-1.2$，较小的是 $-1.5$。虽然比值超过上界，目标还在推动模型降低这份错误回答的概率。如果 $s=0.5$，较小的反而是 $-0.8$，继续降低概率没有额外收益。
+
+```python
+from math import exp, log
+
+def objective(ratios, advantage, lo=0.8, hi=1.2):
+    s = exp(sum(log(x) for x in ratios) / len(ratios))
+    capped = min(hi, max(lo, s))
+    return min(s * advantage, capped * advantage)
+
+assert objective([2, 0.5], 1) == 1
+assert objective([1.5], -1) == -1.5
+assert objective([0.5], -1) == -0.8
+```
+
+论文第 4.3 节还给出了 GSPO-token。它保留整段的比值做裁剪，同时为每个位置留出设置不同优势的接口。当一份答卷里所有优势相同时，论文说明了两者的目标值、裁剪条件和梯度如何对应。下面的实验用基础版 GSPO。
+
+</details>
+
+### 每个位置的系数相等，为什么还要算每一步？
+
+我试着把上面的式子改写成一段口头指令。先把写好的整份回答拿来，遮住第一个词以后的所有内容，请模型给第一个词估概率。接着把第一个词还给它，请它估第二个词。依次做到句末，就知道每一步沿原路走有多难。在因果语言模型里，可以借助注意力掩码，一次前向计算同时读到这一排分数。
+
+这一步不能让新模型自由写一份自己的答案。如果旧模型先写“每周”，新模型先写“每年”，接下来两个位置即使恰好都写了“十二”，它们回答的也是两个不同的问题。此时把那两个概率相除，就失去了“同一份回答有多大变化”的含义。
+
+## 为什么作者特别关心混合专家模型？
+
+论文用 Qwen3-30B-A3B-Base 经冷启动微调后的模型做实验。它采用混合专家架构，常写成 MoE。可以想象一层里有多组前馈网络，路由器读到当前 token 的表示，挑几组专家来处理它。落在选择边界附近时，参数变动一点，入选的专家就可能换掉。
+
+旧策略生成时用甲专家，当前策略重读时用了乙专家，某个位置的概率比可能因此发生很大变化。论文在[第 6 页图 3](https://arxiv.org/pdf/2507.18071#page=6)对比了两次 GRPO 训练。一组保存采样时的路由选择，重算时照着走，称为 Routing Replay。另一组允许重新选择。两条训练奖励曲线后来明显分开，重放路由的一组能继续提升。
+
+<a href="/static/blog/agentic-rl-gspo/gspo-fig1.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看 GSPO 论文图 1" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-gspo/gspo-fig1.png" alt="原论文图 1 的红线对应 GSPO，蓝线对应使用路由重放的 GRPO。横轴为训练计算量，纵轴依次为训练奖励和三个评测指标。" />
+</a>
+
+*图源为 [Zheng 等，GSPO，第 5 页图 1](https://arxiv.org/pdf/2507.18071#page=5)，点图可放大。*
+
+论文还具体量了一次。对这款 48 层模型，同一批回答经历一次梯度更新后，新策略激活的专家中约有一成与旧策略不同。看一两个词，这些局部波动可能很大。如果它们在不同位置上有升有降，平均对数比就能抵消其中一部分。如果每一步都朝同一方向偏移，这个平均仍会保留偏移。
+
+上图蓝线已经使用了路由重放。红线用 GSPO，允许重新选择专家。盯住横轴相同的计算量，作者观察到红线更早达到较高的训练奖励。右下角的 Codeforces 曲线还有起伏，单看最后一个红点和蓝点容易忽略两边用掉的算力不同。
+
+再看同页图 2。作者报告 GSPO 和 GRPO 平均被裁剪的 token 比例分别为 15% 和 0.13%。裁掉得更多，训练却依然有效。一份长回答只要进入平台，就有一整串位置被计入。读这个比例之前，得看分子到底在数什么。
+
+## 回到四份信，哪一份真的被裁了？
+
+我在一张 A10 上复用了上一篇的 Qwen3.5-4B、秩为 32 的 LoRA 和 16 道 GSM8K 训练题。随机种子 43，每批四题，每题四份，生成上限 384 个 token。论文把每批采样分成四个小批次更新，我这里采完一批只做一次更新，也没有做多专家路由重放的对照。
+
+打开[第二步的完整记录](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/gspo/20261126-122214-e3f247/metrics.json)，逐字比对能发现四份回答和上一篇完全相同。两份写出 624，两份没写完。这次[代码](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/grpo.py#L124-L154)使用样本标准差，分母为 $\sqrt{1/3}$，四份优势依次约为 $[0.866,-0.866,-0.866,0.866]$。
+
+我沿用论文实验的窄区间 $[0.9997,1.0004]$。在这份实现里，只有裁剪后的目标严格更小时，计数器才加一。第二步记录了 25%。我一开始想拿 1,260 个训练 token 去乘这个百分数。沿着代码往回找，才发现用错了分母。
+
+![第二步四份有效回答中一份触发裁剪，第三步十六份中九份触发裁剪。两批的分母是有效回答数。](/static/blog/agentic-rl-gspo/clip-counts.svg)
+
+[训练循环](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/grpo.py#L207-L237)先把每份回答的对数概率差取平均，求指数以后只剩一个数。因此第二步是 1/4，第三步是 9/16。日志只保存了整批的比例，没有保留每份的比值。我能确定写信题有一份进了平台，却没法指出具体哪一份。
+
+这里还有两个容易误读的地方。第一，采样后还没更新参数，理想情况下新旧概率比应当等于 1。实际生成和整段重算并不完全相同，第二步单个 token 的最大对数概率差约为 0.367。现有记录不足以定位数值差异的来源。
+
+第二，代码用整批采到的回答数归一化损失，跳过的同分组也留在分母里。第二步只有四份回答提供训练信号，损失仍除以 16。上一章的简化 GRPO 按有效 token 总数平均，还省去了裁剪和标准差。因此只看两份成绩，分不出哪一项改动贡献了多少。
+
+## 水果已经数对，为什么少了一分？
+
+两次有效更新后，我把 LoRA 打开和关闭，在同一批 264 道新题上各做一次贪心生成。两次都答对的有 200 题，都错的有 43 题。另有 4 题改对，17 题退步。总分从 217/264 降到 204/264。
+
+这时很容易把上一篇的 151/184 和这里的 204/264 直接拿来比。按题目编号对齐，两次评测都做过的只有 184 题。缩到这个交集，GSPO 对应的基座答对 146 题，LoRA 答对 144 题。剩下 80 题贡献了净减少的另外 11 题。多评一段题，结论的幅度就变了。
+
+我先去找退步的 17 题。里面有 15 题原来写完了，后来被截断。[第 259 题](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/gspo/20261127-064917-610cc2/metrics.json)问两个人的水果总数。模型先算出 Andrea 有 76 个，Jamal 有 92 个，然后清清楚楚写出 $76+92=168$。最后一行停在 `\boxed{168`，刚好少了一个右花括号。
+
+[评分器](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/grpo.py#L47-L58)必须找齐一对括号才能读出答案。这道题的算术结果和参考答案一致，评测却从对变错。仅仅把这份卷子重新判对，也解释不了另外十六题。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开复算 264 题中退步和截断的交集</summary>
+
+在[实验仓库](https://github.com/yunshenwuchuxun/agentic-RL/tree/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/gspo)根目录用 Python 3.10 或以上版本运行。
+
+```python
+import json
+from pathlib import Path
+from collections import Counter
+
+pairs, seen = Counter(), set()
+new_limits = []
+for path in sorted(Path("runs/heldout/gspo").glob("*/metrics.json")):
+    d = json.loads(path.read_text())
+    if d["checkpoint"] != "runs/gspo/20261126-122214-e3f247" or d["max_tokens"] != 384:
+        continue
+    rows = zip(d["eval_question_ids"], d["eval_before"]["outcomes"],
+               d["eval_after"]["outcomes"], strict=True)
+    for i, (qid, old, new) in enumerate(rows, d["offset"]):
+        assert qid not in seen
+        seen.add(qid)
+        pair = old["correct"], new["correct"]
+        pairs[pair] += 1
+        if pair == (True, False) and not old["truncated"] and new["truncated"]:
+            new_limits.append(i)
+print(len(seen), pairs, len(new_limits))
+```
+
+</details>
+
+下次我会把两份权重都保留，专门重测这 17 题，让两边都多写一段。再单列那些已经算出数字、只差交卷格式的答案。这个对照还没做。现在能确认的是，在 384 个 token 的限制下，这份适配器交出的合格答案少了 13 份。
+
+开头那两个概率，一个翻倍，一个减半，恰好在整段里抵消了。最后这个右括号却提醒我，<strong>概率可以取几何平均，交卷时少一个符号，评分器仍然可以给整份答卷打零分。</strong>
+
+[上一篇 GRPO](/blog/agentic-rl-grpo)　·　[系列导读](/blog/agentic-rl)　·　[下一篇 DAPO](/blog/agentic-rl-dapo)

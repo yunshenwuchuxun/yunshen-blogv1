@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="730" viewBox="0 0 760 730" role="img" aria-labelledby="title desc">
+<title id="title">找闹钟的八步，分数从哪里来？</title>
+<desc id="desc">第四步拿出的是光盘，拾取与新反馈让这一步独得 0.14 分。</desc>
+<defs><style>text{font-family: "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}text[font-family]{font-family:inherit}text[font-family^="Menlo"]{font-family:Menlo,Consolas,monospace}text[font-family^="Georgia"]{font-family:Georgia,"Times New Roman",serif}</style><marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#4c6875"/></marker></defs>
+<rect x="0" y="0" width="760" height="730" rx="0" fill="#f8faf8" stroke="none" stroke-width="1"/>
+<text x="33" y="45" font-size="19" font-weight="700" fill="#006e65" text-anchor="start" font-family="Menlo,Consolas,monospace">FIELD NOTES   /   01</text>
+<text x="32" y="93" font-size="33" font-weight="700" fill="#102e3d" text-anchor="start" >找闹钟的八步，分数从哪里来？</text>
+<line x1="32" y1="118" x2="728" y2="118" stroke="#d0dcd9" stroke-width="2" />
+<text x="35" y="161" font-size="25" font-weight="550" fill="#4c6875" text-anchor="start" >动作</text>
+<text x="315" y="161" font-size="25" font-weight="550" fill="#4c6875" text-anchor="start" >本步加分</text>
+<text x="721" y="161" font-size="25" font-weight="550" fill="#4c6875" text-anchor="end" >累计</text>
+<text x="34" y="210" font-size="22" font-weight="550" fill="#4c6875" text-anchor="start" font-family="Menlo,Consolas,monospace">1</text>
+<text x="76" y="210" font-size="26" font-weight="500" fill="#102e3d" text-anchor="start" >走到书桌旁</text>
+<rect x="315" y="190" width="284" height="20" rx="5" fill="#d0dcd9" stroke="none" stroke-width="1"/>
+<rect x="315" y="190" width="40.57142857142857" height="20" rx="5" fill="#006e65" stroke="none" stroke-width="1"/>
+<text x="721" y="210" font-size="26" font-weight="650" fill="#102e3d" text-anchor="end" font-family="Menlo,Consolas,monospace">0.02</text>
+<text x="34" y="266" font-size="22" font-weight="550" fill="#4c6875" text-anchor="start" font-family="Menlo,Consolas,monospace">2</text>
+<text x="76" y="266" font-size="26" font-weight="500" fill="#102e3d" text-anchor="start" >走到 1 号抽屉</text>
+<rect x="315" y="246" width="284" height="20" rx="5" fill="#d0dcd9" stroke="none" stroke-width="1"/>
+<rect x="315" y="246" width="40.57142857142857" height="20" rx="5" fill="#006e65" stroke="none" stroke-width="1"/>
+<text x="721" y="266" font-size="26" font-weight="650" fill="#102e3d" text-anchor="end" font-family="Menlo,Consolas,monospace">0.04</text>
+<text x="34" y="322" font-size="22" font-weight="550" fill="#4c6875" text-anchor="start" font-family="Menlo,Consolas,monospace">3</text>
+<text x="76" y="322" font-size="26" font-weight="500" fill="#102e3d" text-anchor="start" >打开 1 号抽屉</text>
+<rect x="315" y="302" width="284" height="20" rx="5" fill="#d0dcd9" stroke="none" stroke-width="1"/>
+<rect x="315" y="302" width="40.57142857142857" height="20" rx="5" fill="#006e65" stroke="none" stroke-width="1"/>
+<text x="721" y="322" font-size="26" font-weight="650" fill="#102e3d" text-anchor="end" font-family="Menlo,Consolas,monospace">0.06</text>
+<rect x="24" y="344" width="712" height="55" rx="8" fill="#ffe3d2" stroke="none" stroke-width="1"/>
+<text x="34" y="378" font-size="22" font-weight="550" fill="#4c6875" text-anchor="start" font-family="Menlo,Consolas,monospace">4</text>
+<text x="76" y="378" font-size="26" font-weight="700" fill="#102e3d" text-anchor="start" >拿出一张光盘</text>
+<rect x="315" y="358" width="284" height="20" rx="5" fill="#d0dcd9" stroke="none" stroke-width="1"/>
+<rect x="315" y="358" width="284" height="20" rx="5" fill="#006e65" stroke="none" stroke-width="1"/>
+<rect x="355" y="358" width="244" height="20" rx="4" fill="#bc4428" stroke="none" stroke-width="1"/>
+<text x="468" y="377" font-size="22" font-weight="650" fill="#fffaf0" text-anchor="middle" font-family="Menlo,Consolas,monospace">+0.12</text>
+<text x="721" y="378" font-size="26" font-weight="650" fill="#bc4428" text-anchor="end" font-family="Menlo,Consolas,monospace">0.20</text>
+<text x="34" y="434" font-size="22" font-weight="550" fill="#4c6875" text-anchor="start" font-family="Menlo,Consolas,monospace">5</text>
+<text x="76" y="434" font-size="26" font-weight="500" fill="#102e3d" text-anchor="start" >关上 1 号抽屉</text>
+<rect x="315" y="414" width="284" height="20" rx="5" fill="#d0dcd9" stroke="none" stroke-width="1"/>
+<rect x="315" y="414" width="40.57142857142857" height="20" rx="5" fill="#006e65" stroke="none" stroke-width="1"/>
+<text x="721" y="434" font-size="26" font-weight="650" fill="#102e3d" text-anchor="end" font-family="Menlo,Consolas,monospace">0.22</text>
+<text x="34" y="490" font-size="22" font-weight="550" fill="#4c6875" text-anchor="start" font-family="Menlo,Consolas,monospace">6</text>
+<text x="76" y="490" font-size="26" font-weight="500" fill="#102e3d" text-anchor="start" >走到 3 号抽屉</text>
+<rect x="315" y="470" width="284" height="20" rx="5" fill="#d0dcd9" stroke="none" stroke-width="1"/>
+<rect x="315" y="470" width="40.57142857142857" height="20" rx="5" fill="#006e65" stroke="none" stroke-width="1"/>
+<text x="721" y="490" font-size="26" font-weight="650" fill="#102e3d" text-anchor="end" font-family="Menlo,Consolas,monospace">0.24</text>
+<text x="34" y="546" font-size="22" font-weight="550" fill="#4c6875" text-anchor="start" font-family="Menlo,Consolas,monospace">7</text>
+<text x="76" y="546" font-size="26" font-weight="500" fill="#102e3d" text-anchor="start" >打开 3 号抽屉</text>
+<rect x="315" y="526" width="284" height="20" rx="5" fill="#d0dcd9" stroke="none" stroke-width="1"/>
+<rect x="315" y="526" width="40.57142857142857" height="20" rx="5" fill="#006e65" stroke="none" stroke-width="1"/>
+<text x="721" y="546" font-size="26" font-weight="650" fill="#102e3d" text-anchor="end" font-family="Menlo,Consolas,monospace">0.26</text>
+<text x="34" y="602" font-size="22" font-weight="550" fill="#4c6875" text-anchor="start" font-family="Menlo,Consolas,monospace">8</text>
+<text x="76" y="602" font-size="26" font-weight="500" fill="#102e3d" text-anchor="start" >查看 2 号抽屉</text>
+<rect x="315" y="582" width="284" height="20" rx="5" fill="#d0dcd9" stroke="none" stroke-width="1"/>
+<rect x="315" y="582" width="40.57142857142857" height="20" rx="5" fill="#006e65" stroke="none" stroke-width="1"/>
+<text x="721" y="602" font-size="26" font-weight="650" fill="#102e3d" text-anchor="end" font-family="Menlo,Consolas,monospace">0.28</text>
+<line x1="32" y1="643" x2="728" y2="643" stroke="#d0dcd9" stroke-width="2" />
+<circle cx="45" cy="686" r="10" fill="#006e65" stroke="none" stroke-width="1"/>
+<text x="67" y="694" font-size="25" font-weight="550" fill="#4c6875" text-anchor="start" >新反馈  +0.02</text>
+<circle cx="287" cy="686" r="10" fill="#bc4428" stroke="none" stroke-width="1"/>
+<text x="310" y="694" font-size="25" font-weight="550" fill="#4c6875" text-anchor="start" >拾取  +0.12</text>
+<text x="721" y="694" font-size="25" font-weight="650" fill="#102e3d" text-anchor="end" >完成任务  +0</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="538" viewBox="0 0 760 538" role="img" aria-labelledby="title desc">
+<title id="title">多答对的 58 题，来自哪一批？</title>
+<desc id="desc">基座搜一次的 186 题，答对数由 81 变 82。基座搜两次的 324 题，答对数由 51 变 108。</desc>
+<style>text {font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="760" height="538" fill="#f8faf8" rx="0" stroke="none" stroke-width="2"/>
+<text x="32" y="44" font-size="20" fill="#006e65" font-weight="700" text-anchor="start" >SEARCH-R1　/　01</text>
+<text x="32" y="94" font-size="33" fill="#102e3d" font-weight="700" text-anchor="start" >多答对的 58 题，来自哪一批？</text>
+<line x1="32" y1="118" x2="728" y2="118" stroke="#cbd9d9" stroke-width="2"/>
+<rect x="30" y="137" width="700" height="147" fill="#fff" rx="12" stroke="#dae3e4" stroke-width="2"/>
+<text x="53" y="174" font-size="24" fill="#102e3d" font-weight="650" text-anchor="start" >基座搜 1 次　·　186 题</text>
+<text x="704" y="174" font-size="24" fill="#006e65" font-weight="660" text-anchor="end" >净增 1 题</text>
+<text x="54" y="219" font-size="22" fill="#4c6875" font-weight="580" text-anchor="start" >基座答对</text>
+<rect x="173" y="198" width="218.70000000000002" height="25" fill="#4c6875" rx="4" stroke="none" stroke-width="2"/>
+<text x="403.70000000000005" y="219" font-size="22" fill="#4c6875" font-weight="580" text-anchor="start" >81</text>
+<text x="54" y="260" font-size="22" fill="#006e65" font-weight="580" text-anchor="start" >训练后</text>
+<rect x="173" y="239" width="221.4" height="25" fill="#006e65" rx="4" stroke="none" stroke-width="2"/>
+<text x="406.4" y="260" font-size="22" fill="#006e65" font-weight="580" text-anchor="start" >82</text>
+<text x="704" y="219" font-size="22" fill="#006e65" font-weight="580" text-anchor="end" >改对 9</text>
+<text x="704" y="260" font-size="22" fill="#bc4428" font-weight="580" text-anchor="end" >退步 8</text>
+<rect x="30" y="299" width="700" height="147" fill="#fff" rx="12" stroke="#dae3e4" stroke-width="2"/>
+<text x="53" y="336" font-size="24" fill="#102e3d" font-weight="650" text-anchor="start" >基座搜 2 次　·　324 题</text>
+<text x="704" y="336" font-size="24" fill="#006e65" font-weight="660" text-anchor="end" >净增 57 题</text>
+<text x="54" y="381" font-size="22" fill="#4c6875" font-weight="580" text-anchor="start" >基座答对</text>
+<rect x="173" y="360" width="137.70000000000002" height="25" fill="#4c6875" rx="4" stroke="none" stroke-width="2"/>
+<text x="322.70000000000005" y="381" font-size="22" fill="#4c6875" font-weight="580" text-anchor="start" >51</text>
+<text x="54" y="422" font-size="22" fill="#006e65" font-weight="580" text-anchor="start" >训练后</text>
+<rect x="173" y="401" width="291.6" height="25" fill="#006e65" rx="4" stroke="none" stroke-width="2"/>
+<text x="476.6" y="422" font-size="22" fill="#006e65" font-weight="580" text-anchor="start" >108</text>
+<text x="704" y="381" font-size="22" fill="#006e65" font-weight="580" text-anchor="end" >改对 76</text>
+<text x="704" y="422" font-size="22" fill="#bc4428" font-weight="580" text-anchor="end" >退步 19</text>
+<text x="32" y="490" font-size="23" fill="#4c6875" font-weight="580" text-anchor="start" >每个横条表示答对题数，按基座的调用次数分组。</text>
+<text x="32" y="522" font-size="23" fill="#4c6875" font-weight="580" text-anchor="start" >打开 LoRA 后，510 题均只调用一次。</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="539" viewBox="0 0 760 539" role="img" aria-labelledby="title desc">
+<title id="title">代码跑通和最终答对，差了哪几题？</title>
+<desc id="desc">ReTool 挂上 LoRA 的 336 道测试题，192 次成功执行里有 9 次答错，144 次报错里有 81 次答对。</desc>
+<style>text {font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="760" height="539" fill="#f8faf8" rx="0" stroke="none" stroke-width="2"/>
+<text x="32" y="44" font-size="20" fill="#006e65" font-weight="700" text-anchor="start" >RETOOL　/　01</text>
+<text x="32" y="94" font-size="33" fill="#102e3d" font-weight="700" text-anchor="start" >代码跑通和最终答对，差了哪几题？</text>
+<line x1="32" y1="118" x2="728" y2="118" stroke="#cbd9d9" stroke-width="2"/>
+<text x="322" y="166" font-size="23" fill="#006e65" font-weight="550" text-anchor="middle" >最终答对</text>
+<text x="477" y="166" font-size="23" fill="#bc4428" font-weight="550" text-anchor="middle" >最终答错</text>
+<text x="638" y="166" font-size="23" fill="#4c6875" font-weight="550" text-anchor="middle" >题数</text>
+<text x="42" y="238" font-size="25" fill="#102e3d" font-weight="610" text-anchor="start" >正常返回数字</text>
+<rect x="251" y="189" width="143" height="79" fill="#d5eee6" rx="9" stroke="none" stroke-width="2"/>
+<text x="322.5" y="240.05" font-size="35" fill="#006e65" font-weight="670" text-anchor="middle" >183</text>
+<rect x="406" y="189" width="143" height="79" fill="#ffe3d2" rx="9" stroke="none" stroke-width="2"/>
+<text x="477.5" y="240.05" font-size="35" fill="#bc4428" font-weight="670" text-anchor="middle" >9</text>
+<text x="638" y="238" font-size="29" fill="#102e3d" font-weight="660" text-anchor="middle" >192</text>
+<text x="42" y="328" font-size="25" fill="#102e3d" font-weight="610" text-anchor="start" >返回错误</text>
+<rect x="251" y="279" width="143" height="79" fill="#d5eee6" rx="9" stroke="none" stroke-width="2"/>
+<text x="322.5" y="330.05" font-size="35" fill="#006e65" font-weight="670" text-anchor="middle" >81</text>
+<rect x="406" y="279" width="143" height="79" fill="#ffe3d2" rx="9" stroke="none" stroke-width="2"/>
+<text x="477.5" y="330.05" font-size="35" fill="#bc4428" font-weight="670" text-anchor="middle" >63</text>
+<text x="638" y="328" font-size="29" fill="#102e3d" font-weight="660" text-anchor="middle" >144</text>
+<line x1="32" y1="380" x2="728" y2="380" stroke="#cbd9d9" stroke-width="2"/>
+<text x="42" y="425" font-size="25" fill="#4c6875" font-weight="580" text-anchor="start" >合计</text>
+<text x="322" y="425" font-size="29" fill="#006e65" font-weight="660" text-anchor="middle" >264</text>
+<text x="477" y="425" font-size="29" fill="#bc4428" font-weight="660" text-anchor="middle" >72</text>
+<text x="638" y="425" font-size="29" fill="#102e3d" font-weight="660" text-anchor="middle" >336</text>
+<text x="35" y="483" font-size="23" fill="#4c6875" font-weight="580" text-anchor="start" >读行　执行成功的 192 题里，9 题没拿到分。</text>
+<text x="35" y="519" font-size="23" fill="#4c6875" font-weight="580" text-anchor="start" >读列　最终答对的 264 题里，81 题遇到过报错。</text>
+</svg>

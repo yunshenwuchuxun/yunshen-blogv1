@@ -1,0 +1,215 @@
+---
+title: 'Agentic RL 实验笔记（五）ReTool · Python 已经算对了，模型为什么还会答错？'
+publishedAt: '2026-12-17'
+summary: '一罐糖豆，三个人猜数量。算术工具已经打印出正确的平均数 80.0，模型最后却拿了负一分。对着 ReTool 的训练图和 336 道题的记录，拆开执行成功、算式正确和最终交卷。'
+draft: false
+image: '/static/blog/agentic-rl-retool/cover.svg'
+tags: [Agentic RL, LLM, RL, ReTool, Paper Reading, Tech Blog]
+---
+
+<PaperCard
+	title="ReTool: Reinforcement Learning for Strategic Tool Use in LLMs"
+	description="Jiazhan Feng、Shijue Huang 等 · ByteDance Seed · 2025"
+	links={[
+		{ label: "论文原文", url: "https://arxiv.org/abs/2504.11536" },
+		{ label: "论文图 2 与奖励函数", url: "https://arxiv.org/pdf/2504.11536#page=4" },
+		{ label: "实验与对照", url: "https://arxiv.org/pdf/2504.11536#page=6" },
+		{ label: "我的实验代码", url: "https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/agent_tasks.py#L52-L109" },
+	]}
+/>
+
+罐子里有多少颗糖豆？第一个人猜 80 颗，第二个人猜的数量比第一个人的一半多 20 颗，第三个人比第一个人多猜了四分之一。三个人平均猜了多少颗？
+
+我翻到[这道题的运行记录](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/retool/20261126-154208-dc1e6f/metrics.json)，看到模型把三个数分别存进了变量。去掉注释，它写的计算只有五行。
+
+```python
+guess1 = 80
+guess2 = (guess1 / 2) + 20
+guess3 = guess1 * 1.25
+average = (guess1 + guess2 + guess3) / 3
+print(average)
+```
+
+工具打印了 `80.0`。标准答案是 80。再往下翻，奖励是 $-1$。
+
+一开始我怀疑判分程序没处理好小数点。拿 `\boxed{80.0}` 试了一次，能过。那模型拿到正确的数字以后，又干了什么？
+
+## 把写代码这件事放进推理过程
+
+先看 ReTool 想解决的问题。在纸上推理一道数学题，有时最难的是选对方法，接下来的工作只剩下重复代入。比如要从一千个整数中找出满足三个条件的那些数，交给程序遍历很方便。反过来，求一段等差数列的和，也许写出首尾两项，一行就算完了。
+
+让模型每道题都先写程序，第二种情况就可能花很多篇幅做一件很简单的事。让它把解题过程一次写完，再把里面的代码提取出来运行，碰到报错又来不及修改。ReTool 想让模型自己决定什么时候停下来写一段代码，看看执行结果，再决定往哪走。
+
+<a href="/static/blog/agentic-rl-retool/retool-fig2.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看 ReTool 论文图 2" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-retool/retool-fig2.png" alt="论文图 2 上半部为纯文字强化学习。下半部的绿色代码进入沙箱，返回蓝色解释器反馈，随后模型继续写文字、代码和最终答案。" />
+</a>
+
+*图源为 [Feng 等，ReTool，第 4 页图 2](https://arxiv.org/pdf/2504.11536#page=4)，点图可放大。*
+
+先沿图 2 下半部分读一遍。灰色是模型写的推理，绿色是模型写的代码。看到 `</code>`，训练程序就暂停生成，取出代码，交给图中下方的沙箱。沙箱在隔离的环境里执行代码，把输出或错误信息放进蓝色的 `<interpreter>` 区域。模型接着读，也许再写一段程序，也许直接给出紫色的最终答案。
+
+把每轮的文字记成 $t$，代码记成 $c$，反馈记成 $f$。一条调用两次工具的轨迹会长成这样。
+
+$$
+t_1,\ c_1,\ f_1,\ t_2,\ c_2,\ f_2,\ o
+$$
+
+和[上一篇的搜索结果](/blog/agentic-rl-search-r1)一样，$f_1$ 和 $f_2$ 只供后文读取，计算策略损失时跳过。代码 $c_1$ 和 $c_2$ 是模型自己选出来的，和解题文字一样参与训练。这样模型有机会学到一种很实际的本领，看懂刚才为什么报错，下一次换种写法。
+
+[论文图 4](https://arxiv.org/pdf/2504.11536#page=8)就有一个例子。模型调用了 `greedy()`，解释器说找不到这个函数。模型看过错误信息，意识到要把相关函数定义放到同一个作用域里，重新给出了一段能执行的程序。把报错只记进日志，模型就看不到这条修改线索了。
+
+## 第一次写程序的能力从哪里来？
+
+模型要是连结束标签都写不对，沙箱就一直等不到代码。只在最后判一次对错，很难告诉它前面少了哪几个字符。作者把训练拆成两个阶段。
+
+<strong>先用示范教会它跟解释器配合。</strong> [论文第 2.2 节](https://arxiv.org/pdf/2504.11536#page=3)从已有的文字推理题开始，经人工和 DeepSeek-R1 筛选，再把适合交给程序的手算步骤改成代码和相应的执行结果。保留下来的样本要通过两轮检查，一轮看格式能否被程序识别，另一轮看最终答案是否正确。作者用这些示范给 Qwen2.5-32B-Instruct 做了两轮监督微调，称为冷启动。
+
+<strong>接下来让模型自己试。</strong> 同一道题能写出很多种程序，有的甚至不用写程序。训练时用 PPO 更新模型，[奖励函数](https://arxiv.org/pdf/2504.11536#page=4)只看最后交上来的答案 $\hat a$ 和标准答案 $a$ 是否等价。
+
+$$
+R=2\,\mathbf{1}[\hat a\equiv a]-1
+$$
+
+答对给 $+1$，答错给 $-1$。代码正常跑完没有额外分。假如糖豆题里模型把第二个人的猜测写成 `guess1 + 20`，程序照常打印一个数字，题意却已经读错了。单独给“能运行”加分，这段程序也能领到奖励。
+
+PPO 怎样把最后的分数传回第一行代码？拿生成除号的那个位置举例。把当前策略选中它的概率除以采样时的概率，得到 $r$。把这一步往后能拿到的回报和模型原先的预期作比较，得到优势 $A$。[公式 1](https://arxiv.org/pdf/2504.11536#page=4)在每个位置比较两项。
+
+$$
+\min\big(rA,\operatorname{clip}(r,1-\epsilon,1+\epsilon)A\big)
+$$
+
+用一组假设值算算，除号的概率从 0.2 变成 0.3，$r=1.5$。如果 $A=0.6$，裁剪宽度取 0.2，两项是 0.9 和 0.72，取 0.72。继续提高这个位置的概率，当前这条样本给出的激励也不会再增加。这里的 $A$ 可以随位置变化，最终的正负一分只提供了判断回报的依据。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开看带代码执行的采样循环</summary>
+
+下面按[论文第 5 页](https://arxiv.org/pdf/2504.11536#page=5)的流程写成伪代码。
+
+```text
+从冷启动权重开始
+对每道题
+    让模型续写推理，记录每个生成位置的旧概率
+    遇到代码结束标签
+        暂停生成，把这一段代码交给空闲沙箱
+        将运行输出或错误追加到上下文，标记为不计损失
+        继续生成，直至交卷或用完预算
+    检查最终答案是否等价，给出正负一分
+估计优势，只在模型自己的生成位置计算 PPO 目标并更新
+```
+
+原文还处理了等代码运行的开销。不同沙箱异步取任务，避免所有题都等最慢的那段程序。暂停生成时保留之前各层注意力用过的键和值，续写时只补算新增反馈对应的部分。一次轨迹里调用得越频繁，重复处理前文的开销越值得留意。
+
+</details>
+
+## 有了冷启动，强化学习还贡献了多少？
+
+[论文表 1](https://arxiv.org/pdf/2504.11536#page=6)里，我最关心的是同一份 Qwen2.5-32B-Instruct 的三组对照。作者对两套 AIME 题各重复评估 32 次，用平均正确率估计单次作答的成功率。
+
+| 训练方式 | AIME 2024 | AIME 2025 |
+| --- | ---: | ---: |
+| 文字冷启动，再做纯文字强化学习 | 40.0% | 36.7% |
+| 带代码的冷启动，推理时可以执行代码 | 40.9% | 34.5% |
+| 带代码的冷启动，再做 ReTool 强化学习 | 67.0% | 49.3% |
+
+第二行已经有解释器可用。从这一行到第三行，两套题分别涨了 26.1 和 14.8 个百分点。再看第一行，纯文字训练超过一千步，ReTool 用了约四百步。两边每一步生成的长度不同，还要算上沙箱等待时间，拿步数相除不能直接得到省下了多少机器时间。
+
+<a href="/static/blog/agentic-rl-retool/retool-fig3.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看 ReTool 论文图 3" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-retool/retool-fig3.png" alt="论文图 3 追踪回答长度、含代码比例、代码行数、正确代码数、末次代码通过率和调用时机等六项指标。" />
+</a>
+
+*图源为 [Feng 等，ReTool，第 7 页图 3](https://arxiv.org/pdf/2504.11536#page=7)，点图可放大。*
+
+图 3 的右下角尤其有意思。作者拿代码开始的位置除以回答总长。假设回答有一千个位置，在第六百个位置开始写代码，比值是 0.6。下一份回答短到五百个位置，即便在第三百个位置就开始写，比值还是 0.6。图里这个数往下走，说明相对于整段回答，模型动手写代码的时机提前了。
+
+再看上排中间那张图，到了训练后期，接近 98% 的回答里都有代码。下排中间把最终答对和答错的样本分开，观察最后一段代码能否通过。这里有两个容易混淆的比例，答对的题里多少跑通了程序，和跑通程序的题里多少答对了。待会儿我也拿自己的数据算一遍。
+
+## 我这次只让模型算一次
+
+我用了一张 A100 40GB，给 Qwen3.5-4B 挂上秩为 32 的 LoRA，取 GSM8K 训练集里的六道题，每批两题，每题采四次。和论文相比，有三处差别会直接改变我们能看到的行为。
+
+第一，我省去了冷启动训练，在[提示里示范](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/agent_tasks.py#L118-L147)一次怎样把 17 加 6 交给工具，再把 23 填到方框里。生成前替模型写好开头的 `<python>`。每题只给一次调用，写代码和最后作答各有 192 个 token 的额度。这样能观察它会写什么算式，却测不到它会不会主动选择工具、报错后会不会再写一遍。
+
+第二，[算术工具](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/agent_tasks.py#L52-L98)用 Python 把程序解析成语法树，只计算支持的节点。简单赋值、四则运算和打印数字都可以，导入库、写循环、拼格式化字符串就过不了。这会让一些在普通 Python 里能跑的代码也报错。
+
+第三，[训练循环](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/agent_tasks.py#L202-L235)沿用前面的简化组内更新，整条轨迹共用一个优势。三步一共采到 24 条轨迹，工具正常返回 12 次，最终答对 14 次。两列数从第二步就能看出区别。
+
+### 两份同样拿到正优势的回答
+
+[第二步有道海怪题](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/retool/20261126-130218-a1a5a9/metrics.json)。海怪吃掉三艘船上的 847 人，每艘船人数是上一艘的两倍。第一艘有多少人？
+
+一份回答算出 `847 / 7`，存进 `x_total`，最后单独写了个 `x`。工具只接受赋值和打印，直接报错。模型随后用文字列出 $x+2x+4x=847$，自己算出 121。另一份代码老老实实打印了 121.0，模型用一句话交卷。
+
+两份奖励都是 1，记录里的优势也都是 1。由 $A_i=R_i-\bar R$ 反推，四份的平均奖励为 0，另外两份一定都答错了。第一份里惹出错误的那个 `x`，跟第二份的打印语句一样，都分到了正优势。只看结果，很难把“报错以后补救得好”和“代码一开始就写得好”分开。
+
+## 336 次调用，跑通多少次，又答对多少题？
+
+我把[留出评测](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/modal_eval.py#L41-L65)的 56 批结果按题目编号对齐。基座调用 336 次，执行成功 206 次，答对 280 题。打开 LoRA 后，执行成功降到 192 次，答对 264 题。下面把后一次的两列结果交叉统计。
+
+![192 道执行成功的题，183 道答对，9 道答错。144 道执行失败的题，81 道答对，63 道答错。](/static/blog/agentic-rl-retool/outcomes.svg)
+
+按答对的题数算，$183/264=69.3\%$ 的正确回答跑通了程序。按执行成功的次数算，$183/192=95.3\%$ 的正常返回最后拿到了分。分子一样，换一个分母，回答的就是另一个问题。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开复算交叉表，检查 80.0 能不能通过判分</summary>
+
+在实验仓库根目录运行。每个计数器的键依次表示执行是否成功、最终是否答对。第三个计数器比较同一题打开 LoRA 前后的正误，第四个只对退步题统计执行情况的变化。
+
+```python
+from collections import Counter
+from pathlib import Path
+import json
+from grpo import grade_answer
+
+before, after, paired = Counter(), Counter(), Counter()
+regressions = Counter()
+seen = set()
+for path in Path("runs/heldout/retool").glob("*/metrics.json"):
+    d = json.loads(path.read_text())
+    if d["checkpoint"] != "runs/retool/20261126-130218-a1a5a9":
+        continue
+    for key, a, b in zip(d["eval_question_ids"], d["eval_before"]["outcomes"],
+                         d["eval_after"]["outcomes"], strict=True):
+        assert key not in seen
+        seen.add(key)
+        for counts, row in [(before, a), (after, b)]:
+            assert row["tool_calls"] == 1
+            counts[bool(row["successful_tool_calls"]), row["correct"]] += 1
+        paired[a["correct"], b["correct"]] += 1
+        if a["correct"] and not b["correct"]:
+            regressions[a["successful_tool_calls"], b["successful_tool_calls"]] += 1
+print(len(seen), before, after, paired)
+print(regressions)
+print(grade_answer(r"\boxed{80.0}", "#### 80"))
+print(grade_answer("80.0", "#### 80"))
+```
+
+</details>
+
+那 81 次报错后答对，有些只是接口没对上。[一道公寓题](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/retool/20261126-164745-52474f/metrics.json)里，楼高 15 层，每层 8 户，住满了四分之三。模型的代码已经算出了空房数，偏偏想在打印时给数字配个说明，用了格式化字符串。工具不支持，返回错误。模型读完自己重算，$120-90=30$，顺利交卷。
+
+### 退步的 35 题都是工具坏了吗？
+
+打开 LoRA 以后，19 题改对，35 题退步。直觉上，工具少跑通 14 次，最终少答对 16 题，两个数离得这么近，掉分会不会主要来自代码写坏了？我又做了一次按题配对，把那 35 题单独取出来。
+
+| 训练前的执行情况 | 训练后的执行情况 | 从答对变成答错的题数 |
+| --- | --- | ---: |
+| 成功 | 成功 | 3 |
+| 成功 | 报错 | 8 |
+| 报错 | 成功 | 2 |
+| 报错 | 报错 | 22 |
+
+真正从能跑变成报错的只有 8 题。最大的一组是前后都报错，原来能自己收拾残局，后来却没交出正确答案。当然，两次遇到的错误也可能不同。只有每批第一题保存了完整轨迹，其余题只能从正误记录定位到这一步。
+
+这张表让我改了排查顺序。如果只按报错总数去补算术工具支持的语法，哪怕把新增的报错全解决，也解释不了那三次前后都跑通却丢掉的分。至少要把解释器最后打印的数字、模型最后交的数字分别存好，才能继续区分是算式错了，还是最后一步出了岔子。
+
+另有一组关掉工具的对照，只答对 39 题。关掉工具时还撤掉了示范、预填标签和额外一轮生成，直接拿 264 减 39，会把这些变化都算到工具头上。
+
+## 那罐糖豆最后怎么了？
+
+代码写到 `print(average)` 就用完了第一轮的 192 个位置，连结束标签也没来得及写。[程序有个兜底处理](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/agent_tasks.py#L166-L188)，预填了开头但没等到结尾时，就把已经生成的代码拿去算。这才有了开头看到的 80.0。
+
+接下来，模型第一句话把三个人的猜测写成了 80、120 和 100。它随即算出第二个人应该猜 60，停下来，又决定从头核对一遍。写到第三个人的算式，第二轮的 192 个位置也用完了。
+
+同一道题，基座拿到结果后只用了 18 个位置就把 80 填进方框。[判分程序](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/grpo.py#L43-L58)认得 80.0，认得 80，但它只检查模型最后一轮输出里的方框。训练后的模型恰好没写到那里。下次再看到执行成功率，我还会多问一句，模型拿到结果后，留了多少位置把答案写完？
+
+[上一篇 Search-R1](/blog/agentic-rl-search-r1)　·　[系列导读](/blog/agentic-rl)　·　[下一篇 PyTrio-Jev](/blog/agentic-rl-pytrio-jev)

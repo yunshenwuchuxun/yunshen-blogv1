@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="757" viewBox="0 0 760 757" role="img" aria-labelledby="title">
+<title id="title">老师多读一段解法，第一笔的概率变了多少？</title>
+<style>text{font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif} .num{font-family:Menlo,Consolas,monospace}</style>
+<rect width="760" height="757" fill="#f8faf8"/>
+<text x="32" y="45" text-anchor="start" fill="#006e65" font-size="19" font-weight="700" class="num">OPSD   /   09</text>
+<text x="32" y="96" text-anchor="start" fill="#102e3d" font-size="32" font-weight="700" >老师多读一段解法，第一笔的概率变了多少？</text>
+<line x1="32" y1="122" x2="728" y2="122" stroke="#cadbd8" stroke-width="2"/>
+<text x="32" y="172" text-anchor="start" fill="#102e3d" font-size="25" font-weight="550" >输入的 token 数</text>
+<text x="729" y="172" text-anchor="end" fill="#102e3d" font-size="25" font-weight="550" >首个 token 的概率</text>
+<text x="32" y="236" text-anchor="start" fill="#102e3d" font-size="26" font-weight="650" >第一题 · 多项式求极值</text>
+<text x="728" y="236" text-anchor="end" fill="#006e65" font-size="24" font-weight="650" class="num">+1539 token</text>
+<text x="32" y="304" text-anchor="start" fill="#4c6875" font-size="24" font-weight="550" >学生</text>
+<rect x="109" y="283" width="32.58691809074838" height="22" rx="3" fill="#4c6875"/>
+<text x="154.58691809074838" y="304" text-anchor="start" fill="#102e3d" font-size="24" font-weight="550" class="num">158</text>
+<text x="723" y="304" text-anchor="end" fill="#4c6875" font-size="25" font-weight="650" class="num">49.931%</text>
+<text x="32" y="369" text-anchor="start" fill="#006e65" font-size="24" font-weight="550" >老师</text>
+<rect x="109" y="348" width="350" height="22" rx="3" fill="#006e65"/>
+<text x="472" y="369" text-anchor="start" fill="#102e3d" font-size="24" font-weight="550" class="num">1697</text>
+<text x="723" y="369" text-anchor="end" fill="#006e65" font-size="25" font-weight="650" class="num">99.338%</text>
+<line x1="32" y1="417" x2="728" y2="417" stroke="#cadbd8" stroke-width="2"/>
+<text x="32" y="486" text-anchor="start" fill="#102e3d" font-size="26" font-weight="650" >第二题 · 比较三个幂</text>
+<text x="728" y="486" text-anchor="end" fill="#006e65" font-size="24" font-weight="650" class="num">+474 token</text>
+<text x="32" y="554" text-anchor="start" fill="#4c6875" font-size="24" font-weight="550" >学生</text>
+<rect x="109" y="533" width="25.574543311726575" height="22" rx="3" fill="#4c6875"/>
+<text x="147.5745433117266" y="554" text-anchor="start" fill="#102e3d" font-size="24" font-weight="550" class="num">124</text>
+<text x="723" y="554" text-anchor="end" fill="#4c6875" font-size="25" font-weight="650" class="num">99.987%</text>
+<text x="32" y="619" text-anchor="start" fill="#006e65" font-size="24" font-weight="550" >老师</text>
+<rect x="109" y="598" width="123.33529758397171" height="22" rx="3" fill="#006e65"/>
+<text x="245.3352975839717" y="619" text-anchor="start" fill="#102e3d" font-size="24" font-weight="550" class="num">598</text>
+<text x="723" y="619" text-anchor="end" fill="#006e65" font-size="25" font-weight="650" class="num">99.996%</text>
+<line x1="32" y1="667" x2="728" y2="667" stroke="#cadbd8" stroke-width="2"/>
+<text x="32" y="722" text-anchor="start" fill="#4c6875" font-size="24" font-weight="550" >两次回答的开头，学生都选了编号 1206。</text>
+</svg>

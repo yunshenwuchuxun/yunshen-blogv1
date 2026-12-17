@@ -1,0 +1,156 @@
+---
+title: 'Agentic RL 实验笔记（十二）TEMPO · 游戏只走了两步，剩下六步怎么算？'
+publishedAt: '2026-12-17'
+summary: '把 ALFWorld 的八步游戏停在第二步，跟着四条分支算一次自举回报。为什么拿起铅笔比检查桌面多得了 0.12 分，更新时两条轨迹的排名却反了过来？'
+draft: false
+image: '/static/blog/agentic-rl-tempo/cover.svg'
+tags: [Agentic RL, LLM, RL, TEMPO, ALFWorld, Paper Reading, Tech Blog]
+---
+
+<PaperCard
+	title="TEMPO: Test-Time-Scaled Value Estimation with Macro-Step Policy Optimization"
+	description="小红书 Dots 团队 · 2026 年 8 月 · 技术博客"
+	links={[
+		{ label: "方法原文", url: "https://studio.dots.ai/dots/tempo-blog.html" },
+		{ label: "上游实验", url: "https://datawhalechina.github.io/agentic-rl-lab/experiments/tempo/" },
+		{ label: "我的代码", url: "https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/alf_labs.py#L195-L262" },
+		{ label: "运行记录", url: "https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/tempo/20261126-145115-a9c80d/metrics.json" },
+	]}
+/>
+
+还是去找那只闹钟。模型走到书桌前，这回我只让它再走一步。
+
+一次它拿起铅笔，两步合计得了 0.16 分。另一次它站在原地检查书桌，只得了 0.04 分。沿用[上一篇的办法](/blog/agentic-rl-alfworld)，拿铅笔的分支占了很大便宜。
+
+结果更新时，拿铅笔的优势是负的，检查书桌的优势却是正的。这两条路到了结算时只差 0.005 分，方向却翻了过来。
+
+要把这笔账算对，先得回答一个问题。<strong>第二步停下来，到底是游戏已经结束，还是我暂时不想往下算了？</strong>
+
+## 长任务的回报要等多久？
+
+这一篇的方法来源是小红书 Dots 团队的 [TEMPO 技术博客](https://studio.dots.ai/dots/tempo-blog.html)。作者把它叫作 Test-Time-Scaled Value Estimation with Macro-Step Policy Optimization。这个长名字里有两个主意。把一小段连续行动当成一次训练的单位，以及给负责估值的模型更多时间去想。
+
+前面做数学题，一份回答再长，也能等它写完再对答案。换成一场要探索几千步的游戏，等到最后才结算就很贵了。哪怕第一步已经发现一条新规则，也得让这局继续跑下去。模型中途走了弯路，末尾那个零分又会一路传回第一步。
+
+最直接的办法是缩短每次采样的长度。可如果第十步刚找到钥匙，第十一步才开门，把第十步当成失败结局，模型就无从知道那把钥匙的价值。TEMPO 在这里增加了一次估计，问从当前状态往下走，还能拿到多少期望回报。
+
+<a href="/static/blog/agentic-rl-tempo/macro.png" target="_blank" rel="noopener noreferrer" aria-label="点击放大TEMPO 原文图 1，整条轨迹、多次沿途估值和宏步边界估值的对照" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-tempo/macro.png" alt="TEMPO 原文图 1，整条轨迹、多次沿途估值和宏步边界估值的对照" />
+</a>
+
+*[Dots 技术博客，图 1](https://studio.dots.ai/dots/tempo-blog.html)。灰点是动作，青色圆环是估值的位置。点击可看原图。*
+
+读图时先看横轴。一整局长度记作 $T$，其中连续 $H$ 轮交互组成一个宏步。图中最下面一行，从同一个起点分出三条路。每条只向前走一个宏步，在青色圆环处估值。这段经历已经可以用来训练，后面那一大截暂时不用真的走完。
+
+作者还会保存一部分段末状态，下次挑其中一个继续。只存聊天记录是不够的。假设历史写着“我已经拿起钥匙”，恢复时钥匙却还躺在桌上，接下来的开门动作就无法解释。模型见到的历史和环境内部的状态必须一起恢复。
+
+还有个麻烦，存档也有新旧之分。上周的模型爱往厨房走，所以手里的存档大都在厨房。这周的模型已经更常去客厅了。如果每次还从厨房开始，就会把很多训练机会花在它现在很少去的地方。原文附录为这段已经走过的路引入了重要性采样校正。要把一段段的更新和整局的策略梯度联系起来，得把到达这段起点的概率也算进去。
+
+## 同一个模型换个身份
+
+负责走路的策略叫 Actor，负责估计未来回报的模型叫 Critic。传统的价值头可以在一次前向计算里输出一个数。遇到要回顾几十步试错的关卡，给它一段额外的生成时间，能不能把判断做得更准？
+
+原文让同一套参数承担两个角色。行动时读任务和交互记录，输出下一步。估值时换提示，允许模型回顾先前的假设，推演接下来可能成功的路线，再给出数值。估值侧还可以看到游戏规则、源码等额外材料。行动侧拿不到这些材料。
+
+这样做有一笔成本。一次估值可能要生成很长的分析，甚至调用工具。想象每走一步，都要把前面所有动作重新审一遍。只在宏步边界调用它，才能把这笔开销分摊到一段行动上。$H$ 越小，反馈来得越早，估值次数也越多。
+
+原文有个例子很适合解释估值究竟看什么。棋盘上要摆放骑士，两条分支各走了 64 轮，都没拿到新的环境奖励。一条还在尝试让棋子相互攻击。另一条已经发现，真正的目标是互不攻击，甚至想到了利用同色格来安排位置。两边记分板没动，解题思路却已经拉开了距离。
+
+作者报告的两个估计值分别是 2.29 和 3.80，单位是预计能推进到的关卡。它们可以大于 1。后面我用的估值范围只有 0 到 1，因为我给模型换了一个问题。
+
+## 谁来教 Critic 估值？
+
+假设从同一个状态发出 $n$ 条分支。第 $i$ 条在这一段实际拿到的奖励记作 $r_i$，段末状态是 $s_i'$。用不打折的写法，给它算一份包含未来估计的回报。
+
+$$
+G_i=r_i+\widehat V(s_i')
+$$
+
+如果环境已经判定这局结束，未来一项就取零。假如只因为走满 $H$ 轮才停，未来那一项仍然保留。用一个估计值补上还没观察到的回报，叫作<strong>自举</strong>。
+
+Actor 拿到一组 $G_i$，可以比较哪条分支相对更好。对 Critic 来说，这组数字还能构成一个训练目标。多条路都是从同一个状态 $s$ 出发，取平均就得到对这个<strong>起点</strong>价值的一次估计。
+
+$$
+y(s)=\frac{1}{n}\sum_{i=1}^n G_i
+$$
+
+<a href="/static/blog/agentic-rl-tempo/train.png" target="_blank" rel="noopener noreferrer" aria-label="点击放大TEMPO 原文图 4，分支自举与完整轨迹预热怎样给估值器提供训练目标" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-tempo/train.png" alt="TEMPO 原文图 4，分支自举与完整轨迹预热怎样给估值器提供训练目标" />
+</a>
+
+*[Dots 技术博客，图 4](https://studio.dots.ai/dots/tempo-blog.html)。上半部分用短分支构造目标，下半部分用已经走完的轨迹预热。*
+
+接下来让 Critic 对起点做多次独立判断。手头只有目标数值，没有一段可以逐字照抄的标准推理。作者就根据估计与目标的误差打分，按当前状态剩余的回报范围缩放误差，再在同组里比较。越接近目标的估值过程，越有机会得到正向更新。
+
+这还有个先后顺序的问题。一个完全没学过估值的模型，判断后半段时就可能偏得厉害。再拿它的判断去教前半段，偏差会传得越来越远。所以原文先收集完整轨迹，直接用后面真正拿到的奖励训练 Critic。等它有了一点判断力，才开始让它参与自举。
+
+Dots 在 ARC-AGI-3 公开集的 25 个游戏上做了对照，每个模型每个游戏运行两次。在最多 2,048 轮交互的预算下，原文图 5 报告 TEMPO 的平均 Score 比同一起点训练的 GRPO 相对高 20.7%。这个指标同时考虑关卡进度和动作效率，不能把它读成多赢了 20.7% 的游戏。
+
+## 换成两步游戏，我保留了什么？
+
+我沿用 [ALFWorld 的菜单和奖励](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/alf_labs.py#L79-L137)，Qwen3.5-4B 在一张 A10 上训练。四个搬运游戏，每个游戏从初始状态出发四次，每次最多走两步。评测时再放宽到八步。训练只覆盖开局，没有保存中间状态接着跑，也没有用完整轨迹预热。
+
+我给同一个底座装了两份独立的 LoRA。默认那份管行动，另一份管估值，各用一个优化器。原文共享两种角色的参数，我在这里把两次更新分开记录。看到日志里的两个梯度范数，就能分别检查这批数据有没有教到它们。
+
+[估值时](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/alf_labs.py#L157-L167)，Critic 只看到目标和最后一句反馈。问它完成任务的概率有多大，菜单上只有五个数。
+
+$$
+0,\quad 0.25,\quad 0.5,\quad 0.75,\quad 1
+$$
+
+程序对五个选项算一次概率，有放回地抽四次，取平均。比如抽到 0.5、0.75、0.75、0.75，平均就是 0.6875。这只是一种可能的组合，日志保留了均值，没有保存四次抽签的明细。这里也没有生成长推理，不能拿它检验增加推理时间有没有帮助。
+
+## 0.12 分怎样被反超？
+
+![四个分支的实际奖励、段末估值和相加后的回报。拿铅笔为 0.66，检查桌面为 0.665，均值为 0.6625。](/static/blog/agentic-rl-tempo/branches.svg)
+
+翻开[第一组记录](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/tempo/20261126-145115-a9c80d/examples.jsonl)，四条分支第一步都去了书桌。第二步分别走向抽屉、拿铅笔、拿光盘和检查桌面。四条都还没结束，所以都要加上估值。
+
+拿铅笔这一条，实得 0.16，估值 0.5，合起来是 0.66。检查桌面只拿了 0.04，估值却有 0.625，合起来是 0.665。后者在估值上多出的 0.125，刚好盖过了前者的拾取奖励 0.12。
+
+四条分支的平均回报是 0.6625。减去均值，两条分支的优势刚好是 $-0.0025$ 和 $+0.0025$。每条内部的两次动作拿到同一个优势。另两条的差距更大，走向抽屉是 $-0.185$，拿光盘是 $+0.185$。
+
+真正更新 Actor 时，程序还要把这个比较落到每个动作上。它先用当前参数重新读当时的候选菜单，取出选中那一项的概率，除以采样时的旧概率，再乘上刚算好的优势。八个动作的结果取平均、取负，交给优化器。拿光盘这个动作因而得到了提高概率的信号，即使它跟闹钟一点关系也没有。
+
+这个排名有多稳？四次抽签里，哪怕只有一次往相邻档位挪一格，均值也会变动 $0.25/4=0.0625$。这个最小间隔已经超过两条分支 0.005 的分差。于是我能说清这次为什么反超，却没法断定模型已经知道翻找书桌比拿铅笔更好。
+
+<details>
+<summary className="cursor-pointer font-semibold">复算四组回报、优势与两种更新次数</summary>
+
+在实验仓库根目录运行。日志保存了每条分支的总回报和估值，两者相减就是短轨迹实际拿到的分。
+
+```python
+from pathlib import Path
+from statistics import mean
+import json
+
+run = Path("runs/tempo/20261126-145115-a9c80d")
+rows = json.loads((run / "metrics.json").read_text())["history"]
+for i, row in enumerate(rows, 1):
+    values, returns = row["endpoint_values"], row["branch_returns"]
+    print(i, "target", min(1, mean(returns)))
+    for v, g in zip(values, returns):
+        print(round(g-v, 4), v, round(g, 4), round(g-mean(returns), 6))
+print(sum(r["optimizer_step"] for r in rows))
+print(sum(r["critic_grad_norm"] > 0 for r in rows))
+```
+
+</details>
+
+## 两个容易看错的地方
+
+第一处在[更新 Critic 的循环](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/alf_labs.py#L221-L246)。代码把平均回报截到最高 1，当成这一组共同的目标。再拿各个<strong>段末</strong>已经抽过的分值跟它比，给每个分值打负的绝对误差分，在各自四次抽签里减均值。原文用分支回报教的是<strong>起点</strong>估值。我没有重新向起点提问，把同一个目标拿去评价不同的终点，会把本该不同的估计往一起拉。
+
+第二处在单位上。Critic 接到的问题是成功概率，Actor 用的段内奖励还包括探索和拾取分。两个数相加能给分支排序，但相加后的结果并不等于成功概率。尤其是拿错光盘也能得分时，估值再高都不能代替游戏的胜负标记。
+
+四组训练里，第三组四条分支都拿了 0.16，段末估值又都是 0.75，回报全是 0.91。Actor 没有分差。日志里 Critic 的梯度也恰好是零。只看四个均值相等，推不出每次抽签也都相等。统计四组，两边各更新了三次。
+
+## 六步走完的一局
+
+[评测记录](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/tempo/20261126-145115-a9c80d/metrics.json)里有一局要把书放到边桌。训练前，模型反复检查二号边桌。训练后，它先看一号边桌，发现是空的，转去餐桌，拿起三号书，再回一号边桌放下。第六步游戏判赢。
+
+另一局还是输了。模型放回枕头后，开始在沙发和茶几之间来回走。两局的平均奖励从 0.27 到 0.71，完成数从零到一。只有两局，也缺少固定其他条件、单独拿掉估值的对照，不能把赢下的这一局归功于 Critic。
+
+回头看开局的四条分支，估值改变了它们的排序，可同一分支里“走到桌边”和“拿走光盘”仍然一起受奖。要想单独评价第二步，还得把问题问得更细。下一篇我给模型一份操作提示，让它重新读一遍自己走过的八步。
+
+[上一篇 ALFWorld](/blog/agentic-rl-alfworld)　·　[系列导读](/blog/agentic-rl)　·　[下一篇 AgentOPSD](/blog/agentic-rl-agentopsd)

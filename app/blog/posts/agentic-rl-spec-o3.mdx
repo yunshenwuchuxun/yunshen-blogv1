@@ -1,0 +1,178 @@
+---
+title: 'Agentic RL 实验笔记（十五）Spec-o3 · 选对了波长，就能认出这颗星吗？'
+publishedAt: '2026-12-17'
+summary: '从 Spec-o3 的原始架构图出发，看模型如何请求一张新的光谱图。三步冷启动后，16 条训练轨迹里有 14 次重绘成功，分类却一次也没得分。顺着那次非零梯度，找出这份奖励究竟在教什么。'
+draft: false
+image: '/static/blog/agentic-rl-spec-o3/cover.svg'
+tags: [Agentic RL, LLM, RL, VLM, Spec-o3, Paper Reading, Tech Blog]
+---
+
+<PaperCard
+	title="Spec-o3: A Tool-Augmented Vision-Language Agent for Rare Celestial Object Candidate Vetting via Automated Spectral Inspection"
+	description="Minghui Jia、Qichao Zhang、Ali Luo 等 · ACL 2026"
+	links={[
+		{ label: "论文原文", url: "https://aclanthology.org/2026.acl-long.256/" },
+		{ label: "架构图与训练方法", url: "https://aclanthology.org/2026.acl-long.256.pdf#page=4" },
+		{ label: "作者的项目", url: "https://github.com/Maxwell-Jia/spec-o3" },
+		{ label: "我的实验代码", url: "https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/visual_policy.py#L109-L242" },
+	]}
+/>
+
+在同一张光谱上，模型第一次要求看 300 到 1,400 Å。工具说，这个区间里没有数据。第二次它改选 4,500 到 6,800 Å，拿到了一张新的曲线图。两次都没给出正确分类，可训练程序偏偏鼓励了第二次。
+
+翻完日志，我发现这个现象贯穿了整个实验。16 条强化学习轨迹里，工具成功画出了 14 张图，最终分类一次也没得分。优化器还是更新了一次。
+
+这个系列从一道写信题开始，最后一道题多了一个选择。遇到看不清的地方，模型可以先决定<strong>下一张图应该画什么</strong>。要理解这一步值不值得奖励，得先看看天文学家为什么要这样做。
+
+## 为什么还要把光谱画一遍？
+
+想象一张横轴是波长、纵轴是通量的折线图。横轴上的 Å 是埃，十埃等于一纳米。全图能看出哪些波段整体更亮，却可能把一条狭窄的谱线挤进几个像素。想检查它的形状，可以从原始数据里另取一小段波长，重新铺满整张图。
+
+[Spec-o3](https://aclanthology.org/2026.acl-long.256/) 关心的是候选体复核。巡天得到大量光谱，初筛先交出一份值得看的名单。接下来，每条光谱都要回答一个更具体的问题。比如，眼前这条光谱是否支持把目标列为激变变星（CV）候选体？
+
+这份名单里的反例很有意思。为了模拟复核时遇到的干扰，作者在[构造 SpecVI-Bench 时](https://aclanthology.org/2026.acl-long.256.pdf#page=5)，先训练一个初筛分类器，再从目录之外找出被它打出高分的光谱作为难负例。模型要在一堆长得很像的候选体里做判断。只学会认出一种醒目的图案，很可能连初筛犯过的错也一起学了。
+
+## 图 3 里，谁负责看，谁负责画？
+
+<a href="/static/blog/agentic-rl-spec-o3/spec-o3-fig3.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看 Spec-o3 图 3" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-spec-o3/spec-o3-fig3.png" alt="Spec-o3 论文图 3。视觉语言模型与光谱绘图工具反复交互，生成多条图文轨迹，判分后在组内计算优势。" />
+</a>
+
+*原图出自 [Jia 等，Spec-o3，图 3，论文第 4 页](https://aclanthology.org/2026.acl-long.256.pdf#page=4)。点图可放大。*
+
+先沿下半图的虚线框读。$I_0$ 是全谱图，$T_0$ 是问题和检查提示。视觉语言模型读完它们，写出一段分析 $T_1$。它可以在这里下结论，也可以发出一次绘图请求，指定波长的左右端点，还可以给这块区域加个名字。
+
+图中第一次请求选了 6,400 到 6,700 Å。工具把这段谱线重新画成 $I_1$，交回模型。模型看过局部的峰形，又去看 4,800 到 4,920 Å，拿到 $I_2$。到这一步，模型手里同时有全图、两张局部图和自己之前写下的判断。论文把这种文字推理与新图交替出现的过程叫作 iMCoT。
+
+注意虚线框里的斜纹块。模型只需写出“看哪里”，曲线上的每个点都由工具从观测数据中取出。这样换一个窗口，就可以重新检查模型引用的证据。假如只放大原图的截图，原先挤在同一个像素里的几个采样点仍然分不开。
+
+再回到上半图。左侧灰框是一套能完整做完一次复核的系统。多跑几遍，会得到几条路径不同的轨迹。每条轨迹交出一份最终答案，右边的打分程序才开始工作。这里就能接上[第一篇的 GRPO](/blog/agentic-rl-grpo)，只是当年的一份答卷，如今可能包含好几张临时索取的图。
+
+## 先学会问工具，再按结果打分
+
+模型刚开始连窗口参数都写不对时，直接让它靠最后一个判断学会整套动作，很容易采到一组同分答案。作者把训练拆成两段。
+
+第一段是冷启动。天文学家写出检查指南，GPT-5 在能看到标签的条件下调用绘图工具，生成轨迹草稿。专家修改区间和解释，另两位专家复核，最后保留约一千条示范。训练 Qwen2.5-VL 时，模型要学习什么时候调用、选哪个区间、读到新证据后怎样继续。工具返回的内容可以看，但对应位置不算预测损失。
+
+第二段用只有最终标签的数据做强化学习。作者在[公式 3](https://aclanthology.org/2026.acl-long.256.pdf#page=5)里列了四种情况，合起来可以写成
+
+$$
+r=\mathbf{1}[\text{答对}]-\alpha\,\mathbf{1}[\text{格式错}]
+$$
+
+方括号里的条件成立就记 1，否则记 0。一个回答即使判断正确，也可能因为不合格式而被扣分。论文里冷启动后的模型已经会用工具，因此<strong>没有给调用工具单独加分</strong>。直接答对和看了三张局部图才答对，只要格式都合格，得到的分数一样。
+
+[论文表 1](https://aclanthology.org/2026.acl-long.256.pdf#page=6)将五类目标分别做成五个二分类任务。每个任务先算 F1，综合衡量选出来的有多少是真的，以及真的有多少被选了出来。五个 F1 等权平均，7B 基座得到 28.3，Spec-o3-7B 得到 76.5。单看白矮星一列，后者只有 53.6。把五类平均数拿来猜单一任务的难度，会漏掉这样的差距。
+
+## 这 48.2 分里，有多少来自工具？
+
+先看[表 4 的消融实验](https://aclanthology.org/2026.acl-long.256.pdf#page=8)。我把 7B 这一列单独摘了出来。每一行都在同样五个任务上评测，分数越大越好。
+
+| 训练条件 | 允许调用绘图工具 | 宏平均 F1 |
+| --- | --- | --- |
+| 原始基座 | 是 | 28.3 |
+| 只用强化学习 | 是 | 40.5 |
+| 只用监督微调 | 是 | 41.6 |
+| 监督微调后做强化学习 | 否 | 55.8 |
+| 监督微调后做强化学习 | 是 | 76.5 |
+
+我第一次看这个结果时，最在意的是前三行里都有工具。把工具接好，模型也未必知道去哪儿找证据。只给标准标签，让它自己试，平均 F1 到了 40.5。换成专家示范，只教它模仿，成绩也差不多。把专家示范放在前面，让它带着学来的检查习惯再去做大量只有标签的题，两段训练连起来才得到最后一行的结果。
+
+还有一处值得细读。倒数第二行的模型在训练时就拿不到工具。它和最后一行差了 20.7 分，这个差距包含了学习如何操作工具的过程。如果问题是“同一个训练好的模型，这一次到底有没有看第二张图”，还得固定权重，单独改变它收到的证据。
+
+## 我把一次复核缩成了两轮
+
+我用 Qwen3.5-4B 和一张 L40S，只做 CV 这一项。[本次记录](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/spec-o3/20261126-145326-6223f8/metrics.json)里有两段更新，先看清它们各自用到了什么信息。
+
+[冷启动代码](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/visual_policy.py#L118-L135)从作者的 [SFT 数据](https://huggingface.co/datasets/Maxwell-Jia/Spec-o3-ColdStartSFT)取了三条样本。每条只用第一张图、用户问题和最后的标签，要求模型把答案写进方框。三次都有梯度。这三条示范没有教它专家怎样逐步选窗口，后面的交互顺序由我写进了程序。
+
+第一轮，程序把全谱图和问题放在一起，预填 `<zoom>`，让模型写两个数。程序取出能匹配到的区间，按从小到大排序，交给[绘图函数](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/visual_policy.py#L138-L154)。每个采样点都有波长和通量。画图前，先用记录中的红移 $z$ 把波长换到静止系。
+
+$$
+\lambda_{\mathrm{rest}}=\frac{\lambda_{\mathrm{obs}}}{1+z}
+$$
+
+举个手算的例子。若 $z=0.1$，观测波长 5,500 Å 的点就落在 5,000 Å。请求 4,900 到 5,100 Å 时，这个点应该入选。直接在观测波长上截取，反而会漏掉它。
+
+第二轮，区间内只要有数据，模型就能收到新图。没有数据会收到失败提示。两种情况都要继续给出最终分类，最多 96 个 token。论文可以自主决定要不要再看一张图，我这版只给一次选窗口的机会。
+
+<details>
+<summary className="cursor-pointer font-semibold">展开看两轮采样如何组成一次更新</summary>
+
+这是[实际循环](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/visual_policy.py#L157-L231)的简写。第一段动作最多生成 40 个 token。第二段沿用第一轮的请求和工具返回，重新拼装视觉输入。
+
+```text
+每次取一条训练光谱
+    重复 4 次
+        读全图和提示，生成波长区间
+        运行绘图工具，取得局部图或无数据提示
+        读带有工具结果的对话，生成最终回答
+        保存两段生成的 token、旧对数概率和总分
+    各条总分减去组均值
+    如果所有优势为零就跳过
+    只对模型生成的两段文字重算概率
+    各段共用本条轨迹的优势，按有效 token 总数平均
+    累积梯度，范数大于零时更新一次
+```
+
+[采样函数](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/visual_policy.py#L52-L65)训练时用温度 1.15，评测时贪心生成。旧对数概率是对已生成序列重新做一次前向计算得到的。策略损失用仓库的[简化 GRPO 分支](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/grpo.py#L137-L155)，没有标准差缩放、裁剪和独立 KL 惩罚。
+
+</details>
+
+## 唯一的一次更新，从哪儿来的？
+
+我给成功绘图加了 0.05 分。只要确实生成了图，就能拿到这笔奖励。[打分代码](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/visual_policy.py#L172-L180)还会读最终方框，和参考标签相同再加 1 分。这里有一个很容易忽略的区别。画出图，只能说明窗口里有数据。这个区间对判断 CV 有没有帮助，评分器根本没有检查。
+
+![第一条光谱四次请求的真实区间。第 2、4 条轨迹画出了图，四份最终答案均未命中。只有成功绘图的两条轨迹取得正优势。](/static/blog/agentic-rl-spec-o3/windows.svg)
+
+第一组的四份分数是 $[0,0.05,0,0.05]$，均值为 $0.025$。每条减去均值，成功绘图的两条各得到 $+0.025$，另外两条各得到 $-0.025$。四条合计 362 个参与损失的 token，梯度范数约为 0.0793。
+
+把第二条轨迹点开看，它选中了 4,500 到 6,800 Å，接着写了一段谱线分析，到了末尾也没交出方框。这个正优势既给了选窗口的文字，也给了那段没写完的回答。<strong>工具画出的图没有参与损失，模型看图以后写出的文字却参与了。</strong>一次成功调用，就这样给一份不完整的答案也加了正向权重。
+
+剩下三组，每组四次都画出了图，每次都拿 0.05 分。组内一减，优势全是零。即使把那笔奖励提到 1 分，后三组也还是一动不动。反过来，若在这批已经采完的轨迹上去掉工具分，只按最终是否命中来算，连第一组也没有分差了。
+
+<details>
+<summary className="cursor-pointer font-semibold">用训练日志复算四组分数，不用 GPU</summary>
+
+在[实验仓库](https://github.com/yunshenwuchuxun/agentic-RL)根目录运行。当前这次实验里答案奖励是整数，工具奖励是 0.05，因此能从总分中分离两项。日志只保留了第一组的详细训练文本，其余三组可以核对分数，无法还原它们选过的每个波段。
+
+```python
+from pathlib import Path
+from statistics import mean
+import json
+
+run = Path("runs/spec-o3/20261126-145326-6223f8")
+data = json.loads((run / "metrics.json").read_text())
+for step in data["history"]:
+    rewards = step["group_rewards"]
+    assert set(rewards) <= {0.0, 0.05, 1.0, 1.05}
+    correct = [int(r >= 1) for r in rewards]
+    zooms = sum(r in (0.05, 1.05) for r in rewards)
+    advantage = [round(r - mean(rewards), 3) for r in rewards]
+    print(zooms, sum(correct), advantage, step["train_tokens"])
+assert sum(s["optimizer_step"] for s in data["history"]) == 1
+for phase in ("eval_before", "eval_after"):
+    for row in data[phase]["examples"]:
+        print(phase, row["tool"]["requested_zoom"],
+              row["answer"][-25:], row["reference"])
+```
+
+</details>
+
+这里可以做个更尖锐的反例。假设某次模型随便圈了一段无关波长，拿到了图，判断错误。另一次它认真选了一个理论上值得检查、但这台仪器没有覆盖的窗口，同样判断错误。按我写的规则，前者会得分，后者不会。只要这两条同时进组，梯度就可能偏向那次随意的选择。
+
+如果重做这一步，我会把成功绘图的次数留在日志里，单列为工具运行指标，再只按分类是否正确和输出是否合法来算奖励。这样会马上遇到一个实际困难。用现有这批轨迹，分类项根本没有差异。要先让模型有机会写出可判分的标签，才能讨论它怎样借助新图改进答案。[上一章的几何题](/blog/agentic-rl-vision-grpo)就碰到过类似的情况。
+
+## 两次零分，错在了不同地方
+
+评测前，程序从 CV 测试集中排除冷启动和训练用过的同名光谱，留下两条。第一次评测发生在三步监督微调之后，第二次在那一步强化学习之后。两条的参考答案恰好都是 YES。
+
+![固定评测中两条光谱的区间保持不变。更新前两份回答都没有可评分的方框，更新后两份写出了 NO，正确数仍是零。](/static/blog/agentic-rl-spec-o3/eval.svg)
+
+第一条两次都选 6,000 到 6,600 Å，第二条两次都选 6,400 到 6,600 Å。四次重绘全成功。更新前，模型还在解释自己看见了什么，回答就结束了。更新后，两次都交了格式正确的 NO。按[核对方框的规则](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/distillation.py#L83-L91)，前两份缺答案，后两份答错，成绩表上同样是 0/2。
+
+要检查模型到底有没有用上第二张图，我会先固定同一道题和同一个请求区间，给一份真实局部图，再做一份只返回文字提示的对照。保持输出格式和长度一致，比较 YES 与 NO 的相对概率。还得补上参考答案为 NO 的光谱，否则一个永远说 YES 的模型就能在这两题上拿满分。这些对照目前都还没做。
+
+回头看[写信题](/blog/agentic-rl-grpo)，那份算出每周 12 页的答卷没来得及写完，结果监督给它零分。走到光谱这里，另一份没写完的答卷因为调用工具成功，反而拿到了正优势。同样是半途停笔，决定模型下一次更愿意怎么写的，是我们究竟给哪一步打了分。
+
+[上一篇 Vision GRPO](/blog/agentic-rl-vision-grpo)　·　[系列导读](/blog/agentic-rl)　·　[实验仓库](https://github.com/yunshenwuchuxun/agentic-RL)

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="820" viewBox="0 0 760 820" role="img" aria-labelledby="ttl d"><title id="ttl">拿铅笔比看桌面多拿了 0.12 分，然后呢？</title><desc id="d">四条两步轨迹的塑形奖励与估值相加。第四条估值比第二条多 0.125，抵消了 0.12 的拾取奖励。</desc><g font-family="Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif"><rect x="0" y="0" width="760" height="820" rx="0" fill="#F7FAF9"/>
+<text x="34" y="49" text-anchor="start" font-size="21" fill="#00776E" font-weight="700">TEMPO   /   01</text>
+<text x="34" y="99" text-anchor="start" font-size="33" fill="#102C38" font-weight="700">拿铅笔比看桌面多拿了 0.12 分，然后呢？</text>
+<path d="M34 123 L726 123" stroke="#DEE7E6" stroke-width="2"/>
+<rect x="34" y="151" width="24" height="24" rx="5" fill="#00776E"/>
+<text x="72" y="172" text-anchor="start" font-size="23" fill="#102C38" font-weight="500">两步实得</text>
+<rect x="241" y="151" width="24" height="24" rx="5" fill="#E7AA5D"/>
+<text x="279" y="172" text-anchor="start" font-size="23" fill="#102C38" font-weight="500">段末估值</text>
+<text x="710" y="172" text-anchor="end" font-size="23" fill="#102C38" font-weight="550">总回报</text>
+<text x="34" y="249" text-anchor="start" font-size="24" fill="#102C38" font-weight="620">1  走向抽屉</text>
+<rect x="181" y="219" width="19.12" height="40" rx="4" fill="#00776E"/>
+<rect x="200.12" y="219" width="209.125" height="40" rx="4" fill="#E7AA5D"/>
+<text x="181" y="289" text-anchor="start" font-size="22" fill="#4D696F" font-weight="500">0.04    +    0.4375</text>
+<text x="710" y="249" text-anchor="end" font-size="27" fill="#102C38" font-weight="700">0.4775</text>
+<text x="34" y="350" text-anchor="start" font-size="24" fill="#102C38" font-weight="620">2  拿起铅笔</text>
+<rect x="181" y="320" width="76.48" height="40" rx="4" fill="#00776E"/>
+<rect x="257.48" y="320" width="239" height="40" rx="4" fill="#E7AA5D"/>
+<text x="181" y="390" text-anchor="start" font-size="22" fill="#4D696F" font-weight="500">0.16    +    0.5000</text>
+<text x="710" y="350" text-anchor="end" font-size="27" fill="#102C38" font-weight="700">0.6600</text>
+<text x="34" y="451" text-anchor="start" font-size="24" fill="#102C38" font-weight="620">3  拿起光盘</text>
+<rect x="181" y="421" width="76.48" height="40" rx="4" fill="#00776E"/>
+<rect x="257.48" y="421" width="328.625" height="40" rx="4" fill="#E7AA5D"/>
+<text x="181" y="491" text-anchor="start" font-size="22" fill="#4D696F" font-weight="500">0.16    +    0.6875</text>
+<text x="710" y="451" text-anchor="end" font-size="27" fill="#102C38" font-weight="700">0.8475</text>
+<text x="34" y="552" text-anchor="start" font-size="24" fill="#102C38" font-weight="620">4  检查桌面</text>
+<rect x="181" y="522" width="19.12" height="40" rx="4" fill="#00776E"/>
+<rect x="200.12" y="522" width="298.75" height="40" rx="4" fill="#E7AA5D"/>
+<text x="181" y="592" text-anchor="start" font-size="22" fill="#4D696F" font-weight="500">0.04    +    0.6250</text>
+<text x="710" y="552" text-anchor="end" font-size="27" fill="#102C38" font-weight="700">0.6650</text>
+<path d="M497.675 198 L497.675 594" stroke="#102C38" stroke-width="2"/>
+<rect x="30" y="630" width="700" height="158" rx="18" fill="#E0F1EB"/>
+<text x="57" y="675" text-anchor="start" font-size="24" fill="#00776E" font-weight="700">减去组均值 0.6625</text>
+<text x="57" y="719" text-anchor="start" font-size="25" fill="#BA4823" font-weight="650">第 2 条     0.6600 − 0.6625 = −0.0025</text>
+<text x="57" y="760" text-anchor="start" font-size="25" fill="#00776E" font-weight="650">第 4 条     0.6650 − 0.6625 = +0.0025</text>
+</g></svg>

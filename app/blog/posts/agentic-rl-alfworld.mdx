@@ -1,0 +1,154 @@
+---
+title: 'Agentic RL 实验笔记（十一）ALFWorld · 找的是闹钟，拿走光盘为什么也得分？'
+publishedAt: '2026-12-17'
+summary: '从 BUTLER 的三块组件走进 TextWorld，跟着模型找一次闹钟。四条轨迹都没赢，梯度从哪里来？从拿错一张光盘开始，逐步算出八个动作的训练方向。'
+draft: false
+image: '/static/blog/agentic-rl-alfworld/cover.svg'
+tags: [Agentic RL, LLM, RL, ALFWorld, GRPO, Paper Reading, Tech Blog]
+---
+
+<PaperCard
+	title="ALFWorld: Aligning Text and Embodied Environments for Interactive Learning"
+	description="Mohit Shridhar、Xingdi Yuan 等 · 华盛顿大学、微软研究院、卡内基梅隆大学 · ICLR 2021"
+	links={[
+		{ label: "论文原文", url: "https://arxiv.org/abs/2010.03768" },
+		{ label: "作者演示", url: "https://alfworld.github.io/" },
+		{ label: "实验代码", url: "https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/alf_labs.py" },
+		{ label: "轨迹记录", url: "https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/alfworld/20261126-144747-195d80/examples.jsonl" },
+	]}
+/>
+
+把闹钟放到书桌上。
+
+第一回，模型走到桌边，看到书、碗、铅笔和一张光盘。它又拉开一号抽屉，发现里面还有一张光盘。这次它拿了起来。
+
+第四回，它甚至记得把这张光盘送回书桌。环境很配合，更新后的桌面清单里果然多了一张光盘。至于闹钟，四次尝试都没找到。
+
+我打开训练日志，第一组的梯度范数是 1.44，优化器实实在在走了一步。<strong>要是成功才得分，四个零怎么会产生一次更新？</strong>
+
+## 为什么先让机器人玩文字游戏？
+
+想象一个摄像头对着厨房。让机器人把苹果放进冰箱，得先知道苹果可能在什么地方，还得能走过去、看清它、伸手拿稳。现在假设它伸手抓空了。这次失败能告诉我们“先去餐桌找苹果”这个决定对不对吗？
+
+[ALFWorld](https://alfworld.github.io/) 把同一间屋子做成两种可以交互的环境。一边是 ALFRED 里的三维场景，智能体看到第一视角画面。另一边是 TextWorld 里的文字游戏，输入一条命令，环境回一句话。两边的物品、容器和任务目标相互对应。可以先用文字练习“下一步去哪儿”，再把同一套决策方法接到视觉和移动模块上。
+
+这里的“对应”很要紧。假如文字游戏允许隔着关上的抽屉拿东西，模型在里面学到的捷径到了三维世界就走不通。作者用 PDDL 写出动作的前提和后果。开抽屉会改变它的开关状态，把东西拿走又会改变物品的位置。文字只是这些变化在屏幕上的呈现。
+
+所以我可以先问一个小得多的问题。给模型一间没有摄像头、也不会抓空的屋子，它能不能记住自己到底要拿什么？
+
+## 把一条命令拆给三个模块
+
+<a href="/static/blog/agentic-rl-alfworld/butler.png" target="_blank" rel="noopener noreferrer" aria-label="点击放大ALFWorld 论文图 2，BUTLER 的文字决策、视觉状态估计和底层控制" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-alfworld/butler.png" alt="ALFWorld 论文图 2，BUTLER 的文字决策、视觉状态估计和底层控制" />
+</a>
+
+*原图出自 [Shridhar 等，ALFWorld，图 2，第 4 页](https://arxiv.org/pdf/2010.03768#page=4)。右侧黄色区域是文字训练时的交互范围。点图可放大。*
+
+先看黄色虚线框。<strong>Brain</strong> 读目标和文字观察，写一条高层命令，比如去餐桌旁。TextWorld 执行，告诉它桌上有什么。这里走到餐桌只占一次决策。
+
+把目光移到左边，换成三维场景，还是同一条命令。<strong>Body</strong> 要把餐桌对应到地图上的交互位置，用 A* 规划路径，再把它拆成转身、前进和调整视角等动作。要拿盘子时，还要告诉模拟器画面里哪些像素属于那个盘子。
+
+走到桌边以后，<strong>Vision</strong> 用 Mask R-CNN 检出物品和各自的区域，再按模板写出一段文字。遇到两个同类物品，就给它们编号。这样，Brain 又能读到它在文字游戏里熟悉的句子。三块组件通过一来一回的文字交换信息。
+
+这里还藏着一条很强的假设。论文给了控制器预先建好的网格地图和交互视点。它验证的是高层决策能迁移多少。换一间从没测绘过的真实厨房，光靠这张图还解决不了定位问题。
+
+## 走回书桌时，怎么知道已经找过了？
+
+<a href="/static/blog/agentic-rl-alfworld/brain.png" target="_blank" rel="noopener noreferrer" aria-label="点击放大ALFWorld 图 3，初始观察和近期观察经编码、循环聚合与解码后生成动作" className="block cursor-zoom-in">
+  <img src="/static/blog/agentic-rl-alfworld/brain.png" alt="ALFWorld 图 3，初始观察和近期观察经编码、循环聚合与解码后生成动作" />
+</a>
+
+*原图出自 [ALFWorld，图 3，第 4 页](https://arxiv.org/pdf/2010.03768#page=4)。注意左边分开进入的初始观察和当前观察。*
+
+游戏刚开始，初始观察 $o_0$ 会列出可以去的地方。走到抽屉前，当前观察 $o_t$ 可能只剩一句“这个抽屉关着”。如果只看这句话，就丢掉了屋子的布局，也不知道别的抽屉检查过没有。
+
+原论文的文字模型会一直保留初始观察，把最近几条不重复的观察放进队列。编码器把它们和任务目标 $g$ 一起读进去，循环模块再把上一步的记忆 $h_{t-1}$ 带到这一步。最后，解码器逐词生成命令。遇到物品名和编号，它还能从输入里拷贝。图中的两条记忆路径，一条保留原话，一条保留连续更新的状态。
+
+这套模型怎么学？作者在[第 5.1 节](https://arxiv.org/pdf/2010.03768#page=7)记下过一次碰壁的经历。让一个刚开始训练的模型逐词写动作，只有完成任务才给奖励，连写出合乎语法、当前又能执行的句子都很难。最后作者采用了模仿学习算法 DAgger。
+
+举个例子。专家的示范可能从餐桌直奔冰箱。学生自己走，却会在第二步拐到沙发旁。只背专家演示，没学过从沙发出发该怎么补救。DAgger 让学生真的去走，再问专家到了这里该做什么，把这些新状态和专家给出的动作一起加入训练集。随着训练推进，逐渐减少专家直接接管动作的次数。
+
+看[论文表 2](https://arxiv.org/pdf/2010.03768#page=6)里的单件搬运任务。在未见过的房间里，文字环境的成功率是 50%。接到三维环境，BUTLER 完成了 24%。换用有真值信息的感知和控制模块，完成率是 31%。从文字到画面，输入、动作执行和环境细节都会变。只看最后的胜率，会把几种困难混在一起。
+
+## 这次只让 Qwen 选一个字母
+
+我沿着 [Datawhale 的 ALFWorld 实验](https://datawhalechina.github.io/agentic-rl-lab/experiments/alfworld/)搭了一版更小的训练。只跑 TextWorld 里最简单的单件搬运，底座换成 Qwen3.5-4B，在一张 A10 上更新秩为 32 的 LoRA。没有视觉检测、导航或专家示范。训练信号来自同一个游戏里几次尝试的分差。
+
+我还给模型开了一扇方便之门。每走一步，就向环境索取此时可以执行的命令。模型能看到目标、刚收到的反馈、最近三次动作，再从最多十二个候选里选一个字母。比如它选了 B，程序查表，把那一行命令交给游戏。
+
+[候选排序](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/alf_labs.py#L79-L88)已经替它做了一些决定。命令含有目标里的关键词会加分。还没拿东西时优先列出拾取动作，拿过东西后优先列出放置动作。和上一步相同的命令扣十二分。排好序后，只截取前十二项。
+
+这个菜单还有个容易忽略的细节。程序用一个布尔量记住“拿过东西”，第一次拾取成功以后它就一直为真。把光盘放下也不会清零。于是下一次整理菜单，放置动作仍有排序加分，拾取动作已经没有了。对照原论文里保留观察历史的做法，这个小开关能保存的信息非常有限。
+
+这个规则改变了模型能探索的范围。假如一个正确动作排在第十三位，这一步无论怎样采样，它都选不到。反过来，重复动作只是排位降低，候选少时照样留在菜单里。后面会看到，一张小边桌就这样困住了模型。
+
+模型对这些字母给出一组分数。假设当前候选集是 $C_t$，字母 $j$ 的分数是 $z_j$，程序只在候选内部归一化。
+
+$$
+p_t(j)=\frac{e^{z_j}}{\sum_{k\in C_t}e^{z_k}}
+$$
+
+训练时按这组概率抽一个，评测时拿概率最大的那个。命令执行以后，反馈会进入下一次输入。反向传播只追踪模型选中的那个字母，环境写的整段话都不计入损失。一次八步的游戏，最多产生八个训练位置。
+
+## 四局全输，梯度从哪里来？
+
+[奖励代码](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/alf_labs.py#L121-L137)把三项加在一起。游戏获胜得 1 分，带来新反馈得 0.02 分，成功拿起物品得 0.12 分。后两项可以同时触发。
+
+“新”有两个条件。动作前后的反馈文字要不同，这个动作和反馈的组合在这一局里还得是头一次出现。拿东西那项的判定更简单，只检查发出了拾取命令，环境也回复拿到了。拿到的是光盘还是闹钟，都算一次。
+
+![四次闹钟任务的得分。第一、二条都是 0.28，第三条 0.10，第四条 0.26。平均分 0.23，只有第三条的优势为负。](/static/blog/agentic-rl-alfworld/reward.svg)
+
+回头看[四份原始记录](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/alfworld/20261126-144747-195d80/examples.jsonl)。第一条拿到光盘，八次动作都带来了新反馈，刚好是 $8\times0.02+0.12=0.28$。第二条拿的是铅笔，分数一样。第三条空手在书桌和抽屉之间折返，只拿了五次新反馈奖励。
+
+第四条为什么把光盘放到书桌上反而少拿了 0.02 分？第六步它回到书桌，桌上的东西还没变，环境又原样报了一遍物品清单。这条命令和这段回复在第一步已经出现过。第七步它才把光盘放上去，那一步仍然有新反馈奖励。
+
+四条轨迹的均值是 0.23。这份代码沿用[第一篇](/blog/agentic-rl-grpo)里只减均值的做法，各自得到以下优势。
+
+$$
+[+0.05,\ +0.05,\ -0.13,\ +0.03]
+$$
+
+程序给同一条轨迹上的所有动作分配同一个优势。用当前策略重算选中字母的概率，除以采样时存下来的旧概率，再乘上优势。把这批非零项取平均、取负，交给优化器最小化。第一条的八个动作都带着正权重。<strong>走向书桌和拿错光盘，在这里分到了一样多的功劳。</strong>
+
+<details>
+<summary className="cursor-pointer font-semibold">在仓库根目录复算四条轨迹，试着关掉拾取奖励</summary>
+
+这段代码只重算已经保存的动作。要观察新规则下模型会走哪条路，还得重新采样和训练。
+
+```python
+from pathlib import Path
+from statistics import mean
+import json
+
+run = Path("runs/alfworld/20261126-144747-195d80")
+games = [json.loads(s) for s in (run / "examples.jsonl").read_text().splitlines()[:4]]
+for bonus in (0.12, 0):
+    scores = []
+    for game in games:
+        turns = game["trace"]
+        new = sum(t["new_observation"] for t in turns)
+        taken = sum(t["action"].startswith("take ") and
+                    t["observation"].startswith("You pick up") for t in turns)
+        score = int(game["won"]) + 0.02 * new + bonus * taken
+        scores.append(score)
+    print([round(x, 3) for x in scores])
+    print([round(x - mean(scores), 3) for x in scores])
+```
+
+</details>
+
+还有个挺有意思的巧合。四条轨迹的第一步全是去一号书桌，初始观察也相同。如果候选顺序相同，前向计算又完全一致，那么这个位置的四份梯度就会互相抵消。因为 $0.05+0.05-0.13+0.03=0$。所以某个动作在一条轨迹里拿到正优势，还不能推出训练后选中它的概率一定上升了。
+
+第二步开始，有的拿起铅笔，有的拐去抽屉，有的留在原地检查桌面。同一个输入下，程序要重算的已经是不同字母的概率。再往后，连各自能看见的东西也变了。这时候，只把四个优势加起来就判断不了梯度的方向了。
+
+## 拿掉拾取奖励，光盘还会得正分吗？
+
+我把四条轨迹固定住，先把每次拾取的 0.12 分抹掉。四个分数变成 0.16、0.16、0.10 和 0.14，均值 0.14。第一条仍有正的 0.02。光盘带来的新反馈还在。而且即使某一步本身没得分，只要整条轨迹高于均值，它依旧会分到正优势。
+
+全程四组共十六局，[第四组才赢了一局](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/alfworld/20261126-144747-195d80/metrics.json)。前面三组各有 32 个训练位置，最后一组是 29 个。四组都发生了参数更新。再用两局固定的验证游戏做对照，训练前后都没赢，平均奖励都为 0.27。
+
+其中一局要把书放到边桌上。模型第一步走到二号边桌，后面七步都在检查同一张桌子。另一局要把书放到沙发上。它拿了枕头，又反复拿钥匙扣，两次评测都得了 0.50 分。把这两局平均起来，就再也看不出一局困在原地，另一局忙着搬错东西。
+
+现在我能回答开头的问题了。给探索和拾取加分，确实让四条失败轨迹有了差别。可拿起光盘之后，接下来几步还有没有机会找到闹钟？如果只走两步就停下来，能不能请另一个模型估一估后面还有多少希望？这就是下一篇 TEMPO 要试的办法。
+
+[上一篇 Medical OPD](/blog/agentic-rl-medical-opd)　·　[系列导读](/blog/agentic-rl)　·　[下一篇 TEMPO](/blog/agentic-rl-tempo)
