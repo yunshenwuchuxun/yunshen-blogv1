@@ -29,7 +29,7 @@ export const projects: Project[] = [
 		slug: 'ofox-skills',
 		role: 'Agent Skills Toolkit',
 		summary:
-			'20 个创作与工具技能，npm 累计 1.9k+ 下载，已被 Skills.sh、ClawHub 等平台收录',
+			'20 个创作与工具技能，npm 累计下载 3,481 次，已被 Skills.sh、ClawHub 等平台收录',
 	},
 	{
 		title: 'Smart Drawio',

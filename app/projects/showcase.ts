@@ -168,16 +168,18 @@ export const projectShowcases: Record<string, ProjectShowcase> = {
 	'ofox-skills': {
 		metrics: [
 			{
-				value: '1.9k+',
+				value: '3,481',
 				label: 'npm 累计下载',
-				url: 'https://api.npmjs.org/downloads/point/2026-09-01:2026-11-09/ofox-skills',
-				context: 'ofox-skills 安装器：截至 2026-11-09 累计 1,922 次包下载',
+				url: 'https://api.npmjs.org/downloads/point/2026-09-07:2026-12-16/ofox-skills',
+				context:
+					'ofox-skills 安装器自 2026-09-07 发布至 2026-12-16 累计下载 3,481 次',
 			},
 			{
-				value: '420',
+				value: '498',
 				label: 'Skills.sh 累计安装',
 				url: 'https://skills.sh/ofoxai/skills',
-				context: 'Skills.sh 仓库目录显示的累计安装数，核验于 2026-11-10',
+				context:
+					'Skills.sh 仓库目录的累计安装次数，含开发辅助技能，核验于 2026-12-17',
 			},
 			{
 				value: '3',
@@ -187,7 +189,8 @@ export const projectShowcases: Record<string, ProjectShowcase> = {
 					'Skills.sh、ClawHub、Skills Directory 均有公开技能条目；见下方收录链接',
 			},
 		],
-		dataNote: '公开数据快照 · 2026.11.10（npm 累计至 11.09）',
+		dataNote:
+			'公开数据快照 · 2026.12.17（npm 累计至 12.16，Skills.sh 按整个仓库统计）',
 		advantages: [
 			{
 				title: '从场景编排到交付',
