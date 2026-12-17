@@ -6,6 +6,7 @@ import rehypePrettyCode from 'rehype-pretty-code';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import { components } from '../components/mdx';
+import { inReadingOrder, seriesBySlug } from './series';
 
 export interface BlogPost {
 	metadata: Metadata;
@@ -85,6 +86,10 @@ function getMDXData(dir: string): BlogPost[] {
 	return mdxFiles.map((file) => {
 		const { metadata, content } = readMDXFile(path.join(dir, file));
 		const slug = path.basename(file, path.extname(file));
+		const series = seriesBySlug.get(slug);
+		if (series && !metadata.tags?.includes(series.tag)) {
+			metadata.tags = [series.tag, ...(metadata.tags ?? [])];
+		}
 
 		return {
 			metadata,
@@ -129,7 +134,9 @@ export function getAllTags(): Array<{ tag: string; count: number }> {
 }
 
 export function getPostsByTag(tag: string): BlogPost[] {
-	return getPosts().filter((post) => post.metadata.tags?.includes(tag));
+	return inReadingOrder(
+		getPosts().filter((post) => post.metadata.tags?.includes(tag)),
+	);
 }
 
 export function formatDate(date: string, includeRelative = false) {

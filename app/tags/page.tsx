@@ -27,6 +27,8 @@ const TOPIC_GROUPS = [
 		description:
 			'Architecture, tokenization, training recipes, RL, and evaluation.',
 		tags: [
+			'CS336',
+			'Agentic RL',
 			'Transformer',
 			'Tokenizer',
 			'PyTorch',

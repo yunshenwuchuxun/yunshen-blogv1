@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { inReadingOrder, readingSeries } from '../../../blog/series';
 
 interface Post {
 	title: string;
@@ -90,14 +91,26 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 	useEffect(() => {
 		if (!cachedPosts || status !== 'success' || isComposing) return;
 
+		const version = ++searchVersionRef.current;
 		if (!query.trim()) {
 			setResults(cachedPosts.slice(0, 5));
 			setSelectedIndex(0);
 			return;
 		}
 
-		const version = ++searchVersionRef.current;
 		const posts = cachedPosts;
+		const term = query
+			.trim()
+			.toLowerCase()
+			.replace(/[-_\s]+/g, ' ');
+		const series = readingSeries.find(({ tag }) => tag.toLowerCase() === term);
+		if (series) {
+			setResults(
+				inReadingOrder(posts.filter((post) => post.tags.includes(series.tag))),
+			);
+			setSelectedIndex(0);
+			return;
+		}
 
 		const runSearch = async () => {
 			if (!fuseInstance) {
