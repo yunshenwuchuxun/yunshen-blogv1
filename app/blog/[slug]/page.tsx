@@ -6,12 +6,14 @@ import { createPageMetadata } from '../../lib/seo';
 import { absoluteUrl } from '../../lib/site';
 import { formatDate, getPostFromSlug, getPosts } from '../utils';
 import PageTitle from './page-title';
+import SeriesNavigation from './series-navigation';
 
 const getPublishedPost = cache(async (slug: string) => {
-	if (!getPosts().some((post) => post.slug === slug)) {
+	const posts = getPosts();
+	if (!posts.some((post) => post.slug === slug)) {
 		notFound();
 	}
-	return getPostFromSlug(slug);
+	return { ...(await getPostFromSlug(slug)), posts };
 });
 
 export async function generateMetadata(props: {
@@ -65,7 +67,7 @@ export default async function Blog(props: {
 }) {
 	const params = await props.params;
 
-	const { metadata, content } = await getPublishedPost(params.slug);
+	const { metadata, content, posts } = await getPublishedPost(params.slug);
 
 	return (
 		<>
@@ -86,6 +88,7 @@ export default async function Blog(props: {
 				) : null}
 			</section>
 			<article className='md:max-w-5xl'>{content}</article>
+			<SeriesNavigation slug={params.slug} posts={posts} />
 		</>
 	);
 }

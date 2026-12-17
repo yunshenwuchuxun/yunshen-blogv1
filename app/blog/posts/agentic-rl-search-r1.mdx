@@ -184,5 +184,3 @@ print(direct)
 还有些退步得仔细读。[这道小麦沙拉题](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/search-r1/20261127-022216-60ad57/metrics.json)问里面通常有哪种红色水果。基座搜两次写了 `Tomato`，拿到 1 分。打开 LoRA 后，一次就搜到正确菜谱，照着原文写了 `tomatoes`，却丢了这分。[判分器](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/agent_tasks.py#L101-L116)会去掉冠词、忽略大小写，没处理单复数。
 
 另一次，[题目要填《俄狄浦斯王》的剧名](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/runs/heldout/search-r1/20261127-013014-6d75f2/metrics.json)，训练后的模型搜回两段和弗洛伊德有关的文字，最后填了剧作家的名字。两道题的工具调用都记为成功，因为搜索器都返回了文字。把记录翻到最后，才看得清哪一次需要改判分，哪一次值得再给模型一次找资料的机会。
-
-[上一篇 DAPO](/blog/agentic-rl-dapo)　·　[系列导读](/blog/agentic-rl)　·　[下一篇 ReTool](/blog/agentic-rl-retool)

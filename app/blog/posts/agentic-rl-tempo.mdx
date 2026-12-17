@@ -152,5 +152,3 @@ print(sum(r["critic_grad_norm"] > 0 for r in rows))
 另一局还是输了。模型放回枕头后，开始在沙发和茶几之间来回走。两局的平均奖励从 0.27 到 0.71，完成数从零到一。只有两局，也缺少固定其他条件、单独拿掉估值的对照，不能把赢下的这一局归功于 Critic。
 
 回头看开局的四条分支，估值改变了它们的排序，可同一分支里“走到桌边”和“拿走光盘”仍然一起受奖。要想单独评价第二步，还得把问题问得更细。下一篇我给模型一份操作提示，让它重新读一遍自己走过的八步。
-
-[上一篇 ALFWorld](/blog/agentic-rl-alfworld)　·　[系列导读](/blog/agentic-rl)　·　[下一篇 AgentOPSD](/blog/agentic-rl-agentopsd)

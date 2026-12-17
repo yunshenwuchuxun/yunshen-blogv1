@@ -211,5 +211,3 @@ print(grade_answer("80.0", "#### 80"))
 接下来，模型第一句话把三个人的猜测写成了 80、120 和 100。它随即算出第二个人应该猜 60，停下来，又决定从头核对一遍。写到第三个人的算式，第二轮的 192 个位置也用完了。
 
 同一道题，基座拿到结果后只用了 18 个位置就把 80 填进方框。[判分程序](https://github.com/yunshenwuchuxun/agentic-RL/blob/42b3b87bafd835c200a63a278a2ab3ad8bea2249/grpo.py#L43-L58)认得 80.0，认得 80，但它只检查模型最后一轮输出里的方框。训练后的模型恰好没写到那里。下次再看到执行成功率，我还会多问一句，模型拿到结果后，留了多少位置把答案写完？
-
-[上一篇 Search-R1](/blog/agentic-rl-search-r1)　·　[系列导读](/blog/agentic-rl)　·　[下一篇 PyTrio-Jev](/blog/agentic-rl-pytrio-jev)
