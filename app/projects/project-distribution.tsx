@@ -70,7 +70,7 @@ const distributions: Partial<Record<string, Distribution>> = {
 			},
 			{
 				label: 'npm 下载数据',
-				url: 'https://api.npmjs.org/downloads/point/2025-01-01:2026-11-10/@yunshenwuchuxun%2Fsmart-drawio-mcp',
+				url: 'https://api.npmjs.org/downloads/point/2026-10-14:2026-12-16/@yunshenwuchuxun%2Fsmart-drawio-mcp',
 			},
 		],
 	},

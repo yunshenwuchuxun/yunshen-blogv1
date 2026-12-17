@@ -38,7 +38,7 @@ export const projects: Project[] = [
 		slug: 'smart-drawio',
 		role: 'Full Stack Developer',
 		summary:
-			'366 GitHub Stars · 从 Web 绘图到 Agent Skill 与 MCP，生成、校验并优化可编辑的 Draw.io 图表',
+			'365 GitHub Stars · 从 Web 绘图到 Agent Skill 与 MCP，生成、校验并优化可编辑的 Draw.io 图表',
 	},
 	{
 		title: 'latex-paper-skills',
@@ -47,7 +47,7 @@ export const projects: Project[] = [
 		slug: 'latex-paper-skills',
 		role: 'Research Writing Pipeline',
 		summary:
-			'275 GitHub Stars · npm 1k+ 下载，8 个科研工作流覆盖选题、证据与 LaTeX PDF，已收录 Skills.sh',
+			'287 GitHub Stars · npm 累计下载 2,712 次，8 个科研工作流覆盖选题、证据与 LaTeX PDF，已收录 Skills.sh',
 	},
 	{
 		title: 'Dynamical System Analyzer',
@@ -205,7 +205,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
 				title: '会话管理：沿着项目找到上下文，接着上次的工作继续',
 				body: `同一个项目可能先在一个工具中探索，再换到另一个工具中实现。会话入口把受支持工具的本地记录按项目组织起来，让用户可以搜索、阅读和导出对话，并在来源支持时继续会话或使用可恢复的回收站。
 
-	界面保留不同工具的能力差异：Claude Code、Codex、OpenCode 等来源支持阅读、导出与续聊；OpenClaw、WorkBuddy 提供阅读和导出；dsh 当前展示会话列表。ChatGPT 的接入范围是 Codex 模式，共用 Codex 的本地记录。把这些差异呈现清楚，才能让“跨工具管理”真正服务于日常工作。`,
+	Claude Code、Codex 和 OpenCode 等工具支持阅读、导出与续聊。OpenClaw、Hermes 和 WorkBuddy 支持阅读和导出。dsh 目前只展示会话列表。ChatGPT 的接入范围是 Codex 模式，共用 Codex 的本地记录。`,
 				image: '/static/images/project/ofox-desktop-sessions.webp',
 				imageAlt:
 					'Ofox Desktop 按项目浏览本地会话，展示工具来源、会话列表与对话内容',

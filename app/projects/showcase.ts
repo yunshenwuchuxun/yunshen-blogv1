@@ -10,16 +10,16 @@ export const projectShowcases: Record<string, ProjectShowcase> = {
 	'smart-drawio': {
 		metrics: [
 			{
-				value: '366',
+				value: '365',
 				label: 'GitHub Stars',
 				url: 'https://github.com/yunshenwuchuxun/smart-drawio-next',
-				context: 'GitHub 公开仓库数据：366 Stars，核验于 2026-11-11',
+				context: 'GitHub 公开仓库数据，365 Stars，核验于 2026-12-17',
 			},
 			{
 				value: '48',
 				label: 'GitHub Forks',
 				url: 'https://github.com/yunshenwuchuxun/smart-drawio-next/forks',
-				context: 'GitHub 公开仓库数据：48 Forks，核验于 2026-11-11',
+				context: 'GitHub 公开仓库数据，48 Forks，核验于 2026-12-17',
 			},
 			{
 				value: '5',
@@ -30,7 +30,7 @@ export const projectShowcases: Record<string, ProjectShowcase> = {
 			},
 		],
 		dataNote:
-			'公开数据快照 · 2026.11.11 · MCP npm 包累计 188 次下载（截至 11.10，非独立用户数）',
+			'公开数据快照 · 2026.12.17 · MCP npm 包截至 12.16 累计下载 726 次（含重复下载）',
 		advantages: [
 			{
 				title: '三种入口，同一份可编辑图表',
@@ -66,17 +66,16 @@ export const projectShowcases: Record<string, ProjectShowcase> = {
 	'latex-paper-skills': {
 		metrics: [
 			{
-				value: '275',
+				value: '287',
 				label: 'GitHub Stars',
 				url: 'https://github.com/yunshenwuchuxun/latex-paper-skills',
-				context: 'GitHub 公开仓库数据：275 Stars、23 Forks，核验于 2026-11-11',
+				context: 'GitHub 公开仓库数据，287 Stars、25 Forks，核验于 2026-12-17',
 			},
 			{
-				value: '1.0k+',
+				value: '2,712',
 				label: 'npm 累计下载',
-				url: 'https://api.npmjs.org/downloads/point/2026-01-01:2026-11-10/latex-paper-skills',
-				context:
-					'安装器自 2026-10-14 发布，截至 11-10 累计 1,021 次包下载，非独立用户数',
+				url: 'https://api.npmjs.org/downloads/point/2026-10-14:2026-12-16/latex-paper-skills',
+				context: '安装器自 2026-10-14 发布至 2026-12-16 累计下载 2,712 次',
 			},
 			{
 				value: '8',
@@ -86,7 +85,7 @@ export const projectShowcases: Record<string, ProjectShowcase> = {
 			},
 		],
 		dataNote:
-			'公开数据快照 · 2026.11.11 · npm 累计至 11.10 · GitHub 同期 23 Forks',
+			'公开数据快照 · 2026.12.17 · npm 累计至 12.16 · GitHub 同期 25 Forks',
 		advantages: [
 			{
 				title: '把研究过程做成工作流',
@@ -145,7 +144,7 @@ export const projectShowcases: Record<string, ProjectShowcase> = {
 				context: '指令、MCP、Skills；各客户端支持范围见项目文档',
 			},
 		],
-		dataNote: '产品能力依据官网 v1.5.0 · 核验于 2026.11.10',
+		dataNote: '当前发布版 v1.5.6 · 官网工具支持矩阵 v1.5.0 · 核验于 2026.12.17',
 		advantages: [
 			{
 				title: '打通多工具配置',

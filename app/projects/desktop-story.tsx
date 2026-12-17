@@ -65,7 +65,7 @@ const tools = [
 	['ChatGPT（Codex 模式）', '与 Codex 共用本地记录', '安装 / 原生更新'],
 	['OpenCode', '阅读 / 导出 / 续聊', '支持安装与更新'],
 	['OpenClaw', '阅读 / 导出', '支持安装与更新'],
-	['Hermes', '阅读 / 导出 / 续聊', '支持安装与更新'],
+	['Hermes', '阅读 / 导出', '支持安装与更新'],
 	['Gemini CLI', '阅读 / 导出 / 续聊', '支持安装与更新'],
 	['WorkBuddy', '阅读 / 导出', '官网安装 / 应用内更新'],
 	['DeepSeek Harness（dsh）', '会话列表', '支持安装与更新'],
@@ -77,8 +77,8 @@ export function DesktopCompatibility() {
 		<section className='space-y-6'>
 			<h2 className='text-2xl font-semibold'>围绕常用 AI 工具构建</h2>
 			<p className='text-sm leading-7 text-gray-600 dark:text-gray-400'>
-				v1.5.0 的十个受支持工具均可接入 Ofox，并提供用量、MCP 与 Skills 支持。
-				会话和安装能力按工具区分，沿用各自原生格式与运行方式。
+				官网支持矩阵列出的十个工具均可接入 Ofox，并提供用量、MCP 与 Skills
+				支持。 会话和安装能力按工具区分，沿用各自原生格式与运行方式。
 			</p>
 			<div className='overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700'>
 				<table className='w-full min-w-[580px] text-left text-sm'>
