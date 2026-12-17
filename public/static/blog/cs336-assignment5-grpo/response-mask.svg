@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-labelledby="title desc">
+<title id="title">为什么掩码要往左挪一位？</title>
+<desc id="desc">提示词 P1 P2 P3 接回答 R1 R2。第三个提示 token 对应的模型输出负责预测第一个回答 token。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="470" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#112f3f" font-weight="700" text-anchor="start" >第一个回答 token 由谁预测？</text>
+<text x="35" y="94" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >示意序列   /   3 个提示 token，2 个回答 token</text>
+<text x="35" y="171" font-size="23" fill="#112f3f" font-weight="600" text-anchor="start" >完整序列</text>
+<rect x="183" y="136" width="95" height="52" rx="7" fill="#e4ecf4" />
+<text x="230.5" y="171" font-size="26" fill="#315b95" font-weight="650" text-anchor="middle" >P₁</text>
+<rect x="290" y="136" width="95" height="52" rx="7" fill="#e4ecf4" />
+<text x="337.5" y="171" font-size="26" fill="#315b95" font-weight="650" text-anchor="middle" >P₂</text>
+<rect x="397" y="136" width="95" height="52" rx="7" fill="#e4ecf4" />
+<text x="444.5" y="171" font-size="26" fill="#315b95" font-weight="650" text-anchor="middle" >P₃</text>
+<rect x="504" y="136" width="95" height="52" rx="7" fill="#d7f0e7" />
+<text x="551.5" y="171" font-size="26" fill="#007365" font-weight="650" text-anchor="middle" >R₁</text>
+<rect x="611" y="136" width="95" height="52" rx="7" fill="#d7f0e7" />
+<text x="658.5" y="171" font-size="26" fill="#007365" font-weight="650" text-anchor="middle" >R₂</text>
+<text x="35" y="256" font-size="23" fill="#112f3f" font-weight="600" text-anchor="start" >模型输入</text>
+<rect x="183" y="221" width="95" height="52" rx="7" fill="#e4ecf4" />
+<text x="230.5" y="256" font-size="26" fill="#315b95" font-weight="650" text-anchor="middle" >P₁</text>
+<rect x="290" y="221" width="95" height="52" rx="7" fill="#e4ecf4" />
+<text x="337.5" y="256" font-size="26" fill="#315b95" font-weight="650" text-anchor="middle" >P₂</text>
+<rect x="397" y="221" width="95" height="52" rx="7" fill="#e4ecf4" />
+<text x="444.5" y="256" font-size="26" fill="#315b95" font-weight="650" text-anchor="middle" >P₃</text>
+<rect x="504" y="221" width="95" height="52" rx="7" fill="#d7f0e7" />
+<text x="551.5" y="256" font-size="26" fill="#007365" font-weight="650" text-anchor="middle" >R₁</text>
+<text x="35" y="323" font-size="23" fill="#112f3f" font-weight="600" text-anchor="start" >预测目标</text>
+<rect x="183" y="288" width="95" height="52" rx="7" fill="#e4ecf4" />
+<text x="230.5" y="323" font-size="26" fill="#315b95" font-weight="650" text-anchor="middle" >P₂</text>
+<rect x="290" y="288" width="95" height="52" rx="7" fill="#e4ecf4" />
+<text x="337.5" y="323" font-size="26" fill="#315b95" font-weight="650" text-anchor="middle" >P₃</text>
+<rect x="397" y="288" width="95" height="52" rx="7" fill="#d7f0e7" />
+<text x="444.5" y="323" font-size="26" fill="#007365" font-weight="650" text-anchor="middle" >R₁</text>
+<rect x="504" y="288" width="95" height="52" rx="7" fill="#d7f0e7" />
+<text x="551.5" y="323" font-size="26" fill="#007365" font-weight="650" text-anchor="middle" >R₂</text>
+<text x="35" y="390" font-size="23" fill="#112f3f" font-weight="600" text-anchor="start" >计入损失</text>
+<rect x="183" y="355" width="95" height="52" rx="7" fill="#e4ecf4" />
+<text x="230.5" y="390" font-size="26" fill="#315b95" font-weight="650" text-anchor="middle" >0</text>
+<rect x="290" y="355" width="95" height="52" rx="7" fill="#e4ecf4" />
+<text x="337.5" y="390" font-size="26" fill="#315b95" font-weight="650" text-anchor="middle" >0</text>
+<rect x="397" y="355" width="95" height="52" rx="7" fill="#007365" />
+<text x="444.5" y="390" font-size="26" fill="#fff" font-weight="650" text-anchor="middle" >1</text>
+<rect x="504" y="355" width="95" height="52" rx="7" fill="#007365" />
+<text x="551.5" y="390" font-size="26" fill="#fff" font-weight="650" text-anchor="middle" >1</text>
+<path d="M35 205L723 205" stroke="#d5e2e4" stroke-width="2" fill="none" stroke-linejoin="round" />
+<rect x="391" y="214" width="107" height="201" rx="10" fill="none" stroke="#be5129" stroke-width="3"/>
+<text x="35" y="449" font-size="23" fill="#b54824" font-weight="600" text-anchor="start" >橙框这列的输入是 P₃，目标已经是 R₁。</text>
+</svg>

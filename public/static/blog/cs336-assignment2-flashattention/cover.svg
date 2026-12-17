@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">不存整张矩阵，softmax 怎么算？</title>
+<desc id="desc">每组 query 依次读入不同的 key 和 value 块，只累积行最大值、分母和加权和。</desc>
+<style>text {font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-variant-numeric:tabular-nums;}</style>
+<rect width="1200" height="630" fill="#0f2532"/>
+<text x="64" y="76" fill="#94e2cf" font-size="30" font-weight="700" text-anchor="start">CS336   /   SYSTEMS</text>
+<text x="1136" y="76" fill="#bed4da" font-size="30" font-weight="500" text-anchor="end">A2  ·  FlashAttention</text>
+<text x="62" y="166" fill="#f3faf6" font-size="57" font-weight="700" text-anchor="start">不存整张矩阵，softmax 怎么算？</text>
+<rect x="66" y="248" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="108" y="248" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="150" y="248" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="192" y="248" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="234" y="248" width="38" height="41" fill="#244356" rx="4" />
+<rect x="276" y="248" width="38" height="41" fill="#244356" rx="4" />
+<rect x="318" y="248" width="38" height="41" fill="#244356" rx="4" />
+<rect x="360" y="248" width="38" height="41" fill="#244356" rx="4" />
+<rect x="402" y="248" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="444" y="248" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="486" y="248" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="528" y="248" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="66" y="293" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="108" y="293" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="150" y="293" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="192" y="293" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="234" y="293" width="38" height="41" fill="#244356" rx="4" />
+<rect x="276" y="293" width="38" height="41" fill="#244356" rx="4" />
+<rect x="318" y="293" width="38" height="41" fill="#244356" rx="4" />
+<rect x="360" y="293" width="38" height="41" fill="#244356" rx="4" />
+<rect x="402" y="293" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="444" y="293" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="486" y="293" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="528" y="293" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="66" y="338" width="38" height="41" fill="#24695c" rx="4" />
+<rect x="108" y="338" width="38" height="41" fill="#24695c" rx="4" />
+<rect x="150" y="338" width="38" height="41" fill="#24695c" rx="4" />
+<rect x="192" y="338" width="38" height="41" fill="#24695c" rx="4" />
+<rect x="234" y="338" width="38" height="41" fill="#ffae79" rx="4" />
+<rect x="276" y="338" width="38" height="41" fill="#ffae79" rx="4" />
+<rect x="318" y="338" width="38" height="41" fill="#ffae79" rx="4" />
+<rect x="360" y="338" width="38" height="41" fill="#ffae79" rx="4" />
+<rect x="402" y="338" width="38" height="41" fill="#426376" rx="4" />
+<rect x="444" y="338" width="38" height="41" fill="#426376" rx="4" />
+<rect x="486" y="338" width="38" height="41" fill="#426376" rx="4" />
+<rect x="528" y="338" width="38" height="41" fill="#426376" rx="4" />
+<rect x="66" y="383" width="38" height="41" fill="#24695c" rx="4" />
+<rect x="108" y="383" width="38" height="41" fill="#24695c" rx="4" />
+<rect x="150" y="383" width="38" height="41" fill="#24695c" rx="4" />
+<rect x="192" y="383" width="38" height="41" fill="#24695c" rx="4" />
+<rect x="234" y="383" width="38" height="41" fill="#ffae79" rx="4" />
+<rect x="276" y="383" width="38" height="41" fill="#ffae79" rx="4" />
+<rect x="318" y="383" width="38" height="41" fill="#ffae79" rx="4" />
+<rect x="360" y="383" width="38" height="41" fill="#ffae79" rx="4" />
+<rect x="402" y="383" width="38" height="41" fill="#426376" rx="4" />
+<rect x="444" y="383" width="38" height="41" fill="#426376" rx="4" />
+<rect x="486" y="383" width="38" height="41" fill="#426376" rx="4" />
+<rect x="528" y="383" width="38" height="41" fill="#426376" rx="4" />
+<rect x="66" y="428" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="108" y="428" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="150" y="428" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="192" y="428" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="234" y="428" width="38" height="41" fill="#244356" rx="4" />
+<rect x="276" y="428" width="38" height="41" fill="#244356" rx="4" />
+<rect x="318" y="428" width="38" height="41" fill="#244356" rx="4" />
+<rect x="360" y="428" width="38" height="41" fill="#244356" rx="4" />
+<rect x="402" y="428" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="444" y="428" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="486" y="428" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="528" y="428" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="66" y="473" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="108" y="473" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="150" y="473" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="192" y="473" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="234" y="473" width="38" height="41" fill="#244356" rx="4" />
+<rect x="276" y="473" width="38" height="41" fill="#244356" rx="4" />
+<rect x="318" y="473" width="38" height="41" fill="#244356" rx="4" />
+<rect x="360" y="473" width="38" height="41" fill="#244356" rx="4" />
+<rect x="402" y="473" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="444" y="473" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="486" y="473" width="38" height="41" fill="#1c394c" rx="4" />
+<rect x="528" y="473" width="38" height="41" fill="#1c394c" rx="4" />
+<text x="148" y="572" fill="#94e2cf" font-size="31" font-weight="600" text-anchor="middle">已读</text>
+<text x="316" y="572" fill="#ffae79" font-size="31" font-weight="600" text-anchor="middle">当前块</text>
+<text x="484" y="572" fill="#bed4da" font-size="31" font-weight="600" text-anchor="middle">待读</text>
+<path d="M589 381 L716 381 M699 369.61 L716 381 L699 392.39" fill="none" stroke="#94e2cf" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="741" y="245" width="393" height="80" fill="#1f4151" rx="10" />
+<text x="773" y="297" fill="#94e2cf" font-size="36" font-weight="700" text-anchor="start">m</text>
+<text x="1100" y="297" fill="#f3faf6" font-size="33" font-weight="600" text-anchor="end">行最大值</text>
+<rect x="741" y="343" width="393" height="80" fill="#1f4151" rx="10" />
+<text x="773" y="395" fill="#94e2cf" font-size="36" font-weight="700" text-anchor="start">ell</text>
+<text x="1100" y="395" fill="#f3faf6" font-size="33" font-weight="600" text-anchor="end">分母</text>
+<rect x="741" y="441" width="393" height="80" fill="#1f4151" rx="10" />
+<text x="773" y="493" fill="#94e2cf" font-size="36" font-weight="700" text-anchor="start">acc</text>
+<text x="1100" y="493" fill="#f3faf6" font-size="33" font-weight="600" text-anchor="end">加权和</text>
+<text x="936" y="573" fill="#bed4da" font-size="31" font-weight="600" text-anchor="middle">逐行更新</text>
+</svg>

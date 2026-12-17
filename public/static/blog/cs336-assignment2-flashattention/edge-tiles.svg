@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" role="img" aria-labelledby="title desc">
+<title id="title">83 × 97 的边界块如何处理？</title>
+<desc id="desc">每个程序固定 32 个 query，依次读取两组 key。最后一块只有 19 行和 33 列有效。斜纹为越界补齐。</desc>
+<style>text {font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-variant-numeric:tabular-nums;}</style>
+<rect width="760" height="500" fill="#f7faf9"/>
+<text x="34" y="53" fill="#112f3f" font-size="31" font-weight="700" text-anchor="start">最后一块，哪些位置真的有效？</text>
+<text x="35" y="94" fill="#465e6d" font-size="22" font-weight="500" text-anchor="start">83 个 query   /   97 个 key   /   关闭因果掩码</text>
+<defs><pattern id="hatch" width="10" height="10" patternTransform="rotate(38)" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e7ebee"/><rect width="3" height="10" fill="#c4cfd4"/></pattern></defs>
+<rect x="179" y="163" width="467.2" height="254.4" fill="url(#hatch)" rx="0" />
+<text x="35" y="212" fill="#465e6d" font-size="23" font-weight="600" text-anchor="start">程序 0</text>
+<rect x="179" y="163" width="233.6" height="84.8" fill="#dfebf6" rx="0" />
+<text x="295.8" y="213.4" fill="#112f3f" font-size="23" font-weight="650" text-anchor="middle">32 × 64</text>
+<rect x="412.6" y="163" width="120.45" height="84.8" fill="#d4efe8" rx="0" />
+<text x="472.825" y="213.4" fill="#112f3f" font-size="23" font-weight="650" text-anchor="middle">32 × 33</text>
+<path d="M118 203.0 L165 203.0 M156 196.97 L165 203.0 L156 209.03" fill="none" stroke="#465e6d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M179 163.0h467.2" fill="none" stroke="#f7faf9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="35" y="296.8" fill="#465e6d" font-size="23" font-weight="600" text-anchor="start">程序 1</text>
+<rect x="179" y="247.8" width="233.6" height="84.8" fill="#dfebf6" rx="0" />
+<text x="295.8" y="298.2" fill="#112f3f" font-size="23" font-weight="650" text-anchor="middle">32 × 64</text>
+<rect x="412.6" y="247.8" width="120.45" height="84.8" fill="#d4efe8" rx="0" />
+<text x="472.825" y="298.2" fill="#112f3f" font-size="23" font-weight="650" text-anchor="middle">32 × 33</text>
+<path d="M118 287.8 L165 287.8 M156 281.77 L165 287.8 L156 293.83" fill="none" stroke="#465e6d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M179 247.8h467.2" fill="none" stroke="#f7faf9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="35" y="381.6" fill="#465e6d" font-size="23" font-weight="600" text-anchor="start">程序 2</text>
+<rect x="179" y="332.6" width="233.6" height="50.35" fill="#dfebf6" rx="0" />
+<text x="295.8" y="365.775" fill="#112f3f" font-size="23" font-weight="650" text-anchor="middle">19 × 64</text>
+<rect x="412.6" y="332.6" width="120.45" height="50.35" fill="#007365" rx="0" />
+<text x="472.825" y="365.775" fill="white" font-size="23" font-weight="650" text-anchor="middle">19 × 33</text>
+<path d="M118 372.6 L165 372.6 M156 366.57 L165 372.6 L156 378.63" fill="none" stroke="#465e6d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M179 332.6h467.2" fill="none" stroke="#f7faf9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M412.6 163v254.39999999999998" fill="none" stroke="#f7faf9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="295.8" y="142" fill="#315b95" font-size="22" font-weight="600" text-anchor="middle">第一块  ·  64 列</text>
+<text x="529.4" y="142" fill="#007365" font-size="22" font-weight="600" text-anchor="middle">第二块  ·  64 列</text>
+<rect x="35" y="453" width="30" height="21" fill="url(#hatch)" rx="2" />
+<text x="80" y="472" fill="#465e6d" font-size="22" font-weight="500" text-anchor="start">越界补齐</text>
+<rect x="311" y="453" width="30" height="21" fill="#007365" rx="2" />
+<text x="356" y="472" fill="#465e6d" font-size="22" font-weight="500" text-anchor="start">最后一块保留 19 行、33 列</text>
+</svg>

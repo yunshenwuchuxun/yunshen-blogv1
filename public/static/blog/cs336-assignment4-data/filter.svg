@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 553" width="760" height="553" role="img" aria-labelledby="title desc">
+<title id="title">从 3,000 篇网页到两份语料</title><desc id="desc">三份英语预筛 WET 各取前一千篇。一份保留所有原始英语，另一份经过规则过滤、分类、遮盖、去重后剩 2437 篇。</desc>
+<style>text { font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="553" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#102d3c" font-weight="700" text-anchor="start">同一批网页，在英语检查后分两路</text>
+<text x="35" y="94" font-size="22" fill="#496472" font-weight="500" text-anchor="start">三份英语预筛 WET   /   各 1,000 篇   /   质量代理关闭</text>
+<rect x="34" y="124" width="692" height="57" rx="8" fill="#dfebef" stroke="none" stroke-width="1"/>
+<text x="380" y="161" font-size="25" fill="#102d3c" font-weight="650" text-anchor="middle">通过英语检查的 3,000 篇</text>
+<path d="M142 181L142 227" stroke="#496472" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M134 219L142 227L150 219" stroke="#496472" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M500 181L500 228" stroke="#496472" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M492 220L500 228L508 220" stroke="#496472" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="35" y="239" width="215" height="241" rx="12" fill="#deebf5" stroke="none" stroke-width="1"/>
+<text x="142" y="284" font-size="25" fill="#315b95" font-weight="650" text-anchor="middle">原始英语</text>
+<text x="142" y="333" font-size="22" fill="#496472" font-weight="500" text-anchor="middle">直接写出</text>
+<text x="142" y="379" font-size="41" fill="#315b95" font-weight="700" text-anchor="middle">3,000</text>
+<text x="142" y="433" font-size="22" fill="#315b95" font-weight="500" text-anchor="middle">篇</text>
+<rect x="274" y="239" width="452" height="241" rx="12" fill="#d8efe8" stroke="none" stroke-width="1"/>
+<text x="298" y="277" font-size="22" fill="#102d3c" font-weight="500" text-anchor="start">Gopher 规则</text>
+<text x="583" y="277" font-size="22" fill="#b54824" font-weight="600" text-anchor="end">−533</text>
+<text x="701" y="277" font-size="24" fill="#007365" font-weight="650" text-anchor="end">2,467</text>
+<text x="298" y="322" font-size="22" fill="#102d3c" font-weight="500" text-anchor="start">内容分类</text>
+<text x="583" y="322" font-size="22" fill="#b54824" font-weight="600" text-anchor="end">−10</text>
+<text x="701" y="322" font-size="24" fill="#007365" font-weight="650" text-anchor="end">2,457</text>
+<text x="298" y="367" font-size="22" fill="#102d3c" font-weight="500" text-anchor="start">信息遮盖</text>
+<text x="583" y="367" font-size="22" fill="#496472" font-weight="600" text-anchor="end">不删页</text>
+<text x="701" y="367" font-size="24" fill="#007365" font-weight="650" text-anchor="end">2,457</text>
+<text x="298" y="412" font-size="22" fill="#102d3c" font-weight="500" text-anchor="start">文档去重</text>
+<text x="583" y="412" font-size="22" fill="#b54824" font-weight="600" text-anchor="end">−20</text>
+<text x="701" y="412" font-size="24" fill="#007365" font-weight="650" text-anchor="end">2,437</text>
+<path d="M298 428L701 428" stroke="#9ac8bc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="298" y="462" font-size="23" fill="#007365" font-weight="650" text-anchor="start">过滤后保留</text>
+<text x="701" y="463" font-size="28" fill="#007365" font-weight="700" text-anchor="end">2,437 篇</text>
+<text x="35" y="526" font-size="22" fill="#496472" font-weight="500" text-anchor="start">右侧按执行顺序统计，每篇只在被拒绝的那一步扣除。</text>
+</svg>

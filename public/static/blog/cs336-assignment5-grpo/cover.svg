@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+<title id="title">全对时，为什么没有梯度？</title>
+<desc id="desc">第 131 到 133 步答对 4、16、8 条。每一步分成四组，每组内的奖励都完全相同，梯度范数都是零。按奖励排序示意。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="1200" height="630" fill="#0f2532"/>
+<text x="62" y="74" font-size="30" fill="#94e2cf" font-weight="700" text-anchor="start" >CS336   /   ALIGNMENT</text>
+<text x="1136" y="74" font-size="30" fill="#bccecf" font-weight="500" text-anchor="end" >A5    ·    GRPO 代码导读</text>
+<text x="60" y="164" font-size="62" fill="#eefaf6" font-weight="700" text-anchor="start" >16 个回答全对，梯度却是 0</text>
+<text x="65" y="229" font-size="32" fill="#bccecf" font-weight="500" text-anchor="start" >每组 4 个回答，按答对数重排</text>
+<rect x="782" y="204" width="27" height="27" rx="6" fill="#94e2cf" />
+<text x="825" y="229" font-size="30" fill="#eefaf6" font-weight="550" text-anchor="start" >答对</text>
+<rect x="969" y="204" width="27" height="27" rx="6" fill="#446376" />
+<text x="1012" y="229" font-size="30" fill="#eefaf6" font-weight="550" text-anchor="start" >未得分</text>
+<text x="65" y="329" font-size="32" fill="#eefaf6" font-weight="550" text-anchor="start" >第 131 步</text>
+<rect x="254" y="294" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="295" y="294" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="336" y="294" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="377" y="294" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="442" y="294" width="34" height="46" rx="6" fill="#345369" />
+<rect x="483" y="294" width="34" height="46" rx="6" fill="#345369" />
+<rect x="524" y="294" width="34" height="46" rx="6" fill="#345369" />
+<rect x="565" y="294" width="34" height="46" rx="6" fill="#345369" />
+<rect x="630" y="294" width="34" height="46" rx="6" fill="#345369" />
+<rect x="671" y="294" width="34" height="46" rx="6" fill="#345369" />
+<rect x="712" y="294" width="34" height="46" rx="6" fill="#345369" />
+<rect x="753" y="294" width="34" height="46" rx="6" fill="#345369" />
+<rect x="818" y="294" width="34" height="46" rx="6" fill="#345369" />
+<rect x="859" y="294" width="34" height="46" rx="6" fill="#345369" />
+<rect x="900" y="294" width="34" height="46" rx="6" fill="#345369" />
+<rect x="941" y="294" width="34" height="46" rx="6" fill="#345369" />
+<text x="1138" y="329" font-size="36" fill="#eefaf6" font-weight="650" text-anchor="end" >4 / 16</text>
+<text x="65" y="420" font-size="32" fill="#eefaf6" font-weight="550" text-anchor="start" >第 132 步</text>
+<rect x="254" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="295" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="336" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="377" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="442" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="483" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="524" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="565" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="630" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="671" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="712" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="753" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="818" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="859" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="900" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="941" y="385" width="34" height="46" rx="6" fill="#94e2cf" />
+<text x="1138" y="420" font-size="36" fill="#94e2cf" font-weight="650" text-anchor="end" >16 / 16</text>
+<text x="65" y="511" font-size="32" fill="#eefaf6" font-weight="550" text-anchor="start" >第 133 步</text>
+<rect x="254" y="476" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="295" y="476" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="336" y="476" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="377" y="476" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="442" y="476" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="483" y="476" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="524" y="476" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="565" y="476" width="34" height="46" rx="6" fill="#94e2cf" />
+<rect x="630" y="476" width="34" height="46" rx="6" fill="#345369" />
+<rect x="671" y="476" width="34" height="46" rx="6" fill="#345369" />
+<rect x="712" y="476" width="34" height="46" rx="6" fill="#345369" />
+<rect x="753" y="476" width="34" height="46" rx="6" fill="#345369" />
+<rect x="818" y="476" width="34" height="46" rx="6" fill="#345369" />
+<rect x="859" y="476" width="34" height="46" rx="6" fill="#345369" />
+<rect x="900" y="476" width="34" height="46" rx="6" fill="#345369" />
+<rect x="941" y="476" width="34" height="46" rx="6" fill="#345369" />
+<text x="1138" y="511" font-size="36" fill="#eefaf6" font-weight="650" text-anchor="end" >8 / 16</text>
+<path d="M65 552L1137 552" stroke="#466271" stroke-width="2" fill="none" stroke-linejoin="round" />
+<text x="65" y="599" font-size="27" fill="#bccecf" font-weight="500" text-anchor="start" >双 A10    /    OLMo-2-0425-1B    /    seed 336</text>
+<text x="1136" y="599" font-size="29" fill="#ffae79" font-weight="600" text-anchor="end" >连续三步无组内差异</text>
+</svg>

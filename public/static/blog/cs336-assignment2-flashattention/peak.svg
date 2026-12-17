@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="511" viewBox="0 0 760 511" role="img" aria-labelledby="title desc">
+<title id="title">前向完全相同的两种实现，峰值显存相差多大？</title>
+<desc id="desc">测量区域的峰值包括输入输出、梯度和中间张量。上下两个柱状图分别以 GiB 和 MiB 为单位，各自从零开始。</desc>
+<style>text {font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-variant-numeric:tabular-nums;}</style>
+<rect width="760" height="511" fill="#f7faf9"/>
+<text x="34" y="53" fill="#112f3f" font-size="31" font-weight="700" text-anchor="start">长度翻倍时，旧版峰值接近四倍</text>
+<text x="35" y="94" fill="#465e6d" font-size="22" font-weight="500" text-anchor="start">B200   /   BF16   /   头维度 64   /   因果注意力</text>
+<text x="34" y="180" fill="#315b95" font-size="24" font-weight="650" text-anchor="start">旧反向</text>
+<text x="34" y="216" fill="#465e6d" font-size="24" font-weight="600" text-anchor="start">GiB</text>
+<path d="M159 248H726" fill="none" stroke="#cddfe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="202" y="241.875" width="112" height="6.12518" fill="#315b95" rx="2" />
+<text x="258" y="231.875" fill="#315b95" font-size="23" font-weight="650" text-anchor="middle">3.04</text>
+<rect x="385" y="223.682" width="112" height="24.3176" fill="#315b95" rx="2" />
+<text x="441" y="213.682" fill="#315b95" font-size="23" font-weight="650" text-anchor="middle">12.06</text>
+<rect x="568" y="151" width="112" height="97" fill="#315b95" rx="2" />
+<text x="624" y="141" fill="#315b95" font-size="23" font-weight="650" text-anchor="middle">48.10</text>
+<text x="34" y="349" fill="#007365" font-size="24" font-weight="650" text-anchor="start">分块反向</text>
+<text x="34" y="385" fill="#465e6d" font-size="24" font-weight="600" text-anchor="start">MiB</text>
+<path d="M159 417H726" fill="none" stroke="#cddfe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="202" y="381.437" width="112" height="35.5628" fill="#007365" rx="2" />
+<text x="258" y="371.437" fill="#007365" font-size="23" font-weight="650" text-anchor="middle">38.31</text>
+<text x="258" y="455" fill="#112f3f" font-size="23" font-weight="600" text-anchor="middle">16,384</text>
+<rect x="385" y="360.958" width="112" height="56.0419" fill="#007365" rx="2" />
+<text x="441" y="350.958" fill="#007365" font-size="23" font-weight="650" text-anchor="middle">60.38</text>
+<text x="441" y="455" fill="#112f3f" font-size="23" font-weight="600" text-anchor="middle">32,768</text>
+<rect x="568" y="320" width="112" height="97" fill="#007365" rx="2" />
+<text x="624" y="310" fill="#007365" font-size="23" font-weight="650" text-anchor="middle">104.50</text>
+<text x="624" y="455" fill="#112f3f" font-size="23" font-weight="600" text-anchor="middle">65,536</text>
+<text x="34" y="455" fill="#465e6d" font-size="22" font-weight="500" text-anchor="start">序列长度</text>
+<text x="34" y="490" fill="#465e6d" font-size="21" font-weight="500" text-anchor="start">两排各自从零起算，单位不同，请比较同一排内的增幅。</text>
+</svg>

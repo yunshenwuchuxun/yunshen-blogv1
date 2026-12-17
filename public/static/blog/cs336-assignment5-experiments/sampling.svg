@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 513" width="760" height="513" role="img" aria-labelledby="title desc">
+<title id="title">一样走 160 步，两种采样预算</title>
+<desc id="desc">固定每题八个回答。种子 340 和 341 使用更高采样预算分别多答对 10 和 18 道验证题，生成 token 约为原先的 16.9 和 20.8 倍。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="513" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#112f3f" font-weight="700" text-anchor="start" >一样走 160 步，两边花了多少 token？</text>
+<text x="35" y="94" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >每题 8 个回答   /   上限 512 token   /   GRPO</text>
+<text x="36" y="150" font-size="22" fill="#465e6d" font-weight="600" text-anchor="start" >每步题数</text>
+<text x="199" y="150" font-size="22" fill="#465e6d" font-weight="600" text-anchor="start" >累计生成量（万 token）</text>
+<text x="724" y="150" font-size="22" fill="#465e6d" font-weight="600" text-anchor="end" >答对 / 128</text>
+<text x="36" y="208" font-size="21" fill="#465e6d" font-weight="600" text-anchor="start" >340</text>
+<text x="154" y="208" font-size="22" fill="#112f3f" font-weight="550" text-anchor="end" >2 题</text>
+<rect x="199" y="184" width="19.0775" height="32" rx="4" fill="#315b95" />
+<text x="230.077" y="208" font-size="23" fill="#315b95" font-weight="650" text-anchor="start" >31.4</text>
+<text x="709" y="208" font-size="25" fill="#315b95" font-weight="700" text-anchor="end" >50</text>
+<text x="36" y="263" font-size="21" fill="#465e6d" font-weight="600" text-anchor="start" ></text>
+<text x="154" y="263" font-size="22" fill="#112f3f" font-weight="550" text-anchor="end" >32 题</text>
+<rect x="199" y="239" width="322.728" height="32" rx="4" fill="#007365" />
+<text x="533.728" y="263" font-size="23" fill="#007365" font-weight="650" text-anchor="start" >531.7</text>
+<text x="709" y="263" font-size="25" fill="#007365" font-weight="700" text-anchor="end" >60</text>
+<path d="M35 297L725 297" stroke="#d5e2e4" stroke-width="2" fill="none" stroke-linejoin="round" />
+<text x="36" y="362" font-size="21" fill="#465e6d" font-weight="600" text-anchor="start" >341</text>
+<text x="154" y="362" font-size="22" fill="#112f3f" font-weight="550" text-anchor="end" >2 题</text>
+<rect x="199" y="338" width="15.4596" height="32" rx="4" fill="#315b95" />
+<text x="226.46" y="362" font-size="23" fill="#315b95" font-weight="650" text-anchor="start" >25.5</text>
+<text x="709" y="362" font-size="25" fill="#315b95" font-weight="700" text-anchor="end" >44</text>
+<text x="36" y="417" font-size="21" fill="#465e6d" font-weight="600" text-anchor="start" ></text>
+<text x="154" y="417" font-size="22" fill="#112f3f" font-weight="550" text-anchor="end" >32 题</text>
+<rect x="199" y="393" width="321.944" height="32" rx="4" fill="#007365" />
+<text x="532.944" y="417" font-size="23" fill="#007365" font-weight="650" text-anchor="start" >530.4</text>
+<text x="709" y="417" font-size="25" fill="#007365" font-weight="700" text-anchor="end" >62</text>
+<path d="M35 451L725 451" stroke="#d5e2e4" stroke-width="2" fill="none" stroke-linejoin="round" />
+<text x="35" y="488" font-size="21" fill="#465e6d" font-weight="500" text-anchor="start" >上半组为 seed 340，下半组为 seed 341。</text>
+</svg>

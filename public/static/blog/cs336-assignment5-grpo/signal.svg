@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 505" width="760" height="505" role="img" aria-labelledby="title desc">
+<title id="title">四组回答中，有几组能产生相对信号？</title>
+<desc id="desc">200 个训练步中，有 11 步完全没有奖励差异，有 10 步四道题都有差异。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="505" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#112f3f" font-weight="700" text-anchor="start" >200 步里，有 11 步所有组的优势都为零</text>
+<text x="35" y="94" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >每步 4 组，统计同时答对过、也答错过的组数</text>
+<rect x="153" y="141" width="72.05" height="35" rx="4" fill="#b54824" />
+<text x="35" y="167" font-size="23" fill="#112f3f" font-weight="550" text-anchor="start" >0 组有效</text>
+<text x="723" y="167" font-size="24" fill="#b54824" font-weight="650" text-anchor="end" >11 步</text>
+<rect x="153" y="203" width="327.5" height="35" rx="4" fill="#127f74" />
+<text x="35" y="229" font-size="23" fill="#112f3f" font-weight="550" text-anchor="start" >1 组有效</text>
+<text x="723" y="229" font-size="24" fill="#112f3f" font-weight="650" text-anchor="end" >50 步</text>
+<rect x="153" y="265" width="451.95" height="35" rx="4" fill="#127f74" />
+<text x="35" y="291" font-size="23" fill="#112f3f" font-weight="550" text-anchor="start" >2 组有效</text>
+<text x="723" y="291" font-size="24" fill="#112f3f" font-weight="650" text-anchor="end" >69 步</text>
+<rect x="153" y="327" width="393" height="35" rx="4" fill="#127f74" />
+<text x="35" y="353" font-size="23" fill="#112f3f" font-weight="550" text-anchor="start" >3 组有效</text>
+<text x="723" y="353" font-size="24" fill="#112f3f" font-weight="650" text-anchor="end" >60 步</text>
+<rect x="153" y="389" width="65.5" height="35" rx="4" fill="#127f74" />
+<text x="35" y="415" font-size="23" fill="#112f3f" font-weight="550" text-anchor="start" >4 组有效</text>
+<text x="723" y="415" font-size="24" fill="#112f3f" font-weight="650" text-anchor="end" >10 步</text>
+<path d="M35 451L725 451" stroke="#d5e2e4" stroke-width="2" fill="none" stroke-linejoin="round" />
+<text x="35" y="487" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >OLMo-2-0425-1B   /   GRPO   /   4 × 4   /   seed 336</text>
+</svg>

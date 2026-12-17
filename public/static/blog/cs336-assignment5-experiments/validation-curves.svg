@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" width="760" height="540" role="img" aria-labelledby="title desc">
+<title id="title">如果挑最高点，选中的是另一次训练</title>
+<desc id="desc">两个训练种子的 128 题过程验证曲线。第 100 步 341 答对 66 题，第 200 步 340 答对 61 题，341 答对 58 题。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="540" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#112f3f" font-weight="700" text-anchor="start" >第 100 步领先，到终点却落后了</text>
+<text x="35" y="94" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >GRPO   /   每步 32 题 × 8 回答   /   128 题验证</text>
+<path d="M35 142L71 142" stroke="#007365" stroke-width="4" fill="none" stroke-linejoin="round" />
+<circle cx="53" cy="142" r="7" fill="#007365" stroke="none" stroke-width="0"/>
+<text x="84" y="149" font-size="22" fill="#007365" font-weight="600" text-anchor="start" >seed 340</text>
+<path d="M217 142L253 142" stroke="#315b95" stroke-width="4" fill="none" stroke-linejoin="round" />
+<rect x="228" y="135" width="14" height="14" rx="0" fill="#315b95" />
+<text x="266" y="149" font-size="22" fill="#315b95" font-weight="600" text-anchor="start" >seed 341</text>
+<text x="724" y="149" font-size="22" fill="#465e6d" font-weight="600" text-anchor="end" >答对题数</text>
+<path d="M79 400.8L665 400.8" stroke="#d5e2e4" stroke-width="1.3" fill="none" stroke-linejoin="round" />
+<text x="60" y="407.8" font-size="21" fill="#465e6d" font-weight="500" text-anchor="end" >20</text>
+<path d="M79 359.6L665 359.6" stroke="#d5e2e4" stroke-width="1.3" fill="none" stroke-linejoin="round" />
+<text x="60" y="366.6" font-size="21" fill="#465e6d" font-weight="500" text-anchor="end" >30</text>
+<path d="M79 318.4L665 318.4" stroke="#d5e2e4" stroke-width="1.3" fill="none" stroke-linejoin="round" />
+<text x="60" y="325.4" font-size="21" fill="#465e6d" font-weight="500" text-anchor="end" >40</text>
+<path d="M79 277.2L665 277.2" stroke="#d5e2e4" stroke-width="1.3" fill="none" stroke-linejoin="round" />
+<text x="60" y="284.2" font-size="21" fill="#465e6d" font-weight="500" text-anchor="end" >50</text>
+<path d="M79 236L665 236" stroke="#d5e2e4" stroke-width="1.3" fill="none" stroke-linejoin="round" />
+<text x="60" y="243" font-size="21" fill="#465e6d" font-weight="500" text-anchor="end" >60</text>
+<path d="M79 194.8L665 194.8" stroke="#d5e2e4" stroke-width="1.3" fill="none" stroke-linejoin="round" />
+<text x="60" y="201.8" font-size="21" fill="#465e6d" font-weight="500" text-anchor="end" >70</text>
+<text x="79" y="477" font-size="21" fill="#465e6d" font-weight="500" text-anchor="middle" >0</text>
+<text x="195.4" y="477" font-size="21" fill="#465e6d" font-weight="500" text-anchor="middle" >40</text>
+<text x="311.8" y="477" font-size="21" fill="#465e6d" font-weight="500" text-anchor="middle" >80</text>
+<text x="428.2" y="477" font-size="21" fill="#465e6d" font-weight="500" text-anchor="middle" >120</text>
+<text x="544.6" y="477" font-size="21" fill="#465e6d" font-weight="500" text-anchor="middle" >160</text>
+<text x="661" y="477" font-size="21" fill="#465e6d" font-weight="500" text-anchor="middle" >200</text>
+<path d="M79.0 404.92 L137.2 301.91999999999996 L195.4 240.12 L253.60000000000002 248.35999999999999 L311.8 244.24 L370.0 211.28 L428.20000000000005 240.12 L486.40000000000003 231.88 L544.6 227.76 L602.8000000000001 236.0 L661.0 244.24" stroke="#315b95" stroke-width="3.7" fill="none" stroke-linejoin="round" />
+<rect x="72.8" y="398.72" width="12.4" height="12.4" rx="1" fill="#315b95" />
+<rect x="131" y="295.72" width="12.4" height="12.4" rx="1" fill="#315b95" />
+<rect x="189.2" y="233.92" width="12.4" height="12.4" rx="1" fill="#315b95" />
+<rect x="247.4" y="242.16" width="12.4" height="12.4" rx="1" fill="#315b95" />
+<rect x="305.6" y="238.04" width="12.4" height="12.4" rx="1" fill="#315b95" />
+<rect x="363.8" y="205.08" width="12.4" height="12.4" rx="1" fill="#315b95" />
+<rect x="422" y="233.92" width="12.4" height="12.4" rx="1" fill="#315b95" />
+<rect x="480.2" y="225.68" width="12.4" height="12.4" rx="1" fill="#315b95" />
+<rect x="538.4" y="221.56" width="12.4" height="12.4" rx="1" fill="#315b95" />
+<rect x="596.6" y="229.8" width="12.4" height="12.4" rx="1" fill="#315b95" />
+<rect x="654.8" y="238.04" width="12.4" height="12.4" rx="1" fill="#315b95" />
+<text x="679" y="261.24" font-size="25" fill="#315b95" font-weight="700" text-anchor="start" >58</text>
+<path d="M79.0 404.92 L137.2 297.79999999999995 L195.4 277.2 L253.60000000000002 264.84000000000003 L311.8 240.12 L370.0 231.88 L428.20000000000005 248.35999999999999 L486.40000000000003 231.88 L544.6 236.0 L602.8000000000001 223.64 L661.0 231.88" stroke="#007365" stroke-width="3.7" fill="none" stroke-linejoin="round" />
+<circle cx="79" cy="404.92" r="5.8" fill="#f7faf9" stroke="#007365" stroke-width="3.6"/>
+<circle cx="137.2" cy="297.8" r="5.8" fill="#f7faf9" stroke="#007365" stroke-width="3.6"/>
+<circle cx="195.4" cy="277.2" r="5.8" fill="#f7faf9" stroke="#007365" stroke-width="3.6"/>
+<circle cx="253.6" cy="264.84" r="5.8" fill="#f7faf9" stroke="#007365" stroke-width="3.6"/>
+<circle cx="311.8" cy="240.12" r="5.8" fill="#f7faf9" stroke="#007365" stroke-width="3.6"/>
+<circle cx="370" cy="231.88" r="5.8" fill="#f7faf9" stroke="#007365" stroke-width="3.6"/>
+<circle cx="428.2" cy="248.36" r="5.8" fill="#f7faf9" stroke="#007365" stroke-width="3.6"/>
+<circle cx="486.4" cy="231.88" r="5.8" fill="#f7faf9" stroke="#007365" stroke-width="3.6"/>
+<circle cx="544.6" cy="236" r="5.8" fill="#f7faf9" stroke="#007365" stroke-width="3.6"/>
+<circle cx="602.8" cy="223.64" r="5.8" fill="#f7faf9" stroke="#007365" stroke-width="3.6"/>
+<circle cx="661" cy="231.88" r="5.8" fill="#f7faf9" stroke="#007365" stroke-width="3.6"/>
+<text x="679" y="227.88" font-size="25" fill="#007365" font-weight="700" text-anchor="start" >61</text>
+<text x="370" y="192.28" font-size="24" fill="#315b95" font-weight="700" text-anchor="middle" >66</text>
+<text x="35" y="517" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >横轴为训练步数，每 20 步验证一次。选模只看最右端。</text>
+</svg>

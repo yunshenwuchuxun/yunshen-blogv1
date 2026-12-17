@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+<title id="title">同一个种子，重跑后胜负反转</title><desc id="desc">主实验的种子 338 过滤数据验证损失更低，原样复测时原始数据验证损失更低，两个结果分开报告。</desc>
+<style>text { font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="1200" height="630" fill="#0f2532"/>
+<text x="62" y="75" font-size="30" fill="#94e2cf" font-weight="700" text-anchor="start">CS336   /   DATA</text>
+<text x="1138" y="75" font-size="30" fill="#c0d6dc" font-weight="500" text-anchor="end">A4   ·   实验复盘</text>
+<text x="60" y="165" font-size="55" fill="#f3faf6" font-weight="700" text-anchor="start">同一个种子，重跑后胜负反转</text>
+<text x="64" y="228" font-size="32" fill="#c0d6dc" font-weight="500" text-anchor="start">seed 338    /    1,500 步    /    验证损失越低越好</text>
+<path d="M335 298L335 501" stroke="#34505d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 8"/>
+<text x="335" y="548" font-size="30" fill="#c0d6dc" font-weight="500" text-anchor="middle">7.1</text>
+<path d="M460 298L460 501" stroke="#34505d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 8"/>
+<text x="460" y="548" font-size="30" fill="#c0d6dc" font-weight="500" text-anchor="middle">7.2</text>
+<path d="M585 298L585 501" stroke="#34505d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 8"/>
+<text x="585" y="548" font-size="30" fill="#c0d6dc" font-weight="500" text-anchor="middle">7.3</text>
+<path d="M710 298L710 501" stroke="#34505d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 8"/>
+<text x="710" y="548" font-size="30" fill="#c0d6dc" font-weight="500" text-anchor="middle">7.4</text>
+<path d="M835 298L835 501" stroke="#34505d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 8"/>
+<text x="835" y="548" font-size="30" fill="#c0d6dc" font-weight="500" text-anchor="middle">7.5</text>
+<path d="M960 298L960 501" stroke="#34505d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 8"/>
+<text x="960" y="548" font-size="30" fill="#c0d6dc" font-weight="500" text-anchor="middle">7.6</text>
+<path d="M1085 298L1085 501" stroke="#34505d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 8"/>
+<text x="1085" y="548" font-size="30" fill="#c0d6dc" font-weight="500" text-anchor="middle">7.7</text>
+<text x="64" y="339" font-size="38" fill="#f3faf6" font-weight="650" text-anchor="start">主实验</text>
+<path d="M1046.28 327L421.993 327" stroke="#607987" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="1046.28" cy="327" r="14" fill="#ffaf78" stroke="none" stroke-width="1"/>
+<text x="1021.28" y="310" font-size="32" fill="#ffaf78" font-weight="600" text-anchor="end">原始  7.6690</text>
+<rect x="408.993" y="314" width="26" height="26" rx="2" fill="#94e2cf" stroke="none" stroke-width="1"/>
+<text x="446.993" y="310" font-size="32" fill="#94e2cf" font-weight="600" text-anchor="start">过滤  7.1696</text>
+<text x="64" y="488" font-size="38" fill="#f3faf6" font-weight="650" text-anchor="start">复测</text>
+<path d="M442.749 476L1023.62 476" stroke="#607987" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="442.749" cy="476" r="14" fill="#ffaf78" stroke="none" stroke-width="1"/>
+<text x="467.749" y="459" font-size="32" fill="#ffaf78" font-weight="600" text-anchor="start">原始  7.1862</text>
+<rect x="1010.62" y="463" width="26" height="26" rx="2" fill="#94e2cf" stroke="none" stroke-width="1"/>
+<text x="998.622" y="459" font-size="32" fill="#94e2cf" font-weight="600" text-anchor="end">过滤  7.6509</text>
+<text x="1085" y="597" font-size="26" fill="#c0d6dc" font-weight="500" text-anchor="end">nats / token</text>
+</svg>

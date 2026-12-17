@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="525" viewBox="0 0 760 525" role="img" aria-labelledby="title desc">
+<title id="title">每张卡都拿着相同大小的张量</title>
+<desc id="desc">同一台 L4 主机上的 All-reduce 时间，2、4、6 卡分别处理四种数据量。每一行按行内最大均值归一化。</desc>
+<style>text {font-family:'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums;}</style>
+<rect width="760" height="525" fill="#f7faf9"/>
+<text x="32" y="51" font-size="31" font-weight="700" fill="#112f3f" text-anchor="start">每卡处理同样多的数据，加卡会更快吗？</text>
+<text x="33" y="93" font-size="22" font-weight="500" fill="#425e6b" text-anchor="start">同一台 L4 主机   /   All-reduce   /   8 次均值（ms）</text>
+<text x="34" y="149" font-size="22" font-weight="600" fill="#425e6b" text-anchor="start">每卡数据量</text>
+<text x="279" y="149" font-size="23" font-weight="650" fill="#112f3f" text-anchor="middle">2 卡</text>
+<text x="456" y="149" font-size="23" font-weight="650" fill="#112f3f" text-anchor="middle">4 卡</text>
+<text x="633" y="149" font-size="23" font-weight="650" fill="#112f3f" text-anchor="middle">6 卡</text>
+<text x="35" y="213" font-size="24" font-weight="600" fill="#112f3f" text-anchor="start">1 MiB</text>
+<rect x="195" y="175" width="168" height="58" rx="5" fill="#e4edee" />
+<rect x="195" y="225" width="87.8772" height="8" rx="3" fill="#315b95" />
+<text x="279" y="208" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">0.267</text>
+<rect x="372" y="175" width="168" height="58" rx="5" fill="#e4edee" />
+<rect x="372" y="225" width="146.159" height="8" rx="3" fill="#315b95" />
+<text x="456" y="208" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">0.444</text>
+<rect x="549" y="175" width="168" height="58" rx="5" fill="#e4edee" />
+<rect x="549" y="225" width="168" height="8" rx="3" fill="#315b95" />
+<text x="633" y="208" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">0.510</text>
+<text x="35" y="281" font-size="24" font-weight="600" fill="#112f3f" text-anchor="start">10 MiB</text>
+<rect x="195" y="243" width="168" height="58" rx="5" fill="#e4edee" />
+<rect x="195" y="293" width="74.4565" height="8" rx="3" fill="#315b95" />
+<text x="279" y="276" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">1.641</text>
+<rect x="372" y="243" width="168" height="58" rx="5" fill="#e4edee" />
+<rect x="372" y="293" width="155.541" height="8" rx="3" fill="#315b95" />
+<text x="456" y="276" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">3.428</text>
+<rect x="549" y="243" width="168" height="58" rx="5" fill="#e4edee" />
+<rect x="549" y="293" width="168" height="8" rx="3" fill="#315b95" />
+<text x="633" y="276" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">3.703</text>
+<text x="35" y="349" font-size="24" font-weight="600" fill="#112f3f" text-anchor="start">100 MiB</text>
+<rect x="195" y="311" width="168" height="58" rx="5" fill="#e4edee" />
+<rect x="195" y="361" width="71.5181" height="8" rx="3" fill="#315b95" />
+<text x="279" y="344" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">15.23</text>
+<rect x="372" y="311" width="168" height="58" rx="5" fill="#e4edee" />
+<rect x="372" y="361" width="155.668" height="8" rx="3" fill="#315b95" />
+<text x="456" y="344" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">33.16</text>
+<rect x="549" y="311" width="168" height="58" rx="5" fill="#e4edee" />
+<rect x="549" y="361" width="168" height="8" rx="3" fill="#315b95" />
+<text x="633" y="344" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">35.78</text>
+<text x="35" y="417" font-size="24" font-weight="600" fill="#112f3f" text-anchor="start">1 GiB</text>
+<rect x="195" y="379" width="168" height="58" rx="5" fill="#e4edee" />
+<rect x="195" y="429" width="70.6983" height="8" rx="3" fill="#315b95" />
+<text x="279" y="412" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">151.89</text>
+<rect x="372" y="379" width="168" height="58" rx="5" fill="#e4edee" />
+<rect x="372" y="429" width="156.475" height="8" rx="3" fill="#315b95" />
+<text x="456" y="412" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">336.18</text>
+<rect x="549" y="379" width="168" height="58" rx="5" fill="#e4edee" />
+<rect x="549" y="429" width="168" height="8" rx="3" fill="#315b95" />
+<text x="633" y="412" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">360.94</text>
+<text x="35" y="485" font-size="22" font-weight="500" fill="#425e6b" text-anchor="start">每次取最慢的进程，再求平均。蓝条长度只在同一行内比较。</text>
+</svg>

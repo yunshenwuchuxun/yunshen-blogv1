@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" width="760" height="522" role="img" aria-labelledby="title desc">
+<title id="title">多出来的正确答案原本丢在哪里？</title>
+<desc id="desc">行表示原模型得分情况，列表示训练模型结果，按题目配对。新答对的 38 题中，36 题原本格式合格但答错，2 题原本格式不合格。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="522" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#112f3f" font-weight="700" text-anchor="start" >新答对的 38 题，有 36 题原本格式就对</text>
+<text x="35" y="94" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >每格是同一批题里的题数   /   共 113 题</text>
+<text x="34" y="157" font-size="22" fill="#465e6d" font-weight="600" text-anchor="start" >原模型 ↓</text>
+<text x="217" y="157" font-size="22" fill="#465e6d" font-weight="600" text-anchor="start" >训练后 →</text>
+<text x="297" y="206" font-size="22" fill="#465e6d" font-weight="600" text-anchor="middle" >答对</text>
+<text x="35" y="264" font-size="24" fill="#112f3f" font-weight="600" text-anchor="start" >答对</text>
+<rect x="216" y="225" width="163" height="64" rx="6" fill="#e2ebf1" />
+<text x="297" y="267" font-size="29" fill="#112f3f" font-weight="650" text-anchor="middle" >25</text>
+<rect x="385" y="225" width="163" height="64" rx="6" fill="#fbe4d8" />
+<text x="466" y="267" font-size="29" fill="#b54824" font-weight="650" text-anchor="middle" >1</text>
+<rect x="554" y="225" width="163" height="64" rx="6" fill="#fbe4d8" />
+<text x="635" y="267" font-size="29" fill="#b54824" font-weight="650" text-anchor="middle" >1</text>
+<text x="466" y="206" font-size="22" fill="#465e6d" font-weight="600" text-anchor="middle" >答错</text>
+<text x="35" y="334" font-size="24" fill="#112f3f" font-weight="600" text-anchor="start" >答错</text>
+<rect x="216" y="295" width="163" height="64" rx="6" fill="#d5eee5" />
+<text x="297" y="337" font-size="29" fill="#007365" font-weight="650" text-anchor="middle" >36</text>
+<rect x="385" y="295" width="163" height="64" rx="6" fill="#e2ebf1" />
+<text x="466" y="337" font-size="29" fill="#112f3f" font-weight="650" text-anchor="middle" >38</text>
+<rect x="554" y="295" width="163" height="64" rx="6" fill="#e2ebf1" />
+<text x="635" y="337" font-size="29" fill="#112f3f" font-weight="650" text-anchor="middle" >6</text>
+<text x="635" y="206" font-size="22" fill="#465e6d" font-weight="600" text-anchor="middle" >格式不符</text>
+<text x="35" y="404" font-size="24" fill="#112f3f" font-weight="600" text-anchor="start" >格式不符</text>
+<rect x="216" y="365" width="163" height="64" rx="6" fill="#d5eee5" />
+<text x="297" y="407" font-size="29" fill="#007365" font-weight="650" text-anchor="middle" >2</text>
+<rect x="385" y="365" width="163" height="64" rx="6" fill="#e2ebf1" />
+<text x="466" y="407" font-size="29" fill="#112f3f" font-weight="650" text-anchor="middle" >2</text>
+<rect x="554" y="365" width="163" height="64" rx="6" fill="#e2ebf1" />
+<text x="635" y="407" font-size="29" fill="#112f3f" font-weight="650" text-anchor="middle" >2</text>
+<text x="35" y="482" font-size="21" fill="#465e6d" font-weight="500" text-anchor="start" >绿色为新得分，橙色为丢分。答错一栏只含格式合格的回答。</text>
+</svg>

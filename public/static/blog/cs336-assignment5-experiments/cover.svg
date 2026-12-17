@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+<title id="title">同一批 113 道题，哪几题改变了结果？</title>
+<desc id="desc">每格代表一道题。基础与训练模型共同答对 25 题，训练后新答对 38 题，原本正确但失分 2 题，两次都未得分 48 题。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="1200" height="630" fill="#0f2532"/>
+<text x="62" y="74" font-size="30" fill="#94e2cf" font-weight="700" text-anchor="start" >CS336   /   ALIGNMENT</text>
+<text x="1136" y="74" font-size="30" fill="#bccecf" font-weight="500" text-anchor="end" >A5    ·    GRPO 实验复盘</text>
+<text x="60" y="161" font-size="58" fill="#eefaf6" font-weight="700" text-anchor="start" >从 27 题到 63 题，变化发生在哪儿？</text>
+<text x="65" y="222" font-size="31" fill="#bccecf" font-weight="500" text-anchor="start" >GSM8K   /   113 道保留题   /   每格一道，按结果重排</text>
+<rect x="65" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="100" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="135" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="170" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="205" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="240" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="275" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="310" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="345" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="380" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="415" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="450" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="485" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="520" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="555" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="590" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="625" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="660" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="695" y="278" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="65" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="100" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="135" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="170" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="205" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="240" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="275" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="310" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="345" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="380" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="415" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="450" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="485" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="520" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="555" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="590" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="625" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="660" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="695" y="324" width="29" height="38" rx="5" fill="#94e2cf" />
+<rect x="792" y="285" width="26" height="29" rx="4" fill="#94e2cf" />
+<text x="839" y="312" font-size="31" fill="#eefaf6" font-weight="550" text-anchor="start" >训练后才答对</text>
+<text x="1137" y="312" font-size="38" fill="#94e2cf" font-weight="700" text-anchor="end" >38</text>
+<rect x="65" y="370" width="29" height="38" rx="5" fill="#ffae79" />
+<rect x="100" y="370" width="29" height="38" rx="5" fill="#ffae79" />
+<rect x="792" y="354" width="26" height="29" rx="4" fill="#ffae79" />
+<text x="839" y="381" font-size="31" fill="#eefaf6" font-weight="550" text-anchor="start" >训练后丢分</text>
+<text x="1137" y="381" font-size="38" fill="#ffae79" font-weight="700" text-anchor="end" >2</text>
+<rect x="135" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="170" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="205" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="240" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="275" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="310" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="345" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="380" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="415" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="450" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="485" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="520" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="555" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="590" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="625" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="660" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="695" y="370" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="65" y="416" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="100" y="416" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="135" y="416" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="170" y="416" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="205" y="416" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="240" y="416" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="275" y="416" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="310" y="416" width="29" height="38" rx="5" fill="#85add7" />
+<rect x="792" y="423" width="26" height="29" rx="4" fill="#85add7" />
+<text x="839" y="450" font-size="31" fill="#eefaf6" font-weight="550" text-anchor="start" >两次都答对</text>
+<text x="1137" y="450" font-size="38" fill="#85add7" font-weight="700" text-anchor="end" >25</text>
+<rect x="345" y="416" width="29" height="38" rx="5" fill="#345465" />
+<rect x="380" y="416" width="29" height="38" rx="5" fill="#345465" />
+<rect x="415" y="416" width="29" height="38" rx="5" fill="#345465" />
+<rect x="450" y="416" width="29" height="38" rx="5" fill="#345465" />
+<rect x="485" y="416" width="29" height="38" rx="5" fill="#345465" />
+<rect x="520" y="416" width="29" height="38" rx="5" fill="#345465" />
+<rect x="555" y="416" width="29" height="38" rx="5" fill="#345465" />
+<rect x="590" y="416" width="29" height="38" rx="5" fill="#345465" />
+<rect x="625" y="416" width="29" height="38" rx="5" fill="#345465" />
+<rect x="660" y="416" width="29" height="38" rx="5" fill="#345465" />
+<rect x="695" y="416" width="29" height="38" rx="5" fill="#345465" />
+<rect x="65" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="100" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="135" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="170" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="205" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="240" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="275" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="310" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="345" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="380" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="415" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="450" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="485" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="520" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="555" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="590" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="625" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="660" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="695" y="462" width="29" height="38" rx="5" fill="#345465" />
+<rect x="65" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="100" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="135" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="170" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="205" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="240" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="275" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="310" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="345" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="380" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="415" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="450" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="485" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="520" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="555" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="590" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="625" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="660" y="508" width="29" height="38" rx="5" fill="#345465" />
+<rect x="792" y="492" width="26" height="29" rx="4" fill="#345465" />
+<text x="839" y="519" font-size="31" fill="#eefaf6" font-weight="550" text-anchor="start" >两次都没得分</text>
+<text x="1137" y="519" font-size="38" fill="#bccecf" font-weight="700" text-anchor="end" >48</text>
+<path d="M65 574L1135 574" stroke="#476173" stroke-width="2" fill="none" stroke-linejoin="round" />
+<text x="65" y="611" font-size="26" fill="#bccecf" font-weight="500" text-anchor="start" >OLMo-2-0425-1B    /    seed 340    /    200 步</text>
+<text x="1135" y="611" font-size="28" fill="#94e2cf" font-weight="650" text-anchor="end" >净增 36 题</text>
+</svg>

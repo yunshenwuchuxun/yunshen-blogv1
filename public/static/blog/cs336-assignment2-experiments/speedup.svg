@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" width="760" height="522" role="img" aria-labelledby="title desc">
+<title id="title">换成 BF16 后，训练一步能快多少？</title>
+<desc id="desc">每行比较同一模型在两档序列长度下的加速比。横坐标为同设置下 FP32 平均步时除以 BF16 平均步时，竖虚线代表等速。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="522" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#112f3f" font-weight="700" text-anchor="start" >长序列下，四档模型都从 BF16 获益</text>
+<text x="35" y="94" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >B200   /   batch 1   /   加速比 = FP32 步时 ÷ BF16 步时</text>
+<circle cx="47" cy="140" r="9" fill="white" stroke="#315b95" stroke-width="4"/>
+<text x="69" y="148" font-size="23" fill="#315b95" font-weight="600" text-anchor="start" >128 tokens</text>
+<rect x="260" y="130" width="19" height="19" rx="2" fill="#127f74" />
+<text x="291" y="148" font-size="23" fill="#007365" font-weight="600" text-anchor="start" >2,048 tokens</text>
+<text x="725" y="148" font-size="21" fill="#465e6d" font-weight="500" text-anchor="end" >每组取 10 步均值</text>
+<path d="M163 173L163 420" stroke="#d5e2e4" stroke-width="1.3" fill="none" stroke-linejoin="round" />
+<text x="163" y="451" font-size="21" fill="#465e6d" font-weight="400" text-anchor="middle" >0.5×</text>
+<path d="M250.5 173L250.5 420" stroke="#465e6d" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="250.5" y="451" font-size="21" fill="#465e6d" font-weight="600" text-anchor="middle" >1×</text>
+<path d="M338 173L338 420" stroke="#d5e2e4" stroke-width="1.3" fill="none" stroke-linejoin="round" />
+<text x="338" y="451" font-size="21" fill="#465e6d" font-weight="400" text-anchor="middle" >1.5×</text>
+<path d="M425.5 173L425.5 420" stroke="#d5e2e4" stroke-width="1.3" fill="none" stroke-linejoin="round" />
+<text x="425.5" y="451" font-size="21" fill="#465e6d" font-weight="400" text-anchor="middle" >2×</text>
+<path d="M513 173L513 420" stroke="#d5e2e4" stroke-width="1.3" fill="none" stroke-linejoin="round" />
+<text x="513" y="451" font-size="21" fill="#465e6d" font-weight="400" text-anchor="middle" >2.5×</text>
+<path d="M600.5 173L600.5 420" stroke="#d5e2e4" stroke-width="1.3" fill="none" stroke-linejoin="round" />
+<text x="600.5" y="451" font-size="21" fill="#465e6d" font-weight="400" text-anchor="middle" >3×</text>
+<text x="34" y="211" font-size="23" fill="#112f3f" font-weight="600" text-anchor="start" >small</text>
+<path d="M243.089 203L376.927 203" stroke="#94acbc" stroke-width="3" fill="none" stroke-linejoin="round" />
+<circle cx="243.089" cy="203" r="8.8" fill="white" stroke="#315b95" stroke-width="4"/>
+<rect x="367.427" y="193.5" width="19" height="19" rx="2" fill="#127f74" />
+<text x="226.089" y="211" font-size="22" fill="#315b95" font-weight="650" text-anchor="end" >0.96</text>
+<text x="395.927" y="211" font-size="22" fill="#007365" font-weight="650" text-anchor="start" >1.72</text>
+<text x="34" y="272" font-size="23" fill="#112f3f" font-weight="600" text-anchor="start" >medium</text>
+<path d="M215.722 264L403.966 264" stroke="#94acbc" stroke-width="3" fill="none" stroke-linejoin="round" />
+<circle cx="215.722" cy="264" r="8.8" fill="white" stroke="#315b95" stroke-width="4"/>
+<rect x="394.466" y="254.5" width="19" height="19" rx="2" fill="#127f74" />
+<text x="198.722" y="272" font-size="22" fill="#315b95" font-weight="650" text-anchor="end" >0.80</text>
+<text x="422.966" y="272" font-size="22" fill="#007365" font-weight="650" text-anchor="start" >1.88</text>
+<text x="34" y="333" font-size="23" fill="#112f3f" font-weight="600" text-anchor="start" >large</text>
+<path d="M224.622 325L450.482 325" stroke="#94acbc" stroke-width="3" fill="none" stroke-linejoin="round" />
+<circle cx="224.622" cy="325" r="8.8" fill="white" stroke="#315b95" stroke-width="4"/>
+<rect x="440.982" y="315.5" width="19" height="19" rx="2" fill="#127f74" />
+<text x="207.622" y="333" font-size="22" fill="#315b95" font-weight="650" text-anchor="end" >0.85</text>
+<text x="469.482" y="333" font-size="22" fill="#007365" font-weight="650" text-anchor="start" >2.14</text>
+<text x="34" y="394" font-size="23" fill="#112f3f" font-weight="600" text-anchor="start" >xl</text>
+<path d="M329.853 386L613.021 386" stroke="#94acbc" stroke-width="3" fill="none" stroke-linejoin="round" />
+<circle cx="329.853" cy="386" r="8.8" fill="white" stroke="#315b95" stroke-width="4"/>
+<rect x="603.521" y="376.5" width="19" height="19" rx="2" fill="#127f74" />
+<text x="312.853" y="394" font-size="22" fill="#315b95" font-weight="650" text-anchor="end" >1.45</text>
+<text x="632.021" y="394" font-size="22" fill="#007365" font-weight="650" text-anchor="start" >3.07</text>
+<text x="35" y="497" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >虚线左侧表示换成 BF16 后更慢，右侧表示更快。</text>
+</svg>

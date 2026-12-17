@@ -1,0 +1,246 @@
+---
+title: 'CS336 作业 2 代码导读：从零实现 FlashAttention'
+publishedAt: '2026-12-17'
+summary: '只读到半行分数，怎么知道 softmax 的分母？用四个数手算一次在线更新，再沿着 Triton 代码把反向梯度推回来。在 B200 上把序列拉到 65,536，改写反向后，BF16 峰值从 48.10 GiB 降到 104.50 MiB，FP32 反向用时却变成了原来的 3.8 倍。'
+draft: false
+image: '/static/blog/cs336-assignment2-flashattention/cover.svg'
+tags: [DL, GPU, LLM, PyTorch, Tech Blog]
+---
+
+[上一篇实验复盘](/blog/cs336-assignment2-experiments)里，我在 T4 上把注意力前向拆开，发现光是一份分数矩阵就占 96 MiB。手写 softmax 在 12 层里累计花了 39.66 ms，比它前后两次矩阵乘的核函数加起来还久。
+
+[第五讲](/blog/cs336-gpu-optimization)讲过 FlashAttention 的办法。把矩阵切小，每次读一块，算完就丢。轮到自己写代码，我在第一块就卡住了。<strong>最后一个 token 可能拿到全行最高分。现在就把第一块丢掉，到时候怎么改前面的权重？</strong>
+
+后来我发现，用四个数就能把这个问题想明白。更巧的是，同一个例子还能解释，反向传播怎么只靠一个点积，就能省下一整行求和。
+
+## 分两块算，为什么答案从 4 变成了 3.5？
+
+先看一个注意力头。每个 query 和 key 都是长度为 $d$ 的向量，点乘、缩放后得到分数矩阵 $S=QK^\top/\sqrt d$。拿最后一行做实验，假设它能看到四个 key。把这一行的分数记作 $s$，再从每个 value 里取出同一维的数，记作 $v$。这一维的输出就是加权平均。
+
+$$
+o = \frac{\sum_j e^{s_j}v_j}{\sum_j e^{s_j}}
+$$
+
+我特意把分数选成 $0,0,\ln 2,\ln 2$，这样取完指数就是 $1,1,2,2$。四个位置的 $v$ 分别是 $1,3,4,6$。整行一起算，分子 24，分母 6，答案是 **4**。
+
+<div className="max-sm:-mx-4">
+
+![前两项权重之和为 2，局部平均为 2。后两项权重之和为 4，局部平均为 5。全行按 2 比 4 合并，得到 4。](/static/blog/cs336-assignment2-flashattention/two-blocks.svg)
+
+</div>
+
+如果每块各自做完 softmax，第一块给出 2，第二块给出 5。把它们一平均就成了 3.5。哪里丢了信息？两块各自归一化后，权重和都变成了 1。光看两个平均值，已经看不出第二块原本应该占两倍的分量。
+
+所以我先把最后那次除法挪到循环外。每块只管往分子、分母里加数。现在剩下一个麻烦，直接算 $e^s$ 可能溢出，而[作业 1 的数值稳定版 softmax](/blog/cs336-assignment1-code-walkthrough) 要先减去全行最大值。
+
+## 新的最大值出现时，只改两个累加量
+
+把「全行最大值」暂时换成「到目前为止见到的最大值」$m$。每读完一块，我只给这一行留三样东西。
+
+- `m` 记录当前最大分数。
+- `ell` 是分母，累加 $e^{s_j-m}$。
+- `acc` 是分子，累加 $e^{s_j-m}v_j$。回到完整的注意力头里，每个 value 有 $d$ 个分量，所以 `acc` 也是一个长度为 $d$ 的向量。
+
+读完第一块，$m=0$，分母是 2，分子是 4。第二块把最大值抬到了 $\ln 2$。如果早知道这个最大值，第一块的两个权重就都应该是 $1/2$。好在每个旧权重从 $e^{s_j-m_{\rm old}}$ 变到 $e^{s_j-m_{\rm new}}$ 时，乘的系数都相同，和 $j$ 无关。
+
+$$
+\alpha = e^{m_{\rm old}-m_{\rm new}} = \tfrac12
+$$
+
+于是旧分母从 2 变成 1，旧分子从 4 变成 2。第二块减完新最大值，两项权重都是 1，贡献分母 2、分子 10。最后得到 $12/3=4$。全程没有回头读前两个位置。
+
+这就是 [FlashAttention](https://arxiv.org/abs/2205.14135) 用到的在线 softmax。在 `flash_attention.py` 里，我先用 PyTorch 写通 `_torch_forward`。下面摘的是循环里最关键的几行，`scores` 已经做过缩放和掩码。
+
+```python
+new_m = torch.maximum(
+    m, scores.max(dim=-1).values
+)
+alpha = torch.exp(m - new_m)
+shifted = scores - new_m[:, None]
+p = torch.exp(shifted)
+
+acc = (acc * alpha[:, None]
+       + p @ v_tile)
+ell = ell * alpha + p.sum(dim=-1)
+m = new_m
+```
+
+这里的 `p` 还没除以分母。碰到最大值不变的块，`alpha` 自然等于 1。第一块开始前把 `m` 设成负无穷，`ell` 和 `acc` 清零，也就不用为第一轮单写一个分支。
+
+## 搬到 Triton，谁负责一行？
+
+我在 `_flash_forward_kernel` 里一次处理 32 行 query，每次取 64 个 key 和对应的 value。对同一条序列，`tl.program_id(0)` 决定从哪一行开始。假设有 83 个 query、97 个 key，就会有三个程序实例，各自从左往右扫两块。
+
+<div className="max-sm:-mx-4">
+
+![83 个 query 分成 32、32、19 行，每组依次读取 64 和 33 个有效 key。图中的斜纹标出超出真实长度的位置。](/static/blog/cs336-assignment2-flashattention/edge-tiles.svg)
+
+</div>
+
+这两个不好整除的数字来自边界测试。看右下角，每块按 $32 \times 64$ 计算，有效区域只有 $19 \times 33$。多出来的 query 行不写回就行。多出来的 key 列更容易出错，<strong>加载时补零还不够</strong>。零向量和 query 点乘得零，$e^0=1$，多出来的 31 列就有机会把分母撑大。
+
+```python
+# 已按转置后的布局读入 K
+scores = tl.dot(
+    q_tile, k_tile,
+    input_precision="ieee",
+) * SCALE
+scores = tl.where(
+    keys[None, :] < NK,
+    scores, -1e6
+)
+if CAUSAL:
+    scores = tl.where(
+        q_idx[:, None] >=
+        keys[None, :],
+        scores, -1e6
+    )
+```
+
+第一道掩码处理越界，第二道挡住未来位置。这里沿用作业测试里的 `-1e6`，在这批输入上，减去行最大值后取指数就归零了。随后用 FP32 维护 `m`、`ell` 和 `acc`，直到所有块扫完，再写回输出和每行额外的一个数。
+
+```python
+output = acc / ell[:, None]
+lse = m + tl.log(ell)
+```
+
+这个数叫 log-sum-exp，记作 $L_i$。手算的那一行里，$L_i=\ln 2+\ln 3=\ln 6$。它把整行的归一化信息保留了下来。
+
+## 为什么分块前向写完了，反向还要 48 GiB？
+
+在 B200 上把单头序列拉到 65,536 后，用 BF16 跑第一版，进入反向前只占 48.50 MiB，整个测量过程的峰值却到了 **48.10 GiB**。同一档长度换成后来的分块反向，进入反向前也是 48.50 MiB。两者从这里开始拉开差距。
+
+<div className="max-sm:-mx-4">
+
+![相同分块前向下，旧反向的测量峰值在长度加倍时约为原来的四倍，新反向的峰值从 38.31 MiB 增到 104.50 MiB。](/static/blog/cs336-assignment2-flashattention/peak.svg)
+
+</div>
+
+我顺着 `FlashAttentionTriton.backward` 找到旧反向。它在 GPU 上调用了经 `torch.compile` 编译的 `_torch_backward`。前向确实只保存了输入 $Q,K,V$、输出 $O$ 和每行一个 $L_i$。但反向一上来就把 $Q,K$ 转成 FP32，重新乘出了整张分数矩阵。这个长度下一张 FP32 方阵就要 16 GiB，后面还有概率和梯度。
+
+### 反向也能只看眼前这一块吗？
+
+先重建概率。对于允许关注的位置，算出当前块的分数 $S_{ij}$，用刚才保存的 $L_i$ 就行。
+
+$$
+P_{ij} = \exp(S_{ij}-L_i)
+$$
+
+再看梯度。把上游传回来的输出梯度叫 $G$，用 $dP$ 表示损失对概率的梯度。因为 $O=PV$，所以 $dP=GV^\top$。沿着 softmax 再往回走一步，有个细节。提高第 $j$ 个分数时，它自己的概率增加，同一行其他位置的概率都会因为分母变大而下降。把这两部分影响合在一起，分数梯度就会出现一个整行共享的修正项。
+
+$$
+dS_{ij}=P_{ij}(dP_{ij}-\Delta_i)
+$$
+
+$$
+\Delta_i=\sum_j P_{ij}\,dP_{ij}
+$$
+
+为了算 $\Delta_i$ 再扫一遍所有 key，得额外做一轮矩阵乘。这里是我觉得整个反向里最漂亮的一步。把 $dP_{ij}$ 换成 $G_i$ 与 $V_j$ 的内积，同一行的 $G_i$ 就能提到求和外面。
+
+$$
+\Delta_i=G_i\cdot\Big(\sum_j P_{ij}V_j\Big)
+$$
+
+括号里正好是<strong>已经算过的输出</strong> $O_i$。所以在两个反向核函数启动前，只要把输出和上游梯度逐行点乘，就能算出全部 $\Delta$。
+
+```python
+product = out.float() * go.float()
+delta = product.sum(dim=-1)
+```
+
+拿开头的第四个位置验算。设输出梯度为 1，那么 $\Delta=4$，第四项的概率是 $2/6$，它的分数梯度就是 $(2/6)(6-4)=2/3$。直觉上也说得通，第四个值 6 比当前平均值 4 大，给它加分，输出就会变大。
+
+<details className="my-4 rounded-lg border border-neutral-300 px-4 py-3 dark:border-neutral-700">
+<summary className="cursor-pointer font-semibold">用纯 Python 核对输出和第四个分数的梯度</summary>
+
+只扰动最后一个分数，重新算两次完整的在线前向。两次输出之差除以扰动间距，应该接近手推的 $2/3$。
+
+```python
+from math import exp, inf, log
+
+def attention(x):
+    t = log(2)
+    m, ell, acc = -inf, 0., 0.
+    blocks = [
+        [(0, 1), (0, 3)],
+        [(t, 4), (x, 6)],
+    ]
+    for block in blocks:
+        top = max(s for s, _ in block)
+        new = max(m, top)
+        alpha = exp(m - new)
+        ell *= alpha
+        acc *= alpha
+        for s, v in block:
+            w = exp(s - new)
+            ell += w
+            acc += w * v
+        m = new
+    return acc / ell
+
+x, h = log(2), 1e-5
+hi = attention(x + h)
+lo = attention(x - h)
+diff = hi - lo
+print(attention(x))  # 4.0
+print(diff / (2*h))  # 约 2/3
+```
+
+</details>
+
+### 一组程序算行，另一组算列
+
+现在每个小块都能独立恢复 $P$ 和 $dS$。剩下的问题是，谁把不同小块对同一个梯度的贡献加起来？这就是读 [FlashAttention-2](https://arxiv.org/abs/2307.08691) 时值得留意的工作划分问题。
+
+<div className="max-sm:-mx-4">
+
+![计算 dQ 时固定一组 query 行，横向遍历 key 块。计算 dK、dV 时固定一组 key 列，纵向遍历 query 块。两次都由独立的程序实例写出完整的梯度块。](/static/blog/cs336-assignment2-flashattention/backward.svg)
+
+</div>
+
+我的第二版 `FlashAttentionTritonTiled` 沿用了第一版的前向，把反向分给两个 Triton 核函数。
+
+- `_flash_dq_kernel` 固定一组 query，横向累加 $dS\,K/\sqrt d$，写回自己的 $dQ$。
+- `_flash_dkv_kernel` 固定一组 key，纵向累加 $dS^\top Q/\sqrt d$ 和 $P^\top G$，写回自己的 $dK,dV$。
+
+拆开看一眼第一个核函数的内层。这里的 `valid` 同时考虑了越界和因果掩码，`go` 对应 $G$ 的当前行块。
+
+```python
+p = tl.where(
+    valid,
+    tl.exp(scores - lse[:, None]),
+    0,
+)
+dp = tl.dot(
+    go, tl.trans(v),
+    input_precision="ieee",
+)
+ds = p * (dp - delta[:, None])
+dq += tl.dot(
+    ds.to(k.dtype), k,
+    input_precision="ieee",
+) * SCALE
+```
+
+这样每个梯度块都只有一个写入者，省去了多个程序抢着累加同一块的协调开销。代价也很具体，图里两条路径交会的地方，分数和概率得各算两遍。固定头维度时，存下来的张量随序列长度近似线性增长，计算量仍是平方级。
+
+## 省了显存，速度呢？
+
+我用 `benchmark_attention.py` 在 B200 上测了 4 档长度、2 种精度、4 种实现。固定 batch 为 1，只有一个头，头维度 64，开启因果掩码。每组预热 5 次、测量 10 次。反向从创建全 1 的上游梯度计到同步结束，显存取整个测量区间内 PyTorch 张量占用的峰值，包含输入、输出和梯度。下图只看最长一档。
+
+<div className="max-sm:-mx-4">
+
+![B200 上序列长 65,536 时，BF16 旧反向和分块反向分别耗时 83.23 和 17.82 毫秒。FP32 则从 83.17 增加到 316.08 毫秒。](/static/blog/cs336-assignment2-flashattention/timing.svg)
+
+</div>
+
+BF16 下，换掉反向后，峰值从 **48.10 GiB 降到 104.50 MiB**，反向快了约 4.67 倍。换成 FP32，峰值同样降到了 144.75 MiB，反向却用了原来的 3.8 倍时间。
+
+旧反向会先把输入转成 FP32，两个精度的耗时很接近。新版在两个核函数里重复算了部分点积，FP32 路径还明确指定了 `input_precision="ieee"`。这两处值得继续测，现有对照还分不清各自的影响。再看 PyTorch 自带的缩放点积注意力（SDPA），BF16 反向只用 1.61 ms。我这版手写实现离它还有很长一段路。
+
+这份实现用非整块长度、非连续存储等输入检查了输出和梯度，也在长度 4,096 上和 SDPA 做了对照。65,536 这组只测了时间和显存，没做同长度的梯度核对。<a href="/static/blog/cs336-assignment2-flashattention/b200-attention.csv" download="cs336-a2-attention.csv">32 组实测数据（CSV）</a>里也保留了朴素实现和反向开始前的显存，方便按相同条件比较。
+
+回头看，最初让我卡住的「整行」问题，前向和反向各遇到了一次。前向遇到更大的分数，把旧分子和分母一起缩放。反向需要整行的加权和，就从前向输出里把它找回来。
+
+可上一篇里那张 B200 还面临另一道题。就算把注意力的中间矩阵全部省掉，`10b` 档光是权重、梯度和 AdamW 状态也要 191 GiB。接下来就得看[怎么把训练分到多张卡上](/blog/cs336-assignment2-distributed)了。

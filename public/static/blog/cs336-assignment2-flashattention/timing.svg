@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="493" viewBox="0 0 760 493" role="img" aria-labelledby="title desc">
+<title id="title">B200 上的反向耗时</title>
+<desc id="desc">BF16 下分块反向 17.82 ms，比旧版快 4.67 倍。FP32 下反向 316.08 ms，比旧版用时长。SDPA 两种精度均比这份实现快。</desc>
+<style>text {font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-variant-numeric:tabular-nums;}</style>
+<rect width="760" height="493" fill="#f7faf9"/>
+<text x="34" y="53" fill="#112f3f" font-size="31" font-weight="700" text-anchor="start">同样的分块反向，换个精度就慢了</text>
+<text x="35" y="94" fill="#465e6d" font-size="22" font-weight="500" text-anchor="start">B200   /   序列长 65,536   /   10 次反向平均用时（ms）</text>
+<rect x="36" y="125" width="23" height="20" fill="#315b95" rx="3" />
+<text x="70" y="144" fill="#112f3f" font-size="23" font-weight="500" text-anchor="start">旧反向</text>
+<rect x="225" y="125" width="23" height="20" fill="#007365" rx="3" />
+<text x="259" y="144" fill="#112f3f" font-size="23" font-weight="500" text-anchor="start">分块反向</text>
+<rect x="452" y="125" width="23" height="20" fill="#be572d" rx="3" />
+<text x="486" y="144" fill="#112f3f" font-size="23" font-weight="500" text-anchor="start">PyTorch SDPA</text>
+<text x="34" y="246" fill="#112f3f" font-size="24" font-weight="650" text-anchor="start">BF16</text>
+<rect x="151" y="185" width="122.347" height="25" fill="#315b95" rx="0" />
+<text x="286.347" y="206" fill="#315b95" font-size="23" font-weight="650" text-anchor="start">83.23</text>
+<rect x="151" y="224" width="26.1992" height="25" fill="#007365" rx="0" />
+<text x="190.199" y="245" fill="#007365" font-size="23" font-weight="650" text-anchor="start">17.82</text>
+<rect x="151" y="263" width="2.36595" height="25" fill="#be572d" rx="0" />
+<text x="166.366" y="284" fill="#be572d" font-size="23" font-weight="650" text-anchor="start">1.61</text>
+<path d="M150 180v112" fill="none" stroke="#465e6d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="34" y="401" fill="#112f3f" font-size="24" font-weight="650" text-anchor="start">FP32</text>
+<rect x="151" y="340" width="122.255" height="25" fill="#315b95" rx="0" />
+<text x="286.255" y="361" fill="#315b95" font-size="23" font-weight="650" text-anchor="start">83.17</text>
+<rect x="151" y="379" width="464.634" height="25" fill="#007365" rx="0" />
+<text x="628.634" y="400" fill="#007365" font-size="23" font-weight="650" text-anchor="start">316.08</text>
+<rect x="151" y="418" width="52.1446" height="25" fill="#be572d" rx="0" />
+<text x="216.145" y="439" fill="#be572d" font-size="23" font-weight="650" text-anchor="start">35.47</text>
+<path d="M150 335v112" fill="none" stroke="#465e6d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M34 313H724" fill="none" stroke="#cddfe0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

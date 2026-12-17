@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="632" viewBox="0 0 760 632" role="img" aria-labelledby="title desc">
+<title id="title">一层线性层的分片怎样流动？</title>
+<desc id="desc">权重按行切成 A 和 B。两卡在计算前各自收集完整权重。每卡用自己的数据得到四行梯度，按同行相加并分发，除以二后分别得到前两行和后两行。</desc>
+<style>text {font-family:'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums;}</style>
+<rect width="760" height="632" fill="#f7faf9"/>
+<text x="32" y="51" font-size="31" font-weight="700" fill="#112f3f" text-anchor="start">同一层权重，算的时候拼，更新时分</text>
+<text x="33" y="93" font-size="22" font-weight="500" fill="#425e6b" text-anchor="start">两张卡各处理一条样本，梯度数字是便于手算的示例</text>
+<text x="336" y="147" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">GPU 0</text>
+<text x="602" y="147" font-size="25" font-weight="650" fill="#112f3f" text-anchor="middle">GPU 1</text>
+<text x="34" y="197" font-size="24" font-weight="650" fill="#112f3f" text-anchor="start">本地权重</text>
+<text x="34" y="229" font-size="22" font-weight="500" fill="#425e6b" text-anchor="start">各持一半</text>
+<text x="34" y="301" font-size="24" font-weight="650" fill="#112f3f" text-anchor="start">All-gather</text>
+<text x="34" y="332" font-size="22" font-weight="500" fill="#425e6b" text-anchor="start">收集完整权重</text>
+<text x="34" y="416" font-size="24" font-weight="650" fill="#112f3f" text-anchor="start">本地梯度</text>
+<text x="34" y="446" font-size="22" font-weight="500" fill="#425e6b" text-anchor="start">各算四行</text>
+<text x="34" y="526" font-size="23" font-weight="650" fill="#112f3f" text-anchor="start">Reduce-scatter</text>
+<text x="34" y="558" font-size="21" font-weight="500" fill="#425e6b" text-anchor="start">求和分发后除以 2</text>
+<rect x="283" y="175" width="106" height="51" rx="5" fill="#315b95" />
+<text x="336" y="209" font-size="25" font-weight="600" fill="#f4fbfa" text-anchor="middle">A</text>
+<path d="M336 236 V267 m-6 -7 l6 7 l6 -7" fill="none" stroke="#112f3f" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4" />
+<rect x="228" y="278" width="106" height="51" rx="5" fill="#315b95" />
+<text x="281" y="312" font-size="25" font-weight="600" fill="#f4fbfa" text-anchor="middle">A</text>
+<rect x="338" y="278" width="106" height="51" rx="5" fill="#0e786d" />
+<text x="391" y="312" font-size="25" font-weight="600" fill="#f4fbfa" text-anchor="middle">B</text>
+<path d="M336 339 V375 m-6 -7 l6 7 l6 -7" fill="none" stroke="#112f3f" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4" />
+<rect x="229" y="390" width="52" height="51" rx="5" fill="#dce7f7" />
+<text x="255" y="424" font-size="25" font-weight="700" fill="#315b95" text-anchor="middle">2</text>
+<rect x="283" y="390" width="52" height="51" rx="5" fill="#dce7f7" />
+<text x="309" y="424" font-size="25" font-weight="700" fill="#315b95" text-anchor="middle">4</text>
+<rect x="337" y="390" width="52" height="51" rx="5" fill="#d6efe8" />
+<text x="363" y="424" font-size="25" font-weight="700" fill="#0e786d" text-anchor="middle">6</text>
+<rect x="391" y="390" width="52" height="51" rx="5" fill="#d6efe8" />
+<text x="417" y="424" font-size="25" font-weight="700" fill="#0e786d" text-anchor="middle">8</text>
+<path d="M336 452 V487 m-6 -7 l6 7 l6 -7" fill="none" stroke="#112f3f" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4" />
+<rect x="283" y="504" width="52" height="51" rx="5" fill="#dce7f7" />
+<text x="309" y="538" font-size="25" font-weight="700" fill="#315b95" text-anchor="middle">3</text>
+<rect x="337" y="504" width="52" height="51" rx="5" fill="#dce7f7" />
+<text x="363" y="538" font-size="25" font-weight="700" fill="#315b95" text-anchor="middle">5</text>
+<rect x="549" y="175" width="106" height="51" rx="5" fill="#0e786d" />
+<text x="602" y="209" font-size="25" font-weight="600" fill="#f4fbfa" text-anchor="middle">B</text>
+<path d="M602 236 V267 m-6 -7 l6 7 l6 -7" fill="none" stroke="#112f3f" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4" />
+<rect x="494" y="278" width="106" height="51" rx="5" fill="#315b95" />
+<text x="547" y="312" font-size="25" font-weight="600" fill="#f4fbfa" text-anchor="middle">A</text>
+<rect x="604" y="278" width="106" height="51" rx="5" fill="#0e786d" />
+<text x="657" y="312" font-size="25" font-weight="600" fill="#f4fbfa" text-anchor="middle">B</text>
+<path d="M602 339 V375 m-6 -7 l6 7 l6 -7" fill="none" stroke="#112f3f" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4" />
+<rect x="495" y="390" width="52" height="51" rx="5" fill="#dce7f7" />
+<text x="521" y="424" font-size="25" font-weight="700" fill="#315b95" text-anchor="middle">4</text>
+<rect x="549" y="390" width="52" height="51" rx="5" fill="#dce7f7" />
+<text x="575" y="424" font-size="25" font-weight="700" fill="#315b95" text-anchor="middle">6</text>
+<rect x="603" y="390" width="52" height="51" rx="5" fill="#d6efe8" />
+<text x="629" y="424" font-size="25" font-weight="700" fill="#0e786d" text-anchor="middle">8</text>
+<rect x="657" y="390" width="52" height="51" rx="5" fill="#d6efe8" />
+<text x="683" y="424" font-size="25" font-weight="700" fill="#0e786d" text-anchor="middle">10</text>
+<path d="M602 452 V487 m-6 -7 l6 7 l6 -7" fill="none" stroke="#112f3f" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4" />
+<rect x="549" y="504" width="52" height="51" rx="5" fill="#d6efe8" />
+<text x="575" y="538" font-size="25" font-weight="700" fill="#0e786d" text-anchor="middle">7</text>
+<rect x="603" y="504" width="52" height="51" rx="5" fill="#d6efe8" />
+<text x="629" y="538" font-size="25" font-weight="700" fill="#0e786d" text-anchor="middle">9</text>
+<path d="M350 251H588" fill="none" stroke="#425e6b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M350 471H588" fill="none" stroke="#425e6b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M32 577H728" fill="none" stroke="#cedeDF" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" />
+<text x="34" y="612" font-size="22" font-weight="500" fill="#425e6b" text-anchor="start">A 为前两行，B 为后两行。两卡只更新各自负责的行。</text>
+</svg>

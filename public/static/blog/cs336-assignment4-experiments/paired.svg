@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 533" width="760" height="533" role="img" aria-labelledby="title desc">
+<title id="title">四个种子的成对差值</title><desc id="desc">过滤减原始，越往左表示过滤后损失越低。主实验四个点位于零线左边，338 的差值绝对值为 0.49943，远离另外三个点。</desc>
+<style>text { font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="533" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#102d3c" font-weight="700" text-anchor="start">四次都降低了损失，有一次降得特别多</text>
+<text x="35" y="94" font-size="22" fill="#496472" font-weight="500" text-anchor="start">1,500 步主实验   /   过滤损失减去原始损失   /   nats/token</text>
+<path d="M137 133L137 383" stroke="#c8d9dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<text x="137" y="415" font-size="21" fill="#496472" font-weight="500" text-anchor="middle">−0.5</text>
+<path d="M218.4 133L218.4 383" stroke="#c8d9dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<text x="218.4" y="415" font-size="21" fill="#496472" font-weight="500" text-anchor="middle">−0.4</text>
+<path d="M299.8 133L299.8 383" stroke="#c8d9dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<text x="299.8" y="415" font-size="21" fill="#496472" font-weight="500" text-anchor="middle">−0.3</text>
+<path d="M381.2 133L381.2 383" stroke="#c8d9dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<text x="381.2" y="415" font-size="21" fill="#496472" font-weight="500" text-anchor="middle">−0.2</text>
+<path d="M462.6 133L462.6 383" stroke="#c8d9dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<text x="462.6" y="415" font-size="21" fill="#496472" font-weight="500" text-anchor="middle">−0.1</text>
+<path d="M544 133L544 383" stroke="#102d3c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="544" y="415" font-size="21" fill="#496472" font-weight="500" text-anchor="middle">0</text>
+<text x="34" y="173" font-size="24" fill="#102d3c" font-weight="600" text-anchor="start">336</text>
+<path d="M519.635 165L544 165" stroke="#007365" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="519.635" cy="165" r="8" fill="#007365" stroke="none" stroke-width="1"/>
+<text x="724" y="173" font-size="24" fill="#007365" font-weight="650" text-anchor="end">−0.02993</text>
+<text x="34" y="234" font-size="24" fill="#102d3c" font-weight="600" text-anchor="start">337</text>
+<path d="M521.682 226L544 226" stroke="#007365" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="521.682" cy="226" r="8" fill="#007365" stroke="none" stroke-width="1"/>
+<text x="724" y="234" font-size="24" fill="#007365" font-weight="650" text-anchor="end">−0.02742</text>
+<text x="34" y="295" font-size="24" fill="#102d3c" font-weight="600" text-anchor="start">338</text>
+<path d="M137.461 287L544 287" stroke="#b54824" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="137.461" cy="287" r="8" fill="#b54824" stroke="none" stroke-width="1"/>
+<text x="724" y="295" font-size="24" fill="#b54824" font-weight="650" text-anchor="end">−0.49943</text>
+<text x="34" y="356" font-size="24" fill="#102d3c" font-weight="600" text-anchor="start">339</text>
+<path d="M532.289 348L544 348" stroke="#007365" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="532.289" cy="348" r="8" fill="#007365" stroke="none" stroke-width="1"/>
+<text x="724" y="356" font-size="24" fill="#007365" font-weight="650" text-anchor="end">−0.01439</text>
+<path d="M34 448L726 448" stroke="#c8d9dc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="35" y="501" font-size="24" fill="#496472" font-weight="500" text-anchor="start">均值</text>
+<text x="148" y="501" font-size="29" fill="#102d3c" font-weight="700" text-anchor="start">−0.14279</text>
+<text x="390" y="501" font-size="24" fill="#496472" font-weight="500" text-anchor="start">中位数</text>
+<text x="503" y="501" font-size="29" fill="#102d3c" font-weight="700" text-anchor="start">−0.02868</text>
+</svg>

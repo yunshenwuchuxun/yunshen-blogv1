@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+<title id="title">能放下模型，为什么跑不完一步训练？</title>
+<desc id="desc">本次 10b 档实际约 128.3 亿参数，四份 FP32 张量估算需 191.22 GiB，已经超过一张 B200 的 178.34 GiB。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="1200" height="630" fill="#0f2532"/>
+<defs>
+<pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+<rect width="16" height="16" fill="#894437"/><rect width="6" height="16" fill="#ffb486"/>
+</pattern></defs>
+<text x="64" y="76" font-size="30" fill="#94e2cf" font-weight="700" text-anchor="start" >CS336   /   SYSTEMS</text>
+<text x="1136" y="76" font-size="30" fill="#bcd4db" font-weight="500" text-anchor="end" >A2     ·     单卡实验</text>
+<text x="62" y="166" font-size="57" fill="#f3faf6" font-weight="700" text-anchor="start" >能放下模型，为什么跑不完一步训练？</text>
+<text x="65" y="229" font-size="32" fill="#bed4da" font-weight="500" text-anchor="start" >B200    /    12.83B 参数    /    每份 FP32 数据约 47.81 GiB</text>
+<rect x="66" y="345" width="264" height="102" rx="5" fill="#195c60" />
+<text x="198" y="408" font-size="34" fill="#f4fbfa" font-weight="600" text-anchor="middle" >模型权重</text>
+<rect x="333" y="345" width="264" height="102" rx="5" fill="#186569" />
+<text x="465" y="408" font-size="34" fill="#f4fbfa" font-weight="600" text-anchor="middle" >参数梯度</text>
+<rect x="600" y="345" width="264" height="102" rx="5" fill="#24566a" />
+<text x="732" y="408" font-size="34" fill="#f4fbfa" font-weight="600" text-anchor="middle" >一阶矩 m</text>
+<rect x="867" y="345" width="264" height="102" rx="5" fill="#28566c" />
+<text x="964.521" y="408" font-size="34" fill="#f4fbfa" font-weight="600" text-anchor="middle" >二阶矩 v</text>
+<rect x="1062.04" y="345" width="68.958" height="102" rx="0" fill="url(#hatch)" />
+<text x="1049.04" y="311" font-size="32" fill="#ffae79" font-weight="600" text-anchor="end" >单卡容量 178.34 GiB</text>
+<path d="M1062.04 287L1062.04 467" stroke="#ffae79" stroke-width="3" fill="none" stroke-linejoin="round" />
+<path d="M66 468L66 482" stroke="#7193a3" stroke-width="2" fill="none" stroke-linejoin="round" />
+<path d="M66 482L1131 482" stroke="#7193a3" stroke-width="2" fill="none" stroke-linejoin="round" />
+<path d="M1131 482L1131 468" stroke="#7193a3" stroke-width="2" fill="none" stroke-linejoin="round" />
+<text x="65" y="560" font-size="34" fill="#bfd3db" font-weight="500" text-anchor="start" >训练状态估算</text>
+<text x="315" y="562" font-size="44" fill="#f4fbfa" font-weight="700" text-anchor="start" >191.22 GiB</text>
+<text x="1134" y="560" font-size="38" fill="#ffae79" font-weight="700" text-anchor="end" >超出 12.88 GiB</text>
+</svg>

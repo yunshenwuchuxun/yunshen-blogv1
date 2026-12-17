@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 436" width="760" height="436" role="img" aria-labelledby="title desc">
+<title id="title">处理了 1.28 倍语料，多少位置被抽到了？</title><desc id="desc">在 CPU 上按原采样代码重放 24,000 次抽窗。种子 338 最终共有 665,697 个输入位置没有抽中，另外约 36.6% 的位置不止用过一次。</desc>
+<style>text { font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="436" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#102d3c" font-weight="700" text-anchor="start">处理了 307.2 万个 token，读完一遍了吗？</text>
+<text x="35" y="94" font-size="22" fill="#496472" font-weight="500" text-anchor="start">在 CPU 上重放采样   /   seed 338   /   240 万个输入位置</text>
+<rect x="35" y="140" width="189.388" height="109" rx="5" fill="#d9e4eb" stroke="none" stroke-width="1"/>
+<text x="130.694" y="179" font-size="23" fill="#102d3c" font-weight="550" text-anchor="middle">没抽到</text>
+<text x="130.694" y="224" font-size="30" fill="#102d3c" font-weight="650" text-anchor="middle">27.74%</text>
+<text x="130.694" y="286" font-size="23" fill="#102d3c" font-weight="600" text-anchor="middle">665,697</text>
+<rect x="226.388" y="140" width="244.118" height="109" rx="5" fill="#315b95" stroke="none" stroke-width="1"/>
+<text x="349.447" y="179" font-size="23" fill="white" font-weight="550" text-anchor="middle">抽到一次</text>
+<text x="349.447" y="224" font-size="30" fill="white" font-weight="650" text-anchor="middle">35.67%</text>
+<text x="349.447" y="286" font-size="23" fill="#102d3c" font-weight="600" text-anchor="middle">856,062</text>
+<rect x="472.506" y="140" width="250.494" height="109" rx="5" fill="#007365" stroke="none" stroke-width="1"/>
+<text x="598.753" y="179" font-size="23" fill="white" font-weight="550" text-anchor="middle">至少两次</text>
+<text x="598.753" y="224" font-size="30" fill="white" font-weight="650" text-anchor="middle">36.59%</text>
+<text x="598.753" y="286" font-size="23" fill="#102d3c" font-weight="600" text-anchor="middle">878,241</text>
+<path d="M226.3878875 310v10H724v-10" stroke="#007365" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="475.194" y="359" font-size="24" fill="#007365" font-weight="650" text-anchor="middle">覆盖 72.26% 的位置</text>
+<path d="M34 382L726 382" stroke="#c8d9dc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="35" y="413" font-size="21" fill="#496472" font-weight="500" text-anchor="start">只统计输入窗口的位置，重复出现的词也按位置分开计。</text>
+</svg>

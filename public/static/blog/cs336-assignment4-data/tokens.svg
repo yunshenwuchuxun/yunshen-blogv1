@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 463" width="760" height="463" role="img" aria-labelledby="title desc">
+<title id="title">每份来源各取 80 万个 token</title><desc id="desc">每份 WET 相同 token 预算下，原始与过滤版 EOS 数分别为 398 和 528，539 和 431，483 和 445。</desc>
+<style>text { font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="463" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#102d3c" font-weight="700" text-anchor="start">同样 80 万个 token，读完的篇数会变</text>
+<text x="35" y="94" font-size="22" fill="#496472" font-weight="500" text-anchor="start">每份文件分别截取前 80 万个 token，统计结束标记 EOS</text>
+<rect x="35" y="129" width="23" height="19" rx="3" fill="#315b95" stroke="none" stroke-width="1"/>
+<text x="69" y="146" font-size="23" fill="#315b95" font-weight="600" text-anchor="start">原始英语</text>
+<rect x="231" y="129" width="23" height="19" rx="3" fill="#007365" stroke="none" stroke-width="1"/>
+<text x="265" y="146" font-size="23" fill="#007365" font-weight="600" text-anchor="start">过滤后</text>
+<text x="723" y="146" font-size="21" fill="#496472" font-weight="500" text-anchor="end">单位为个</text>
+<text x="35" y="217" font-size="23" fill="#102d3c" font-weight="600" text-anchor="start">文件 1</text>
+<rect x="135" y="184" width="386.06" height="22" rx="3" fill="#315b95" stroke="none" stroke-width="1"/>
+<text x="535.06" y="203" font-size="22" fill="#315b95" font-weight="600" text-anchor="start">398</text>
+<text x="35" y="297" font-size="23" fill="#102d3c" font-weight="600" text-anchor="start">文件 2</text>
+<rect x="135" y="264" width="522.83" height="22" rx="3" fill="#315b95" stroke="none" stroke-width="1"/>
+<text x="671.83" y="283" font-size="22" fill="#315b95" font-weight="600" text-anchor="start">539</text>
+<text x="35" y="377" font-size="23" fill="#102d3c" font-weight="600" text-anchor="start">文件 3</text>
+<rect x="135" y="344" width="468.51" height="22" rx="3" fill="#315b95" stroke="none" stroke-width="1"/>
+<text x="617.51" y="363" font-size="22" fill="#315b95" font-weight="600" text-anchor="start">483</text>
+<rect x="135" y="213" width="512.16" height="22" rx="3" fill="#007365" stroke="none" stroke-width="1"/>
+<text x="661.16" y="232" font-size="22" fill="#007365" font-weight="600" text-anchor="start">528</text>
+<rect x="135" y="293" width="418.07" height="22" rx="3" fill="#007365" stroke="none" stroke-width="1"/>
+<text x="567.07" y="312" font-size="22" fill="#007365" font-weight="600" text-anchor="start">431</text>
+<rect x="135" y="373" width="431.65" height="22" rx="3" fill="#007365" stroke="none" stroke-width="1"/>
+<text x="580.65" y="392" font-size="22" fill="#007365" font-weight="600" text-anchor="start">445</text>
+<path d="M35 418L724 418" stroke="#c8d9dc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="35" y="448" font-size="21" fill="#496472" font-weight="500" text-anchor="start">六段的末尾均为截断的文档，最后一段文字没有 EOS。</text>
+</svg>

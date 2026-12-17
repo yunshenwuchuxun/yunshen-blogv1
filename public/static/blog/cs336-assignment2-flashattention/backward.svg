@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="527" viewBox="0 0 760 527" role="img" aria-labelledby="title desc">
+<title id="title">分块反向中的两条累加方向</title>
+<desc id="desc">固定一组 query 横扫所有 key 计算 dQ，固定一组 key 纵扫所有 query 计算 dK 和 dV。橙色块在两次扫描时都会访问。</desc>
+<style>text {font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-variant-numeric:tabular-nums;}</style>
+<rect width="760" height="527" fill="#f7faf9"/>
+<text x="34" y="53" fill="#112f3f" font-size="31" font-weight="700" text-anchor="start">一次按行累加，一次按列累加</text>
+<text x="35" y="94" fill="#465e6d" font-size="22" font-weight="500" text-anchor="start">每个格子表示一块分数，橙色块在两次扫描中都会用到</text>
+<text x="192" y="151" fill="#315b95" font-size="25" font-weight="600" text-anchor="middle">固定 query 块</text>
+<rect x="59" y="179" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="127" y="179" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="195" y="179" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="263" y="179" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="59" y="230" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="127" y="230" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="195" y="230" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="263" y="230" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="59" y="281" width="63" height="46" fill="#9fbad8" rx="4" />
+<rect x="127" y="281" width="63" height="46" fill="#ffae79" rx="4" />
+<rect x="195" y="281" width="63" height="46" fill="#9fbad8" rx="4" />
+<rect x="263" y="281" width="63" height="46" fill="#9fbad8" rx="4" />
+<rect x="59" y="332" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="127" y="332" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="195" y="332" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="263" y="332" width="63" height="46" fill="#dfe7ea" rx="4" />
+<path d="M49 304 L333 304 M321 295.96 L333 304 L321 312.04" fill="none" stroke="#112f3f" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="192" y="437" fill="#465e6d" font-size="23" font-weight="600" text-anchor="middle">遍历所有 key</text>
+<rect x="52" y="458" width="280" height="49" fill="#315b95" rx="8" />
+<text x="192" y="491" fill="#fff" font-size="24" font-weight="600" text-anchor="middle">写回一块 dQ</text>
+<text x="565" y="151" fill="#007365" font-size="25" font-weight="600" text-anchor="middle">固定 key 块</text>
+<rect x="432" y="179" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="500" y="179" width="63" height="46" fill="#87c9b8" rx="4" />
+<rect x="568" y="179" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="636" y="179" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="432" y="230" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="500" y="230" width="63" height="46" fill="#87c9b8" rx="4" />
+<rect x="568" y="230" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="636" y="230" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="432" y="281" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="500" y="281" width="63" height="46" fill="#ffae79" rx="4" />
+<rect x="568" y="281" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="636" y="281" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="432" y="332" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="500" y="332" width="63" height="46" fill="#87c9b8" rx="4" />
+<rect x="568" y="332" width="63" height="46" fill="#dfe7ea" rx="4" />
+<rect x="636" y="332" width="63" height="46" fill="#dfe7ea" rx="4" />
+<path d="M532 172 L532 392 M540.04 380 L532 392 L523.96 380" fill="none" stroke="#112f3f" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="565" y="437" fill="#465e6d" font-size="23" font-weight="600" text-anchor="middle">遍历所有 query</text>
+<rect x="425" y="458" width="280" height="49" fill="#007365" rx="8" />
+<text x="565" y="491" fill="#fff" font-size="24" font-weight="600" text-anchor="middle">写回一块 dK 和 dV</text>
+</svg>

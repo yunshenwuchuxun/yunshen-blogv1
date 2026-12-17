@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 538" width="760" height="538" role="img" aria-labelledby="title desc">
+<title id="title">反向传播时，从哪里拿到中间结果？</title>
+<desc id="desc">简化后的单个 Transformer 块。普通前向保留反向需要的中间结果。按层重计算时保留块输入，反向时用它重新计算需要的结果。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="538" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#112f3f" font-weight="700" text-anchor="start" >同一个 Transformer 块，两种保存方式</text>
+<text x="35" y="94" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >每组一层，简图省略归一化和残差连接</text>
+<rect x="37" y="126" width="132" height="57" rx="8" fill="#deebf3" />
+<text x="103" y="163" font-size="23" fill="#112f3f" font-weight="600" text-anchor="middle" >输入 x</text>
+<rect x="224" y="126" width="146" height="57" rx="8" fill="#deebf3" />
+<text x="297" y="163" font-size="23" fill="#112f3f" font-weight="600" text-anchor="middle" >注意力</text>
+<rect x="427" y="126" width="139" height="57" rx="8" fill="#deebf3" />
+<text x="496.5" y="163" font-size="23" fill="#112f3f" font-weight="600" text-anchor="middle" >SwiGLU</text>
+<rect x="621" y="126" width="103" height="57" rx="8" fill="#deebf3" />
+<text x="672.5" y="163" font-size="23" fill="#112f3f" font-weight="600" text-anchor="middle" >输出</text>
+<path d="M174 154L217 154" stroke="#315b95" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+<path d="M208 148L217 154L208 160" stroke="#315b95" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+<path d="M376 154L421 154" stroke="#315b95" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+<path d="M412 148L421 154L412 160" stroke="#315b95" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+<path d="M572 154L615 154" stroke="#315b95" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+<path d="M606 148L615 154L606 160" stroke="#315b95" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+<path d="M34 213L725 213" stroke="#d5e2e4" stroke-width="2" fill="none" stroke-linejoin="round" />
+<text x="204" y="241" font-size="21" fill="#465e6d" font-weight="600" text-anchor="start" >反向传播</text>
+<text x="35" y="261" font-size="25" fill="#315b95" font-weight="700" text-anchor="start" >常规训练</text>
+<text x="35" y="300" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >前向时</text>
+<text x="35" y="334" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >保存中间量</text>
+<rect x="204" y="254" width="262" height="65" rx="8" fill="#e1ebf6" />
+<text x="335" y="295" font-size="24" fill="#315b95" font-weight="600" text-anchor="middle" >取出保存的中间量</text>
+<rect x="526" y="254" width="197" height="65" rx="8" fill="#e1ebf6" />
+<text x="624.5" y="295" font-size="24" fill="#315b95" font-weight="600" text-anchor="middle" >计算梯度</text>
+<path d="M474 287L518 287" stroke="#315b95" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+<path d="M509 281L518 287L509 293" stroke="#315b95" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+<path d="M34 367L725 367" stroke="#d5e2e4" stroke-width="2" fill="none" stroke-linejoin="round" />
+<text x="204" y="398" font-size="21" fill="#465e6d" font-weight="600" text-anchor="start" >反向传播</text>
+<text x="35" y="411" font-size="25" fill="#007365" font-weight="700" text-anchor="start" >按层重算</text>
+<text x="35" y="451" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >前向时</text>
+<text x="35" y="485" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >保留块输入</text>
+<rect x="204" y="411" width="119" height="65" rx="8" fill="#d8efe8" />
+<text x="263.5" y="453" font-size="23" fill="#007365" font-weight="600" text-anchor="middle" >取出 x</text>
+<rect x="369" y="411" width="189" height="65" rx="8" fill="#fbe1d3" />
+<text x="463.5" y="453" font-size="23" fill="#b54824" font-weight="600" text-anchor="middle" >重算所需部分</text>
+<rect x="605" y="411" width="118" height="65" rx="8" fill="#d8efe8" />
+<text x="664" y="453" font-size="23" fill="#007365" font-weight="600" text-anchor="middle" >算梯度</text>
+<path d="M330 443L361 443" stroke="#007365" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+<path d="M352 437L361 443L352 449" stroke="#007365" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+<path d="M565 443L598 443" stroke="#007365" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+<path d="M589 437L598 443L589 449" stroke="#007365" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+</svg>

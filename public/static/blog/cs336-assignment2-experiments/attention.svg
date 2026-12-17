@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-labelledby="title desc">
+<title id="title">注意力前向里，哪一步耗时最长？</title>
+<desc id="desc">单独标记的 T4 推理前向，横条为 12 层累计核函数耗时。矩阵乘核函数用蓝色标出，其余用浅蓝色，softmax 用橙色。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="480" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#112f3f" font-weight="700" text-anchor="start" >只看注意力，最久的一步是 softmax</text>
+<text x="35" y="94" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >T4   /   small   /   仅前向   /   12 层核函数累计耗时</text>
+<rect x="35" y="127" width="22" height="18" rx="3" fill="#315b95" />
+<text x="67" y="144" font-size="22" fill="#112f3f" font-weight="500" text-anchor="start" >矩阵乘</text>
+<rect x="210" y="127" width="22" height="18" rx="3" fill="#9abacf" />
+<text x="242" y="144" font-size="22" fill="#112f3f" font-weight="500" text-anchor="start" >其他操作</text>
+<rect x="409" y="127" width="22" height="18" rx="3" fill="#b54824" />
+<text x="441" y="144" font-size="22" fill="#112f3f" font-weight="500" text-anchor="start" >softmax</text>
+<text x="725" y="144" font-size="22" fill="#465e6d" font-weight="500" text-anchor="end" >单位 ms</text>
+<text x="34" y="204" font-size="24" fill="#112f3f" font-weight="600" text-anchor="start" >QKᵀ 与缩放</text>
+<rect x="188" y="180" width="213.848" height="32" rx="3" fill="#9abacf" />
+<rect x="188" y="180" width="103.574" height="32" rx="2" fill="#315b95" />
+<text x="239.787" y="204" font-size="21" fill="#fff" font-weight="600" text-anchor="middle" >9.608</text>
+<text x="722" y="204" font-size="25" fill="#112f3f" font-weight="650" text-anchor="end" >19.837</text>
+<text x="34" y="266" font-size="24" fill="#112f3f" font-weight="600" text-anchor="start" >因果掩码</text>
+<rect x="188" y="242" width="122.417" height="32" rx="3" fill="#9abacf" />
+<text x="722" y="266" font-size="25" fill="#112f3f" font-weight="650" text-anchor="end" >11.356</text>
+<text x="34" y="328" font-size="24" fill="#112f3f" font-weight="600" text-anchor="start" >softmax</text>
+<rect x="188" y="304" width="427.553" height="32" rx="3" fill="#b54824" />
+<text x="722" y="328" font-size="25" fill="#b54824" font-weight="650" text-anchor="end" >39.662</text>
+<text x="34" y="390" font-size="24" fill="#112f3f" font-weight="600" text-anchor="start" >PV 阶段</text>
+<rect x="188" y="366" width="129.715" height="32" rx="3" fill="#9abacf" />
+<rect x="188" y="366" width="122.102" height="32" rx="2" fill="#315b95" />
+<text x="249.051" y="390" font-size="21" fill="#fff" font-weight="600" text-anchor="middle" >11.327</text>
+<text x="722" y="390" font-size="25" fill="#112f3f" font-weight="650" text-anchor="end" >12.033</text>
+<path d="M35 423L724 423" stroke="#d5e2e4" stroke-width="2" fill="none" stroke-linejoin="round" />
+<text x="35" y="458" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >两处蓝色合计 20.935 ms，softmax 用时是它的 1.89 倍。</text>
+</svg>

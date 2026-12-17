@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="476" viewBox="0 0 760 476" role="img" aria-labelledby="title desc">
+<title id="title">同步缩短了 133 ms，整步只省了 26 ms</title>
+<desc id="desc">每条色带按实际的四段计时绘制。引入异步通信后，显式同步一段变短，包含设备同步的反向一段变长。</desc>
+<style>text {font-family:'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums;}</style>
+<rect width="760" height="476" fill="#f7faf9"/>
+<text x="32" y="51" font-size="31" font-weight="700" fill="#112f3f" text-anchor="start">同步少了 133 ms，整步只省了 26 ms</text>
+<text x="33" y="93" font-size="22" font-weight="500" fill="#425e6b" text-anchor="start">双 T4   /   small   /   rank 0   /   5 步均值（ms）</text>
+<rect x="34" y="131" width="20" height="17" rx="3" fill="#315b95" />
+<text x="63" y="148" font-size="23" font-weight="600" fill="#112f3f" text-anchor="start">前向</text>
+<rect x="172" y="131" width="20" height="17" rx="3" fill="#0e786d" />
+<text x="201" y="148" font-size="23" font-weight="600" fill="#112f3f" text-anchor="start">反向及同步</text>
+<rect x="379" y="131" width="20" height="17" rx="3" fill="#dd8a51" />
+<text x="408" y="148" font-size="23" font-weight="600" fill="#112f3f" text-anchor="start">显式同步</text>
+<rect x="566" y="131" width="20" height="17" rx="3" fill="#765589" />
+<text x="595" y="148" font-size="23" font-weight="600" fill="#112f3f" text-anchor="start">更新</text>
+<text x="34" y="215" font-size="22" font-weight="650" fill="#112f3f" text-anchor="start">逐个同步</text>
+<rect x="145" y="182" width="45.305" height="50" rx="2" fill="#315b95" />
+<rect x="191.505" y="182" width="63.0383" height="50" rx="2" fill="#0e786d" />
+<text x="223.624" y="215" font-size="21" font-weight="650" fill="#f4fbfa" text-anchor="middle">32.28</text>
+<rect x="255.743" y="182" width="272.256" height="50" rx="2" fill="#dd8a51" />
+<text x="392.471" y="215" font-size="21" font-weight="650" fill="#112f3f" text-anchor="middle">137.42</text>
+<rect x="529.2" y="182" width="81.3406" height="50" rx="2" fill="#765589" />
+<text x="725" y="216" font-size="25" font-weight="700" fill="#112f3f" text-anchor="end">234.54</text>
+<text x="34" y="325" font-size="22" font-weight="650" fill="#112f3f" text-anchor="start">重叠通信</text>
+<rect x="145" y="292" width="45.715" height="50" rx="2" fill="#315b95" />
+<rect x="191.915" y="292" width="275.829" height="50" rx="2" fill="#0e786d" />
+<text x="330.429" y="325" font-size="21" font-weight="650" fill="#f4fbfa" text-anchor="middle">139.21</text>
+<rect x="468.944" y="292" width="7.99917" height="50" rx="2" fill="#dd8a51" />
+<text x="473.544" y="375" font-size="23" font-weight="700" fill="#ac481e" text-anchor="middle">4.62</text>
+<path d="M473.5435143660035 343v9" fill="none" stroke="#ac481e" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" />
+<rect x="478.143" y="292" width="81.2545" height="50" rx="2" fill="#765589" />
+<text x="725" y="326" font-size="25" font-weight="700" fill="#112f3f" text-anchor="end">208.84</text>
+<path d="M32 400H728" fill="none" stroke="#cedeDF" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" />
+<text x="34" y="446" font-size="22" font-weight="500" fill="#425e6b" text-anchor="start">绿色含反向结束时的设备同步，橙色只计随后单独计时的操作。</text>
+</svg>

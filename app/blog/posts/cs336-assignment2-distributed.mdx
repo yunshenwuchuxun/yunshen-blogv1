@@ -1,0 +1,184 @@
+---
+title: 'CS336 作业 2 分布式训练实战：从 DDP 到 FSDP，两张卡怎么分工？'
+publishedAt: '2026-12-17'
+summary: '把作业 1 的 Transformer 搬到两张 T4 上，手写梯度同步、优化器分片和逐层 FSDP。为什么同步少了 133 ms，整步只快了 26 ms？为什么权重切了一半，初始化显存却没变？最后用同一台主机上的 2、4、6 张 L4 复测通信开销。'
+draft: false
+image: '/static/blog/cs336-assignment2-distributed/cover.svg'
+tags: [DL, GPU, LLM, PyTorch, Training, Tech Blog]
+---
+
+[单卡实验](/blog/cs336-assignment2-experiments)里有一笔没算完的账。那档叫 `10b` 的模型，权重、梯度和 AdamW 的两份状态加起来就要 191.22 GiB，一张 B200 放不下。假如再给我一张卡，每张只需要放 95.61 GiB 了吗？
+
+要看我把什么分给了第二张卡。如果只把一个 batch 的样本分成两半，两个进程还是各自保留一套完整的模型和优化器，**每张卡依然要装下 191.22 GiB**。这时就算用上[上一篇的 FlashAttention](/blog/cs336-assignment2-flashattention)，把注意力的大块临时显存省下来，也解决不了这笔开销。
+
+封面把每份数据画成两个小格。同样用两张卡，第一行每卡留了八格，最后一行只留四格。这是按参数量均分的纸面估算。真正写完分片代码后，我发现，连「留了几格」都得分两种方式数。
+
+## 先让两张卡算出和单卡一样的梯度
+
+[第七讲](/blog/cs336-distributed-training)里讲了几种并行方式。这次我只沿着数据并行这一条线，把作业 1 的 Transformer 和 AdamW 接起来。为了看清每一步的代价，我在两张 T4 上用 NCCL 通信，跑了五种实现。
+
+模型用 `small` 档，12 层、宽度 768、约 1.29 亿参数，全部用 FP32。每张卡跑一个进程，编号分别是 `rank 0` 和 `rank 1`。两个进程先从 0 号卡同步初始权重，再各自拿一条不同的、长度为 128 的随机序列。合起来，每步一共处理 256 个 token。
+
+假设只看四个参数，前两行是两张卡各自算出的梯度。
+
+```text
+GPU 0     [2,  4,  6,  8]
+GPU 1     [4,  6,  8, 10]
+求和      [6, 10, 14, 18]
+平均      [3,  5,  7,  9]
+```
+
+我让两张卡都调用 [`dist.all_reduce(grad)`](https://docs.pytorch.org/docs/2.11/distributed.html#torch.distributed.all_reduce)。默认的求和操作会把第三行写回两边的梯度张量，再各自除以 2，就得到了第四行。两边拿着相同的梯度和相同的 AdamW 状态，各自更新一次，权重就能保持一致。
+
+这里直接取平均有个前提。两张卡都在对各自的 128 个有效位置求平均损失。假如一边有很多 padding，只有 32 个位置参与损失，另一边仍有 128 个，那两份局部平均梯度的权重就应该是 1/5 和 4/5。
+
+## 梯度一算好，就能发出去吗？
+
+最容易写的版本，是等 `loss.backward()` 返回，再挨个同步参数的梯度。问题在于，反向从输出端往输入端走，最后一层的权重梯度早就准备好了，却得等第一层也算完，才开始通信。
+
+于是我在封装 DDP（Distributed Data Parallel）时，给每个需要梯度的参数挂了一个[梯度累积后的钩子](https://docs.pytorch.org/docs/2.11/generated/torch.Tensor.register_post_accumulate_grad_hook.html)。把类里的逻辑摊开，关键就是下面几行。
+
+```python
+import torch.distributed as dist
+
+pending = []
+
+def launch(p):
+    work = dist.all_reduce(
+        p.grad, async_op=True
+    )
+    pending.append((p, work))
+
+# 初始化时注册一次
+for p in model.parameters():
+    if p.requires_grad:
+        p.register_post_accumulate_grad_hook(launch)
+```
+
+当某个参数的 `.grad` 写好，钩子就提交一次异步求和，反向可以接着往前算。等到 AdamW 要读梯度时，再让后续计算等相应的通信完成。
+
+```python
+# 每步已清过梯度并完成前向
+loss.backward()
+size = dist.get_world_size()
+for p, work in pending:
+    work.wait()
+    p.grad.div_(size)
+pending.clear()
+optimizer.step()
+```
+
+这个写法用于每步只反向一次、两边走相同计算路径的模型。两个进程必须按相同顺序参加对应的集合通信。要是某个分支只在一张卡上用到了某层，另一张卡没触发钩子，就可能等不到配对的调用。
+
+<div className="max-sm:-mx-4">
+
+![双 T4 上，逐个同步的反向和显式同步分别花了 32.28 和 137.42 毫秒。改成重叠通信后，两段分别是 139.21 和 4.62 毫秒。](/static/blog/cs336-assignment2-distributed/ddp-timing.svg)
+
+</div>
+
+第一次看日志，最抢眼的是橙色这段，从 137.42 ms 缩到了 4.62 ms。可整步从 234.54 ms 缩到 208.84 ms，**只省了 25.70 ms**。另外一百多毫秒去哪了？
+
+答案藏在计时脚本里。它在 `loss.backward()` 之后立刻调用了 `torch.cuda.synchronize()`，等设备上的工作结束才停表。这一等，把反向期间发起的通信也计进了绿色那段。后面的橙色只剩下单独计时的 `wait()`、除法和同步等操作。
+
+把绿、橙两段加起来就清楚了。原先是 169.70 ms，现在是 143.83 ms。两段合计省下的时间和整步的变化几乎一样。仅凭那条很短的橙色带，还看不出通信和计算到底重叠了多少。
+
+### 把所有梯度拼起来，只发一次呢？
+
+我还试了把所有梯度拼成一个长向量，做一次 All-reduce，再把平均结果拷回原处。调用次数少了，步时却从 234.54 ms 增到 238.87 ms，峰值显存也从 1.97 GiB 涨到 2.45 GiB。
+
+这里有个可以精确到字节的小验证。这个模型有 128,625,408 个参数，一整份 FP32 梯度占 **514,501,632 字节**。把两次记录的峰值相减，恰好就是这个数。为了省掉一连串通信调用，我额外分配了一整份梯度大小的拼接缓冲区。
+
+## 只让一张卡负责更新某个参数
+
+到这里，两张卡上的权重、梯度和 AdamW 状态仍然一模一样。既然两边在做同样的更新，能不能让每个参数只更新一次？
+
+我先保留重叠通信的 DDP，把 AdamW 拆成两份。代码按参数张量逐个分配，谁目前负责的元素总数更少，就把下一个张量交给谁。每张卡只给自己负责的参数维护一阶矩和二阶矩。
+
+```python
+# 两个进程按相同顺序遍历参数
+loads = [0, 0]
+owners = {}
+for p in model.parameters():
+    rank = loads.index(min(loads))
+    owners[p] = rank
+    loads[rank] += p.numel()
+```
+
+现在 0 号卡更新完自己那批参数，1 号卡上的对应权重还是旧的。所以每步还要按相同顺序遍历参数，由负责更新的那张卡把新值广播出去。
+
+这一改，峰值降到 1.52 GiB。代价在计时表里也找得到。原先更新阶段只用 41.43 ms，加入逐参数广播后，整个更新阶段用了 116.22 ms。每张卡只做了一部分 AdamW 计算，但还得把两边的权重重新对齐。
+
+## FSDP 只在用到这一层时拼出权重
+
+再往前走一步。既然一层的参数只在算到它时才用得上，能不能连权重和梯度也各存一半？
+
+我写的 FSDP（Fully Sharded Data Parallel）把 `Linear` 和 `Embedding` 的权重沿第 0 维按行切开。RMSNorm 这类小参数仍然保留完整副本。拿权重有四行的线性层举例，每行只挑一个数看梯度。
+
+<div className="max-sm:-mx-4">
+
+![两卡各持线性层的半份权重，通过 All-gather 在计算时拼回整层。两份局部梯度按行求和分发并除以二，0 号卡得到 3、5，1 号卡得到 7、9。](/static/blog/cs336-assignment2-distributed/fsdp-flow.svg)
+
+</div>
+
+前向时，两张卡用 All-gather 各自拼出完整权重，处理自己的样本。为了以后算反向，这层只保存输入和本地权重分片。反向要用完整权重计算输入梯度，就再收集一次。
+
+接下来是图中最下面的两行。两张卡都算出了自己样本对整层权重的梯度。Reduce-scatter 把对应行相加，再把前两行分给 0 号卡，后两行分给 1 号卡。各自除以 2 后，分别拿到 `[3, 5]` 和 `[7, 9]`。拼在一起，正好是开头 DDP 的答案。
+
+这次更新完不用再逐个广播。下次前向需要这层时，两边会各自拿出刚更新的那一半。
+
+### 权重切了一半，初始化显存怎么没变？
+
+双 T4 的日志里，普通 DDP 和 FSDP 初始化后，0 号卡的活跃分配量居然都是 **492.45 MiB**。回头看分片代码，问题出在一个看似很保险的 `.contiguous()` 上。
+
+```python
+import torch
+
+w = torch.zeros(4, 4)
+rows = w.chunk(2, dim=0)
+part = rows[0].contiguous()
+
+def storage_bytes(x):
+    storage = x.untyped_storage()
+    return storage.nbytes()
+
+print(part.numel() * 4)  # FP32
+print(storage_bytes(part))
+print(storage_bytes(part.clone()))
+# 依次输出 32、64、32 字节
+```
+
+沿行切出的前两行本来就连续，[`.contiguous()` 会直接返回原来的视图](https://docs.pytorch.org/docs/2.11/tensor_view.html)。它只露出 8 个数，背后仍然引用着装下全部 16 个数的存储。即使原变量离开作用域，只要视图还活着，整块存储就不能释放。
+
+我在 CPU 上模拟两卡中的 0 号进程，跳过实际通信，只检查同一个 `small` 模型包装前后的参数。按张量元素数算，权重从 490.67 MiB 降到 245.37 MiB。按存储地址去重再求和，前后都是 490.67 MiB。
+
+理论上每卡只需存半份权重，代码却还在为整份付钱。这次只在 CPU 上核对了存储共享，没有逐项拆解 CUDA 分配，也没测过换成 `clone()` 后的 GPU 峰值。
+
+## 五种实现放在一起，怎么选？
+
+<div className="max-sm:-mx-4">
+
+![双 T4 上五组实测，重叠通信 DDP 的 208.84 毫秒步时最低，FSDP 的 1.31 GiB 峰值最低。](/static/blog/cs336-assignment2-distributed/t4-results.svg)
+
+</div>
+
+五组都预热 2 步、测 5 步，图里只记录 0 号进程。用这个小模型跑短序列，显存充足时我会选重叠通信。换成 FSDP 后，光是前向就从 23.58 ms 增到 101.18 ms。这一版在前向里逐层收集权重，额外工作都要算进这笔时间里。
+
+如果任务首先卡在显存上，结论就不同了。FSDP 把峰值从 1.97 GiB 压到了 1.31 GiB。即使前面那份权重存储仍然留着，分片后的梯度和 AdamW 状态也能省下一块空间。
+
+## 把卡数从两张加到六张
+
+最后我把模型拿掉，单独测一次 All-reduce。为了少一个变量，我在同一台配有 6 张 L4 的主机上依次启用 2、4、6 张卡。每次每张卡各拿一个同样大小的 FP32 张量，预热 3 次、测 8 次。每次取所有进程中最慢的那个时间，再求平均。
+
+<div className="max-sm:-mx-4">
+
+![在同一台六卡 L4 主机上测四档 All-reduce。每卡 1 GiB 时，2、4、6 卡平均耗时依次为 151.89、336.18 和 360.94 毫秒。](/static/blog/cs336-assignment2-distributed/l4-allreduce.svg)
+
+</div>
+
+读最后一行时，最容易把 1 GiB 想成全机的总量。其实两卡要合并两份 1 GiB 的数据，六卡要合并六份，每张卡最终都要拿到完整的 1 GiB 结果。加入的卡更多了，每卡的输入并没有变小。
+
+这台机器没能查到具体的互连拓扑，不能单凭这组数就把差距归到某条链路上。它也回答不了六张卡训练同一模型能快多少，毕竟这里连一次矩阵乘都没做。
+
+再回到开头那张 B200。若真要让那档 `10b` 跑起来，我会先试只分 AdamW 状态。理想均分后，权重和梯度仍是两份，两个矩各留半份，合起来相当于三份 FP32 参数。每卡约 143.42 GiB，能给激活和临时张量留出约 35 GiB。然后再看真实峰值，决定要不要承担逐层收集权重的开销。这是从小模型实验推出来的下一步，还得在大模型上验证。
+
+两组测量分别整理成了 <a href="/static/blog/cs336-assignment2-distributed/t4-steps.csv" download="cs336-a2-t4-steps.csv">双 T4 分阶段计时</a> 和 <a href="/static/blog/cs336-assignment2-distributed/l4-allreduce.csv" download="cs336-a2-l4-allreduce.csv">L4 通信逐次记录</a>。想复算那 25.70 ms，可以在第一份表里找到 `naive` 和 `overlap` 两行，先比较 `total_ms`，再看看反向和显式同步各自变了多少。

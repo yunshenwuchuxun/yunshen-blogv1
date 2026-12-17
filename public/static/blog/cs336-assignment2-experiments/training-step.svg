@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-labelledby="title desc">
+<title id="title">训练一步的时间都花在哪儿？</title>
+<desc id="desc">T4 上 small 模型的一步用时 723.70 毫秒，反向占 64.7%。条长为同步后的阶段用时，表中另列 GPU kernel 累计时间。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="430" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#112f3f" font-weight="700" text-anchor="start" >训练一步，近三分之二的时间花在反向</text>
+<text x="35" y="94" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >T4   /   small   /   FP32   /   batch 2   /   序列长 1,024</text>
+<rect x="35" y="126" width="201.258" height="61" rx="4" fill="#315b95" />
+<text x="136.629" y="165" font-size="23" fill="#fff" font-weight="600" text-anchor="middle" >前向  29.5%</text>
+<rect x="238.258" y="126" width="444.098" height="61" rx="4" fill="#127f74" />
+<text x="461.307" y="165" font-size="23" fill="#fff" font-weight="600" text-anchor="middle" >反向传播  64.7%</text>
+<rect x="684.356" y="126" width="38.644" height="61" rx="4" fill="#ed965e" />
+<text x="34" y="242" font-size="22" fill="#465e6d" font-weight="600" text-anchor="start" >测量范围</text>
+<text x="34" y="299" font-size="24" fill="#112f3f" font-weight="500" text-anchor="start" >阶段耗时</text>
+<text x="34" y="347" font-size="24" fill="#112f3f" font-weight="500" text-anchor="start" >核函数累计</text>
+<rect x="235" y="225" width="16" height="16" rx="3" fill="#315b95" />
+<text x="306" y="242" font-size="22" fill="#465e6d" font-weight="600" text-anchor="end" >前向</text>
+<text x="306" y="299" font-size="24" fill="#112f3f" font-weight="500" text-anchor="end" >213.19</text>
+<text x="306" y="347" font-size="24" fill="#112f3f" font-weight="500" text-anchor="end" >201.93</text>
+<rect x="374" y="225" width="16" height="16" rx="3" fill="#127f74" />
+<text x="445" y="242" font-size="22" fill="#465e6d" font-weight="600" text-anchor="end" >反向</text>
+<text x="445" y="299" font-size="24" fill="#112f3f" font-weight="500" text-anchor="end" >467.89</text>
+<text x="445" y="347" font-size="24" fill="#112f3f" font-weight="500" text-anchor="end" >453.50</text>
+<rect x="514" y="225" width="16" height="16" rx="3" fill="#ed965e" />
+<text x="585" y="242" font-size="22" fill="#465e6d" font-weight="600" text-anchor="end" >更新</text>
+<text x="585" y="299" font-size="24" fill="#112f3f" font-weight="500" text-anchor="end" >42.63</text>
+<text x="585" y="347" font-size="24" fill="#112f3f" font-weight="500" text-anchor="end" >40.64</text>
+<text x="724" y="242" font-size="22" fill="#465e6d" font-weight="600" text-anchor="end" >全步</text>
+<text x="724" y="299" font-size="24" fill="#112f3f" font-weight="650" text-anchor="end" >723.70</text>
+<text x="724" y="347" font-size="24" fill="#112f3f" font-weight="650" text-anchor="end" >696.07</text>
+<path d="M34 257L726 257" stroke="#d5e2e4" stroke-width="2" fill="none" stroke-linejoin="round" />
+<path d="M34 367L726 367" stroke="#d5e2e4" stroke-width="2" fill="none" stroke-linejoin="round" />
+<text x="34" y="407" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >单位为 ms，色条按阶段耗时绘制。</text>
+</svg>

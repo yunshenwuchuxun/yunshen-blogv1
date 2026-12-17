@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 512" width="760" height="512" role="img" aria-labelledby="title desc">
+<title id="title">Dr. GRPO 每次都赢了吗？</title>
+<desc id="desc">四对同种子实验。每个数字表示固定验证集的 128 题中答对的题数。Dr. GRPO 与 GRPO 的差值依次为 6、负 4、2 和 10。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="512" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#112f3f" font-weight="700" text-anchor="start" >四次比较里，有一次方向相反</text>
+<text x="35" y="94" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >固定 128 道验证题   /   4 × 4   /   第 200 步</text>
+<text x="35" y="151" font-size="22" fill="#465e6d" font-weight="600" text-anchor="start" >种子</text>
+<circle cx="176" cy="143" r="9" fill="#315b95" stroke="none" stroke-width="0"/>
+<text x="198" y="151" font-size="22" fill="#315b95" font-weight="600" text-anchor="start" >GRPO</text>
+<rect x="330" y="134" width="18" height="18" rx="2" fill="#007365" />
+<text x="361" y="151" font-size="22" fill="#007365" font-weight="600" text-anchor="start" >Dr. GRPO</text>
+<text x="723" y="151" font-size="22" fill="#465e6d" font-weight="600" text-anchor="end" >后者 − 前者</text>
+<path d="M154 178L154 414" stroke="#d5e2e4" stroke-width="1.5" fill="none" stroke-linejoin="round" />
+<text x="154" y="444" font-size="21" fill="#465e6d" font-weight="500" text-anchor="middle" >40</text>
+<path d="M261.2 178L261.2 414" stroke="#d5e2e4" stroke-width="1.5" fill="none" stroke-linejoin="round" />
+<text x="261.2" y="444" font-size="21" fill="#465e6d" font-weight="500" text-anchor="middle" >44</text>
+<path d="M368.4 178L368.4 414" stroke="#d5e2e4" stroke-width="1.5" fill="none" stroke-linejoin="round" />
+<text x="368.4" y="444" font-size="21" fill="#465e6d" font-weight="500" text-anchor="middle" >48</text>
+<path d="M475.6 178L475.6 414" stroke="#d5e2e4" stroke-width="1.5" fill="none" stroke-linejoin="round" />
+<text x="475.6" y="444" font-size="21" fill="#465e6d" font-weight="500" text-anchor="middle" >52</text>
+<path d="M582.8 178L582.8 414" stroke="#d5e2e4" stroke-width="1.5" fill="none" stroke-linejoin="round" />
+<text x="582.8" y="444" font-size="21" fill="#465e6d" font-weight="500" text-anchor="middle" >56</text>
+<text x="35" y="217" font-size="24" fill="#112f3f" font-weight="600" text-anchor="start" >336</text>
+<path d="M341.6 209L502.4 209" stroke="#97adbb" stroke-width="4" fill="none" stroke-linejoin="round" />
+<circle cx="341.6" cy="209" r="9" fill="#315b95" stroke="none" stroke-width="0"/>
+<rect x="493.4" y="200" width="18" height="18" rx="2" fill="#007365" />
+<text x="323.6" y="217" font-size="23" fill="#315b95" font-weight="650" text-anchor="end" >47</text>
+<text x="520.4" y="217" font-size="23" fill="#007365" font-weight="650" text-anchor="start" >53</text>
+<text x="710" y="217" font-size="24" fill="#007365" font-weight="700" text-anchor="end" >+6</text>
+<text x="35" y="277" font-size="24" fill="#112f3f" font-weight="600" text-anchor="start" >337</text>
+<path d="M448.8 269L341.6 269" stroke="#97adbb" stroke-width="4" fill="none" stroke-linejoin="round" />
+<circle cx="448.8" cy="269" r="9" fill="#315b95" stroke="none" stroke-width="0"/>
+<rect x="332.6" y="260" width="18" height="18" rx="2" fill="#007365" />
+<text x="466.8" y="277" font-size="23" fill="#315b95" font-weight="650" text-anchor="start" >51</text>
+<text x="323.6" y="277" font-size="23" fill="#007365" font-weight="650" text-anchor="end" >47</text>
+<text x="710" y="277" font-size="24" fill="#b54824" font-weight="700" text-anchor="end" >-4</text>
+<text x="35" y="337" font-size="24" fill="#112f3f" font-weight="600" text-anchor="start" >338</text>
+<path d="M368.4 329L422 329" stroke="#97adbb" stroke-width="4" fill="none" stroke-linejoin="round" />
+<circle cx="368.4" cy="329" r="9" fill="#315b95" stroke="none" stroke-width="0"/>
+<rect x="413" y="320" width="18" height="18" rx="2" fill="#007365" />
+<text x="350.4" y="337" font-size="23" fill="#315b95" font-weight="650" text-anchor="end" >48</text>
+<text x="440" y="337" font-size="23" fill="#007365" font-weight="650" text-anchor="start" >50</text>
+<text x="710" y="337" font-size="24" fill="#007365" font-weight="700" text-anchor="end" >+2</text>
+<text x="35" y="397" font-size="24" fill="#112f3f" font-weight="600" text-anchor="start" >339</text>
+<path d="M288 389L556 389" stroke="#97adbb" stroke-width="4" fill="none" stroke-linejoin="round" />
+<circle cx="288" cy="389" r="9" fill="#315b95" stroke="none" stroke-width="0"/>
+<rect x="547" y="380" width="18" height="18" rx="2" fill="#007365" />
+<text x="270" y="397" font-size="23" fill="#315b95" font-weight="650" text-anchor="end" >45</text>
+<text x="574" y="397" font-size="23" fill="#007365" font-weight="650" text-anchor="start" >55</text>
+<text x="710" y="397" font-size="24" fill="#007365" font-weight="700" text-anchor="end" >+10</text>
+<text x="35" y="486" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >横轴为答对题数，两个点来自同一个训练种子。</text>
+</svg>

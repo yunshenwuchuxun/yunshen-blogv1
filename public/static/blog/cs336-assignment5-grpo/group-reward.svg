@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 472" width="760" height="472" role="img" aria-labelledby="title desc">
+<title id="title">同样答对四次，能学到的一样吗？</title>
+<desc id="desc">教学示例。答对 4 次全在同一道题上时两道题都没有差异，若两道题分别答对两次就能得到正负优势。</desc>
+<style>text { font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; }</style>
+<rect width="760" height="472" fill="#f7faf9"/>
+<text x="34" y="53" font-size="31" fill="#112f3f" font-weight="700" text-anchor="start" >同样得 4 分，训练信号完全不同</text>
+<text x="35" y="94" font-size="22" fill="#465e6d" font-weight="500" text-anchor="start" >教学例子   /   两道题，每道题有四个回答</text>
+<text x="245" y="157" font-size="23" fill="#465e6d" font-weight="600" text-anchor="middle" >甲题</text>
+<text x="459" y="157" font-size="23" fill="#465e6d" font-weight="600" text-anchor="middle" >乙题</text>
+<text x="656" y="157" font-size="23" fill="#465e6d" font-weight="600" text-anchor="middle" >有效组数</text>
+<text x="34" y="221" font-size="23" fill="#112f3f" font-weight="600" text-anchor="start" >情况 A</text>
+<rect x="144" y="184" width="46" height="54" rx="6" fill="#007365" />
+<text x="167" y="220" font-size="24" fill="#fff" font-weight="650" text-anchor="middle" >1</text>
+<rect x="195" y="184" width="46" height="54" rx="6" fill="#007365" />
+<text x="218" y="220" font-size="24" fill="#fff" font-weight="650" text-anchor="middle" >1</text>
+<rect x="246" y="184" width="46" height="54" rx="6" fill="#007365" />
+<text x="269" y="220" font-size="24" fill="#fff" font-weight="650" text-anchor="middle" >1</text>
+<rect x="297" y="184" width="46" height="54" rx="6" fill="#007365" />
+<text x="320" y="220" font-size="24" fill="#fff" font-weight="650" text-anchor="middle" >1</text>
+<rect x="358" y="184" width="46" height="54" rx="6" fill="#e0e8ee" />
+<text x="381" y="220" font-size="24" fill="#465e6d" font-weight="650" text-anchor="middle" >0</text>
+<rect x="409" y="184" width="46" height="54" rx="6" fill="#e0e8ee" />
+<text x="432" y="220" font-size="24" fill="#465e6d" font-weight="650" text-anchor="middle" >0</text>
+<rect x="460" y="184" width="46" height="54" rx="6" fill="#e0e8ee" />
+<text x="483" y="220" font-size="24" fill="#465e6d" font-weight="650" text-anchor="middle" >0</text>
+<rect x="511" y="184" width="46" height="54" rx="6" fill="#e0e8ee" />
+<text x="534" y="220" font-size="24" fill="#465e6d" font-weight="650" text-anchor="middle" >0</text>
+<text x="656" y="223" font-size="29" fill="#b54824" font-weight="650" text-anchor="middle" >0 / 2</text>
+<text x="34" y="307" font-size="23" fill="#112f3f" font-weight="600" text-anchor="start" >情况 B</text>
+<rect x="144" y="270" width="46" height="54" rx="6" fill="#007365" />
+<text x="167" y="306" font-size="24" fill="#fff" font-weight="650" text-anchor="middle" >1</text>
+<rect x="195" y="270" width="46" height="54" rx="6" fill="#e0e8ee" />
+<text x="218" y="306" font-size="24" fill="#465e6d" font-weight="650" text-anchor="middle" >0</text>
+<rect x="246" y="270" width="46" height="54" rx="6" fill="#007365" />
+<text x="269" y="306" font-size="24" fill="#fff" font-weight="650" text-anchor="middle" >1</text>
+<rect x="297" y="270" width="46" height="54" rx="6" fill="#e0e8ee" />
+<text x="320" y="306" font-size="24" fill="#465e6d" font-weight="650" text-anchor="middle" >0</text>
+<rect x="358" y="270" width="46" height="54" rx="6" fill="#e0e8ee" />
+<text x="381" y="306" font-size="24" fill="#465e6d" font-weight="650" text-anchor="middle" >0</text>
+<rect x="409" y="270" width="46" height="54" rx="6" fill="#007365" />
+<text x="432" y="306" font-size="24" fill="#fff" font-weight="650" text-anchor="middle" >1</text>
+<rect x="460" y="270" width="46" height="54" rx="6" fill="#007365" />
+<text x="483" y="306" font-size="24" fill="#fff" font-weight="650" text-anchor="middle" >1</text>
+<rect x="511" y="270" width="46" height="54" rx="6" fill="#e0e8ee" />
+<text x="534" y="306" font-size="24" fill="#465e6d" font-weight="650" text-anchor="middle" >0</text>
+<text x="656" y="309" font-size="29" fill="#007365" font-weight="650" text-anchor="middle" >2 / 2</text>
+<path d="M35 356L725 356" stroke="#d5e2e4" stroke-width="2" fill="none" stroke-linejoin="round" />
+<text x="35" y="402" font-size="23" fill="#465e6d" font-weight="500" text-anchor="start" >A 每组全对或全错，减去各自均值就只剩零。</text>
+<text x="35" y="440" font-size="23" fill="#007365" font-weight="600" text-anchor="start" >B 两题都有对有错，正负优势都能算出来。</text>
+</svg>

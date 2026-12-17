@@ -1,0 +1,249 @@
+---
+title: 'CS336 作业 2 实验复盘：GPU 的时间和显存花在哪儿？'
+publishedAt: '2026-12-17'
+summary: '一张 B200 能跑完 10b 档的前向，却在 AdamW 开平方时爆了显存。从这条报错出发，拆开一次 Transformer 训练步，读懂 T4 上的 Nsight 时间线，再用 B200 上的 43 组实验和两条显存曲线，看看 BF16 和激活重计算各自省了什么。'
+draft: false
+image: '/static/blog/cs336-assignment2-experiments/cover.svg'
+tags: [DL, GPU, LLM, PyTorch, Training, Tech Blog]
+---
+
+`Tried to allocate 82.00 MiB`。这是我在一张 B200 上跑 [CS336 作业 2](https://github.com/stanford-cs336/assignment2-systems) 时看到的报错。那次 batch 已经小到只有一条序列，长度也只有 128 个 token。按日志，卡上还剩 79.94 MiB。
+
+看起来只差 2 MiB。少喂几个 token，能不能把这一步跑完？
+
+往上翻了两行，出错的位置有点意外。前向已经结束，反向也算完了，程序停在[作业 1 自己写的 AdamW](/blog/cs336-assignment1-code-walkthrough) 里，正要给二阶矩开平方。
+
+```python
+p.addcdiv_(
+    m,
+    v.sqrt().add_(eps),  # OOM
+    value=-lr_t,
+)
+```
+
+[上一次在 Mac 上训练小模型](/blog/cs336-assignment1-experiments)，我最关心的是验证损失能降到多少。这次我把同一套 Transformer 实现搬到云端，把训练循环拆开，想弄清两件事。<strong>装不下时，哪些数据必须同时留在卡上？装得下时，又是哪段计算让 GPU 忙得最久？</strong>
+
+## 先算一笔账，真的只差 2 MiB 吗？
+
+这档模型在脚本里叫 `10b`。按实际矩阵形状算下来，它有约 <strong>128.33 亿</strong>个可训练参数。名字里的 100 亿只是个约数，拿它估显存，刚好会把结论算反。
+
+这次的模型参数用 FP32 保存，每个数占 4 字节。训练时，每个参数还对应一个梯度，以及 AdamW 维护的一阶矩 $m$ 和二阶矩 $v$。这份实现里，四份数据都用 FP32。设参数量为 $P$，四份数据合计占用的字节数为
+
+$$
+M = 4 \times 4P = 16P.
+$$
+
+按 100 亿算是 149.01 GiB，看起来还剩将近 30 GiB。换成真实参数量，结果变成 **191.22 GiB**，已经超过日志里这张卡的 178.34 GiB。这里连激活值和临时张量都还没算。
+
+<details className="my-4 rounded-lg border border-neutral-300 px-4 py-3 dark:border-neutral-700">
+<summary className="cursor-pointer font-semibold">展开算一遍，128.33 亿参数从哪里来？</summary>
+
+这版模型有 50 个 Transformer 块，隐藏维度 4,608，前馈层中间维度 12,288，词表大小 10,000。线性层都没有偏置，输入嵌入和输出投影各有一份权重。
+
+```python
+d, f = 4608, 12288
+layers, vocab = 50, 10_000
+
+# Q、K、V 和输出投影
+attn = 4 * d * d
+# 两个上投影，一个下投影
+ffn = 3 * d * f
+# 每层两个 RMSNorm
+block = attn + ffn + 2 * d
+
+# 两个词表矩阵和末尾的 RMSNorm
+extra = 2 * vocab * d + d
+params = layers * block + extra
+gib = 16 * params / 2**30
+print(params, round(gib, 2))
+# 12832823808 191.22
+```
+
+只要把隐藏维度、前馈层维度和层数改成 `2560, 10240, 32`，就能算出后文 `xl` 档的训练状态约占 50.77 GiB。这个数字在显存曲线上还会出现。
+
+</details>
+
+那为什么还能走到 `sqrt()`？我的 AdamW 第一次更新某个参数时，才为它创建 $m$ 和 $v$。优化器沿着参数列表往下走，显存也一点点涨。轮到这个张量时，连开平方要用的临时空间都申请不到了。即使凑出这 2 MiB，后面还有参数等着更新。
+
+实测也吻合。把序列长度 128、2,048 和 FP32、BF16 两两组合，`10b` 四组仅前向都能跑通，四组完整训练都在这行报错。要让这个配置训起来，得先想办法把这四份数据压小或分到多张卡上。后面再看另一类能靠重算解决的显存问题。
+
+## 训练一步，秒表应该在哪里停？
+
+为了单独测模型，我把从磁盘读取数据的环节拿掉了。输入和标签都是提前在 GPU 上生成的随机整数，重复使用同一批。这样测出来的数字只回答模型计算有多贵，和数据加载速度、最终能学到什么无关。
+
+这篇用到两组 Modal 实验，分工不同。
+
+- **T4 上定位瓶颈**。用 Nsight Systems 追踪小模型，预热 5 步后只录 1 步，观察各阶段和具体操作的耗时。
+- **B200 上比较配置**。用 PyTorch 2.11 测五档模型、两种序列长度、两种精度和两种模式（仅前向或完整训练），再补 3 组重计算对照，共 43 组。每组独立启动进程，计划预热 5 步再测 10 步。
+
+这里容易踩的坑是 [CUDA 的异步执行](https://docs.pytorch.org/docs/2.11/notes/cuda.html#asynchronous-execution)。Python 把计算交给 GPU 后就可以继续执行，直接用两次 `perf_counter()` 相减，可能 GPU 还在算，秒表已经停了。下面是我把完整训练步的计时逻辑摘出来的简化版。
+
+```python
+from time import perf_counter
+
+import torch
+import torch.nn.functional as F
+
+def now_ms():
+    torch.cuda.synchronize()
+    return perf_counter() * 1000
+
+def timed_step(model, opt, x, y):
+    opt.zero_grad(set_to_none=True)
+    t0 = now_ms()
+
+    logits = model(x).flatten(0, 1)
+    loss = F.cross_entropy(
+        logits.float(), y.flatten()
+    )
+    t1 = now_ms()
+
+    loss.backward()
+    t2 = now_ms()
+
+    opt.step()
+    t3 = now_ms()
+    return t1 - t0, t2 - t1, t3 - t2
+```
+
+每段都等 GPU 做完再读时间，前向含交叉熵，清梯度在计时区间外。这样做方便分清各阶段的耗时，代价是 CPU 每段都要等一次。如果只想测连续训练的吞吐，我会把同步移到一串训练步的两端。
+
+<div className="max-sm:-mx-4">
+
+![T4 上 small 模型的一个完整训练步用时 723.70 毫秒，前向占 29.5%，反向占 64.7%，其余为 AdamW 更新。](/static/blog/cs336-assignment2-experiments/training-step.svg)
+
+</div>
+
+图里是一次真实的 Nsight 记录。模型有 12 层，宽度 768，按 FP32 计算。每个阶段我都标了起点和终点，另外把区间里 GPU 实际执行的核函数（kernel）时长加起来。
+
+两行数字有个小差距。从开始到结束过了 723.70 ms，核函数加起来是 696.07 ms。中间还会有 CPU 发起调用、GPU 等下一项工作以及同步的开销。仅凭这个差值，还没法把每一毫秒都归到某一项。
+
+<strong>反向花了整步约三分之二的时间。</strong>拿最常见的线性层 $Y=XW$ 来看，前向做一次矩阵乘，反向既要算传给上一层的梯度，又要算权重梯度。
+
+$$
+\frac{\partial L}{\partial X} = G W^\top, \quad
+\frac{\partial L}{\partial W} = X^\top G
+$$
+
+这里 $G$ 是从下一层传回来的梯度。这两次乘法解释了反向为什么更贵。再看第二个式子，它还解释了另一件事。算权重梯度时要用到前向的输入 $X$。这个张量要么一直留到反向，要么到时候重新算一遍。
+
+## 把注意力拆开，最慢的是哪一步？
+
+看完整个训练步，我又单独录了一次不求梯度的前向，把注意力里的四段操作逐个标出来。这里用的是作业 1 的朴素实现，先把整张分数矩阵算出来，做因果掩码和 softmax，再用得到的概率矩阵 $P$ 对 $V$ 加权。
+
+<div className="max-sm:-mx-4">
+
+![T4 的 12 层注意力前向中，计算 QK 转置和 PV 的矩阵乘核函数共耗时 20.935 毫秒，softmax 共耗时 39.662 毫秒。](/static/blog/cs336-assignment2-experiments/attention.svg)
+
+</div>
+
+读这张图要留意蓝色部分。第一行除了 $QK^\top$，还包含缩放。最后一行也有矩阵乘以外的操作。只把两处深蓝色相加，矩阵乘一共花了 **20.935 ms**。中间的 softmax 单独就用了 **39.662 ms**，接近两倍。
+
+回头看作业 1，把 softmax 的计算维度固定在最后一维，核心逻辑只有三行。
+
+```python
+x = x - x.amax(-1, keepdim=True)
+e = torch.exp(x)
+return e / e.sum(-1, keepdim=True)
+```
+
+在这次记录里，这三行代码在 12 层中一共发起 60 个核函数，平均每层 5 个。它们处理的张量有多大？batch 为 2，12 个头，每个头一张 $1024 \times 1024$ 的表。光是把一份完整的 FP32 分数矩阵写到显存里，数据量就有 **96 MiB**。找行最大值、做减法、取指数、求和、归一化，还要反复读写这些数据。
+
+这让我明白了[第五讲里的分块注意力](/blog/cs336-gpu-optimization)为什么值得做。如果能在片上分块完成这些操作，就有机会省掉整张中间矩阵的反复搬运。这次 trace 能看出时间花在哪儿，至于分块后能快多少，得换掉实现再测。
+
+## 换成 BF16，为什么有时反而慢了？
+
+回到 B200。固定 batch 为 1，我给每档模型各跑了短序列和长序列。下图用 FP32 的平均步时除以 BF16 的平均步时。大于 1，说明同样一步，BF16 用的时间更少。
+
+<div className="max-sm:-mx-4">
+
+![在 B200 上，序列长 128 时前四档模型的 BF16 加速比分别为 0.96、0.80、0.85、1.45。序列长 2048 时分别为 1.72、1.88、2.14、3.07。](/static/blog/cs336-assignment2-experiments/speedup.svg)
+
+</div>
+
+短序列里，`medium` 从 44.23 ms 变成 55.20 ms。把长度拉到 2,048，同一个模型从 229.08 ms 降到 122.05 ms。图里没画 `10b`，因为溢出的训练步没有可比的时间。
+
+同样是 `xl`，短序列加速 1.45 倍，长序列却能加速 3.07 倍。把步时按刚才的三段拆开，看看哪一列几乎没变。表中单位均为毫秒。
+
+<div className="tabular-nums max-sm:[&_th]:px-1 max-sm:[&_td]:px-1">
+
+| 长度与精度 | 前向 | 反向 | AdamW |
+| --- | ---: | ---: | ---: |
+| 128 · FP32 | 37.08 | 73.92 | 41.71 |
+| 128 · BF16 | 22.66 | 40.96 | 41.44 |
+| 2,048 · FP32 | 359.87 | 739.34 | 41.68 |
+| 2,048 · BF16 | 94.99 | 234.79 | 41.65 |
+
+</div>
+
+AdamW 每步都更新同样多的参数，上下文变长 16 倍，更新仍然要 41 ms 左右。在 BF16 短序列里，这一项吃掉了整步的 39%，长序列里只占 11%。前向和反向能加速的部分越大，整步得到的好处就越明显。
+
+这里用的是 [PyTorch 自动混合精度](https://docs.pytorch.org/docs/2.11/amp.html)。我只用 `torch.autocast("cuda", dtype=torch.bfloat16)` 包住前向和损失计算，权重、梯度和 AdamW 的两份状态仍是 FP32。这也解释了开头为什么切到 BF16 仍然装不下。
+
+至于短序列上那几组倒退，固定开销只能解释加速为什么打了折扣。小矩阵的执行效率、额外的类型转换都可能影响结果。这批 B200 计时没有逐个核函数拆解，我还不能确定究竟是哪一项占了上风。
+
+## 省下 36 GiB，要多算多久？
+
+`xl` 的情况和 `10b` 有个关键区别。它的四份训练状态合计约 50.77 GiB，可是在长度 2,048、BF16 的训练里，峰值到了 **90.53 GiB**。多出来的近 40 GiB 里，有多少可以省掉？
+
+还记得前面算权重梯度时需要的 $X$ 吗？对整个 Transformer 块也能做类似的取舍。把一组层的输入留下，等反向传播走到这里，再从输入出发，重算求梯度需要的中间结果。这就是[激活重计算（activation checkpointing）](https://docs.pytorch.org/docs/2.11/checkpoint.html)，和作业 1 里把权重写到磁盘、下次接着训练的 checkpoint 是两回事。
+
+<div className="max-sm:-mx-4">
+
+![按层重计算的流程图。常规训练在前向保留中间结果，重计算保留块输入 x，到反向时重新执行需要的部分，再计算梯度。](/static/blog/cs336-assignment2-experiments/checkpoint.svg)
+
+</div>
+
+如果每层单独分一组，改动集中在遍历 Transformer 块的这几行。这里的 `x` 是 token 经过嵌入层得到的向量。
+
+```python
+from torch.utils import checkpoint
+
+for layer in model.layers:
+    # 常规写法是 x = layer(x)
+    x = checkpoint.checkpoint(
+        layer, x,
+        use_reentrant=False,
+    )
+```
+
+下面两条线来自两次单独采集的 CUDA 显存快照。我按时间顺序累加分配、扣掉已释放的空间，画出每一刻仍被张量占用的显存。缓存里空闲的块不算在内。
+
+<div className="max-sm:-mx-4">
+
+![常规训练的显存从约 51 GiB 爬到 90.52 GiB，再逐步回落。逐层重算时曲线出现一串局部起伏，峰值为 54.31 GiB。](/static/blog/cs336-assignment2-experiments/memory-trace.svg)
+
+</div>
+
+图里最让我好奇的其实是<strong>两条线一开头为什么都往下掉了一截</strong>。记录从预热结束后开始，上一轮的梯度还在。下一步开头调用 `zero_grad(set_to_none=True)`，释放了那一份梯度。曲线从约 51 GiB 掉到 38 GiB，少掉的约 12.7 GiB，和前面算出的一份 FP32 参数大小对上了。
+
+再往右看，蓝线很快爬到 90 GiB 附近，反向时才逐层回落。橙线把高峰换成了连续的小起伏。每次只需要把当前那组层的中间量重新算出来，用过就可以释放。
+
+采集分配记录会扰动计时，所以我关掉快照又跑了一组对照。步时报告同一进程内 10 步的均值和样本标准差，显存取这 10 步里的最高值。两次测量是独立的，所以图上的 90.52 GiB 和表里的 90.53 GiB 有一点出入。
+
+<div className="tabular-nums max-sm:[&_th]:px-1 max-sm:[&_td]:px-1">
+
+| 每组层数 | 峰值显存 | 训练一步 |
+| --- | ---: | ---: |
+| 关闭重算 | 90.53 GiB | 371.44 ± 0.98 ms |
+| 1 层 | 54.31 GiB | 467.99 ± 20.82 ms |
+| 2 层 | 55.49 GiB | 471.89 ± 31.29 ms |
+| 4 层 | 57.82 GiB | 468.22 ± 20.34 ms |
+
+</div>
+
+逐层重算省下 **36.22 GiB（40%）**，每步多花 **96.55 ms（26%）**。其中反向从 234.79 ms 增到 325.45 ms，单这一段就多了约 91 ms。多出来的时间几乎都能在反向里找到。
+
+至于每组放几层，1 层和 4 层的平均步时只差 0.23 ms，远小于各自约 20 ms 的波动。这一轮如果目标是尽量省显存，我会选逐层重算。要是显存本来就够，直接关掉它，反倒能更早跑完。
+
+## 下次再碰到 OOM，我会先看哪一行？
+
+现在再看开头那条报错，我会先查调用栈，看看模型当时正在干什么。
+
+- **卡在第一次 AdamW 更新**，先按真实参数量算一遍权重、梯度和优化器状态。如果它们加起来就超过单卡容量，要考虑[把训练状态分到多张卡上](/blog/cs336-assignment2-distributed)。缩短序列帮不了这次的 `10b`。
+- **短序列跑得通，长序列在前向末尾或反向开头冲到峰值**，先看显存曲线。像这次的 `xl`，用重计算换掉一部分激活值，就能把峰值降下来。
+- **显存够，训练还是慢**，先把一步拆开计时，再像[第六讲](/blog/cs336-gpu-high-performance-programming)那样，把可疑的操作单独标出来。比如这次注意力前向里，最值得继续追的就是那三行 softmax。
+
+我把 <a href="/static/blog/cs336-assignment2-experiments/b200-results.csv" download="cs336-a2-b200-results.csv">B200 的 43 组实验结果（CSV）</a> 整理在了一起，保留了 39 组计时和 4 组 OOM。想自己核对图里的 3.07 倍，可以筛选 `xl`、`2048`、`full`、`checkpoint_blocks=0`，用两行的 `total_ms` 相除。
+
+[下一篇，动手实现 FlashAttention](/blog/cs336-assignment2-flashattention)。我们接着看那张 96 MiB 的注意力矩阵。要是一次只读一小块，连一整行的最大值和分母都还不知道，softmax 怎么算才对？
