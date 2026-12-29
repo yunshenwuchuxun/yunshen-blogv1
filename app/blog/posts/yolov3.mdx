@@ -3,8 +3,9 @@ title: 'YOLOv3 详解：多尺度检测走向成熟'
 publishedAt: '2026-04-16'
 summary: '从 YOLOv2 的短板出发，系统梳理 YOLOv3 在多尺度预测、Darknet-53、逻辑回归分类头与检测头设计上的关键改进，以及它在实时检测史中的位置。'
 draft: false
+category: 'papers'
 image: '/static/blog/yolov3/overview.svg'
-tags: [Paper, DL, CV]
+tags: [CV]
 ---
 
 YOLOv3 由 Joseph Redmon 与 Ali Farhadi 于 2018 年提出，论文标题里的 Incremental Improvement 往往会让人误以为它只是一次常规迭代，但如果把它放回 YOLO 系列的发展脉络里看，这一版的意义其实比“增量改进”更大。和 YOLOv1 重新定义检测任务、YOLOv2 系统补齐 anchor-based 检测框架不同，YOLOv3 更像一次非常明确的结构升级：它不再试图回答 one-stage detector 是否成立，而是集中解决另一个更实际的问题——<strong>当统一预测已经被证明可行之后，怎样进一步把多尺度目标检测、小目标召回和速度-精度平衡做得更成熟</strong>。

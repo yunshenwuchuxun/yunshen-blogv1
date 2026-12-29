@@ -3,8 +3,9 @@ title: 'CS336 作业 2 分布式训练实战：从 DDP 到 FSDP，两张卡怎�
 publishedAt: '2026-12-17'
 summary: '把作业 1 的 Transformer 搬到两张 T4 上，手写梯度同步、优化器分片和逐层 FSDP。为什么同步少了 133 ms，整步只快了 26 ms？为什么权重切了一半，初始化显存却没变？最后用同一台主机上的 2、4、6 张 L4 复测通信开销。'
 draft: false
+category: 'post-training'
 image: '/static/blog/cs336-assignment2-distributed/cover.svg'
-tags: [DL, GPU, LLM, PyTorch, Training, Tech Blog]
+tags: [GPU, PyTorch, Training]
 ---
 
 [单卡实验](/blog/cs336-assignment2-experiments)里有一笔没算完的账。那档叫 `10b` 的模型，权重、梯度和 AdamW 的两份状态加起来就要 191.22 GiB，一张 B200 放不下。假如再给我一张卡，每张只需要放 95.61 GiB 了吗？

@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from 'next/server';
+import { LEGACY_TAG_TO_SERIES } from './app/blog/series';
 
 export default function proxy(request: NextRequest) {
 	let tag: string;
@@ -15,6 +16,14 @@ export default function proxy(request: NextRequest) {
 			status: 404,
 			headers: { 'X-Robots-Tag': 'noindex' },
 		});
+	}
+
+	const legacySeriesSlug = LEGACY_TAG_TO_SERIES[tag];
+	if (legacySeriesSlug) {
+		return NextResponse.redirect(
+			new URL(`/blog/series/${legacySeriesSlug}`, request.url),
+			308,
+		);
 	}
 
 	return NextResponse.next();

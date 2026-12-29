@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { TAG_GROUPS } from '../blog/taxonomy';
 import { getAllTags, getPosts } from '../blog/utils';
 import Header from '../components/header';
 import PageContainer from '../components/layouts/page-container';
@@ -7,48 +9,8 @@ import { createPageMetadata } from '../lib/seo';
 export const metadata = createPageMetadata({
 	path: '/tags',
 	title: 'Tags',
-	description: 'Browse articles by topic - Yun Shen',
+	description: '按主题标签浏览文章 - Yun Shen',
 });
-
-const TOPIC_GROUPS = [
-	{
-		title: 'AI Engineering',
-		description: 'Agents, orchestration, tooling, and workflow-oriented posts.',
-		tags: ['AI', 'Agent', 'Tooling', 'LangGraph'],
-	},
-	{
-		title: 'LLM & RAG',
-		description:
-			'LLM applications, retrieval pipelines, and adaptation methods.',
-		tags: ['LLM', 'RAG', 'SFT'],
-	},
-	{
-		title: 'Model & Training',
-		description:
-			'Architecture, tokenization, training recipes, RL, and evaluation.',
-		tags: [
-			'CS336',
-			'Agentic RL',
-			'Transformer',
-			'Tokenizer',
-			'PyTorch',
-			'Training',
-			'RL',
-			'Evaluation',
-		],
-	},
-	{
-		title: 'Systems & Platform',
-		description:
-			'GPU kernels, inference performance, infrastructure, and deployment.',
-		tags: ['GPU', 'Infra'],
-	},
-	{
-		title: 'Research & Notes',
-		description: 'Paper reading, tech notes, and core deep learning domains.',
-		tags: ['Paper', 'DL', 'CV', 'NLP', 'Tech Blog'],
-	},
-] as const;
 
 export default function TagsPage() {
 	const posts = getPosts();
@@ -56,7 +18,7 @@ export default function TagsPage() {
 	const tags = getAllTags();
 	const tagMap = new Map(tags.map((item) => [item.tag, item]));
 
-	const groupedTags = TOPIC_GROUPS.map((group) => ({
+	const groupedTags = TAG_GROUPS.map((group) => ({
 		...group,
 		tags: group.tags
 			.map((tag) => tagMap.get(tag))
@@ -72,9 +34,17 @@ export default function TagsPage() {
 		<PageContainer>
 			<Header title='Tags' />
 			<div className='space-y-10'>
-				<p className='text-sm text-gray-500 dark:text-gray-400'>
-					{postCount} blog posts
-				</p>
+				<div className='flex flex-wrap items-center justify-between gap-3 text-sm text-gray-500 dark:text-gray-400'>
+					<p>
+						共 {postCount} 篇文章 · {tags.length} 个主题标签
+					</p>
+					<Link
+						href='/blog'
+						className='font-medium text-primary-500 hover:underline'
+					>
+						查看分类与系列专栏 →
+					</Link>
+				</div>
 				{groupedTags.map((group) => (
 					<section key={group.title} className='space-y-3'>
 						<div className='space-y-1'>
@@ -96,7 +66,7 @@ export default function TagsPage() {
 								未分类
 							</h2>
 							<p className='text-sm text-gray-500 dark:text-gray-400'>
-								保留给暂未纳入主题体系的标签。
+								暂未纳入主题词表的标签。
 							</p>
 						</div>
 						<TagCloud tags={uncategorizedTags} showCount />

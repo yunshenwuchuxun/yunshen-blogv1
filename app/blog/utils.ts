@@ -6,19 +6,43 @@ import rehypePrettyCode from 'rehype-pretty-code';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import { components } from '../components/mdx';
-import { inReadingOrder, seriesBySlug } from './series';
+import { readingSeries, seriesById, seriesBySlug } from './series';
+import { type BlogCategory, isValidCategory } from './taxonomy';
+
+export interface PostSeriesInfo {
+	slug: string;
+	title: string;
+	chapterIndex: number;
+	chapterCount: number;
+}
+
+export interface SeriesSummary {
+	slug: string;
+	title: string;
+	description: string;
+	category: BlogCategory;
+	featured: boolean;
+	count: number;
+	latestPublishedAt: string;
+	latestTitle: string;
+	latestSlug: string;
+}
 
 export interface BlogPost {
 	metadata: Metadata;
 	slug: string;
 	content: string;
+	series?: PostSeriesInfo;
 }
+
+export type BlogPostSummary = Omit<BlogPost, 'content'>;
 
 type Metadata = {
 	title: string;
 	publishedAt: string;
 	summary: string;
 	draft: boolean;
+	category: BlogCategory;
 	image?: string;
 	tags?: string[];
 };
@@ -59,6 +83,11 @@ function parseFrontmatter(fileContent: string) {
 			}
 		} else if (key === 'draft') {
 			metadata.draft = value === 'true';
+		} else if (key === 'category') {
+			const normalized = value.replace(/^["']|["']$/g, '');
+			if (isValidCategory(normalized)) {
+				metadata.category = normalized;
+			}
 		} else if (
 			key === 'title' ||
 			key === 'publishedAt' ||
@@ -68,6 +97,10 @@ function parseFrontmatter(fileContent: string) {
 			metadata[key] = value.replace(/^["']|["']$/g, '');
 		}
 	});
+
+	if (!metadata.category) {
+		metadata.category = 'papers';
+	}
 
 	return { metadata: metadata as Metadata, content };
 }
@@ -86,10 +119,6 @@ function getMDXData(dir: string): BlogPost[] {
 	return mdxFiles.map((file) => {
 		const { metadata, content } = readMDXFile(path.join(dir, file));
 		const slug = path.basename(file, path.extname(file));
-		const series = seriesBySlug.get(slug);
-		if (series && !metadata.tags?.includes(series.tag)) {
-			metadata.tags = [series.tag, ...(metadata.tags ?? [])];
-		}
 
 		return {
 			metadata,
@@ -99,17 +128,94 @@ function getMDXData(dir: string): BlogPost[] {
 	});
 }
 
+export function toPostSummary(post: BlogPost): BlogPostSummary {
+	return {
+		metadata: post.metadata,
+		slug: post.slug,
+		series: post.series,
+	};
+}
+
 export function getPosts(): BlogPost[] {
-	const posts = getMDXData(path.join(process.cwd(), 'app/blog/posts'));
+	const posts = getMDXData(path.join(process.cwd(), 'app/blog/posts')).filter(
+		(post) => !post.metadata.draft,
+	);
+
+	const publishedSlugs = new Set(posts.map((post) => post.slug));
+	const seriesPositions = new Map<string, PostSeriesInfo>();
+
+	for (const series of readingSeries) {
+		const activeSlugs = series.slugs.filter((slug) => publishedSlugs.has(slug));
+		const chapterCount = activeSlugs.length;
+		activeSlugs.forEach((slug, index) => {
+			seriesPositions.set(slug, {
+				slug: series.slug,
+				title: series.title,
+				chapterIndex: index + 1,
+				chapterCount,
+			});
+		});
+	}
 
 	return posts
-		.filter((post) => !post.metadata.draft)
+		.map((post) => ({
+			...post,
+			series: seriesPositions.get(post.slug),
+		}))
 		.sort((a, b) => {
-			return (
+			const timeDiff =
 				new Date(b.metadata.publishedAt).getTime() -
-				new Date(a.metadata.publishedAt).getTime()
-			);
+				new Date(a.metadata.publishedAt).getTime();
+			if (timeDiff !== 0) return timeDiff;
+			return a.slug.localeCompare(b.slug);
 		});
+}
+
+export function getSeriesSummaries(
+	existingPosts?: BlogPost[],
+): SeriesSummary[] {
+	const posts = existingPosts ?? getPosts();
+	const bySlug = new Map(posts.map((post) => [post.slug, post]));
+
+	return readingSeries
+		.map((series) => {
+			const chapters = series.slugs
+				.map((slug) => bySlug.get(slug))
+				.filter((post): post is BlogPost => Boolean(post));
+			if (chapters.length === 0) return null;
+
+			const latest = [...chapters].sort((a, b) => {
+				const timeDiff =
+					new Date(b.metadata.publishedAt).getTime() -
+					new Date(a.metadata.publishedAt).getTime();
+				if (timeDiff !== 0) return timeDiff;
+				return a.slug.localeCompare(b.slug);
+			})[0];
+
+			return {
+				slug: series.slug,
+				title: series.title,
+				description: series.description,
+				category: series.category,
+				featured: series.featured,
+				count: chapters.length,
+				latestPublishedAt: latest.metadata.publishedAt,
+				latestTitle: latest.metadata.title,
+				latestSlug: latest.slug,
+			};
+		})
+		.filter((item): item is SeriesSummary => item !== null);
+}
+
+export function getPostsBySeries(seriesSlug: string): BlogPost[] {
+	const series = seriesById.get(seriesSlug);
+	if (!series) return [];
+
+	const posts = getPosts();
+	const bySlug = new Map(posts.map((post) => [post.slug, post]));
+	return series.slugs
+		.map((slug) => bySlug.get(slug))
+		.filter((post): post is BlogPost => Boolean(post));
 }
 
 export function getAllTags(): Array<{ tag: string; count: number }> {
@@ -134,9 +240,11 @@ export function getAllTags(): Array<{ tag: string; count: number }> {
 }
 
 export function getPostsByTag(tag: string): BlogPost[] {
-	return inReadingOrder(
-		getPosts().filter((post) => post.metadata.tags?.includes(tag)),
-	);
+	return getPosts().filter((post) => post.metadata.tags?.includes(tag));
+}
+
+export function getSeriesForPost(slug: string) {
+	return seriesBySlug.get(slug);
 }
 
 export function formatDate(date: string, includeRelative = false) {
@@ -155,7 +263,7 @@ export function formatDate(date: string, includeRelative = false) {
 	if (yearsAgo > 0) {
 		formattedDate = `${yearsAgo}y ago`;
 	} else if (monthsAgo > 0) {
-		formattedDate = `${yearsAgo}mo ago`;
+		formattedDate = `${monthsAgo}mo ago`;
 	} else if (daysAgo > 0) {
 		formattedDate = `${daysAgo}d ago`;
 	} else {

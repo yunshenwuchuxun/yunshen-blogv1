@@ -3,8 +3,9 @@ title: '视频理解论文串讲：从 DeepVideo 到 Two-Stream，再到 Early F
 publishedAt: '2026-04-06'
 summary: '系统梳理视频理解早期经典路线：从 DeepVideo 的多帧融合尝试，到 Two-Stream 的外观/运动解耦，再到 Early Fusion 对融合方式、融合位置与时序建模的深入探索，并结合可运行代码实战理解这些方法如何落地成教学版与工程版实现。'
 draft: false
+category: 'papers'
 image: '/static/blog/video-understanding/image73.png'
-tags: [Paper, DL, CV]
+tags: [CV, Multimodal]
 ---
 
 视频理解早期的发展主线，其实可以浓缩成三个连续追问。第一，<strong>如果把视频当成多帧图像送进 CNN，会发生什么？</strong> 第二，<strong>如果单帧外观不足以表达动作，是否应该显式建模运动？</strong> 第三，<strong>如果外观与运动已经拆成两条流，它们应该如何融合、在哪一层融合、怎样继续做时间建模？</strong>

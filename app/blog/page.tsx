@@ -1,10 +1,9 @@
+import { Suspense } from 'react';
 import Header from '../components/header';
 import PageContainer from '../components/layouts/page-container';
-import { TagCloud } from '../components/tag-cloud';
-import { Thoughts } from '../components/thoughts';
 import { createPageMetadata } from '../lib/seo';
-import { inReadingOrder, readingSeries } from './series';
-import { getPosts } from './utils';
+import BlogExplorer from './blog-explorer';
+import { getPosts, getSeriesSummaries, toPostSummary } from './utils';
 
 export const metadata = createPageMetadata({
 	path: '/blog',
@@ -13,21 +12,22 @@ export const metadata = createPageMetadata({
 });
 
 export default function ThoughtsPage() {
-	const posts = inReadingOrder(getPosts());
-	const series = readingSeries
-		.map(({ tag }) => ({
-			tag,
-			count: posts.filter((post) => post.metadata.tags?.includes(tag)).length,
-		}))
-		.filter(({ count }) => count > 0);
+	const posts = getPosts();
+	const summaries = posts.map(toPostSummary);
+	const seriesList = getSeriesSummaries(posts);
 
 	return (
 		<PageContainer>
 			<Header title='Blog' />
-			<nav aria-label='按系列阅读' className='mb-4'>
-				<TagCloud tags={series} />
-			</nav>
-			<Thoughts posts={posts} />
+			<Suspense
+				fallback={
+					<p className='py-8 text-sm text-gray-500 dark:text-gray-400'>
+						加载文章列表中...
+					</p>
+				}
+			>
+				<BlogExplorer posts={summaries} seriesList={seriesList} />
+			</Suspense>
 		</PageContainer>
 	);
 }

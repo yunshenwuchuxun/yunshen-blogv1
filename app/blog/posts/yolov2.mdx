@@ -3,8 +3,9 @@ title: 'YOLOv2 详解：Better, Faster, Stronger 的系统升级'
 publishedAt: '2026-04-16'
 summary: '从 YOLOv1 的结构性瓶颈出发，系统梳理 YOLOv2 在锚框、聚类先验框、多尺度训练、Darknet-19 与 YOLO9000 联合训练上的关键改进。'
 draft: false
+category: 'papers'
 image: '/static/blog/yolov2/image1.png'
-tags: [Paper, DL, CV]
+tags: [CV]
 ---
 
 YOLOv2 由 Joseph Redmon 与 Ali Farhadi 于 2016 年提出，论文标题中的 Better、Faster、Stronger 几乎可以直接看作这篇工作的结构提纲。与 YOLOv1 那种“重新定义检测问题”的开创性不同，YOLOv2 更像一次非常明确的系统升级：它不再试图证明 one-stage detector 这条路线是否成立，而是集中回答另一个更实际的问题——<strong>既然统一回归已经被证明可行，怎样才能把这条路线真正做得更准、更快，也更像一个成熟的检测系统</strong>。

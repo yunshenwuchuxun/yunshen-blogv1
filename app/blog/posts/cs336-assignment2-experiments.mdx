@@ -3,8 +3,9 @@ title: 'CS336 作业 2 实验复盘：GPU 的时间和显存花在哪儿？'
 publishedAt: '2026-12-17'
 summary: '一张 B200 能跑完 10b 档的前向，却在 AdamW 开平方时爆了显存。从这条报错出发，拆开一次 Transformer 训练步，读懂 T4 上的 Nsight 时间线，再用 B200 上的 43 组实验和两条显存曲线，看看 BF16 和激活重计算各自省了什么。'
 draft: false
+category: 'post-training'
 image: '/static/blog/cs336-assignment2-experiments/cover.svg'
-tags: [DL, GPU, LLM, PyTorch, Training, Tech Blog]
+tags: [GPU, PyTorch, Training]
 ---
 
 `Tried to allocate 82.00 MiB`。这是我在一张 B200 上跑 [CS336 作业 2](https://github.com/stanford-cs336/assignment2-systems) 时看到的报错。那次 batch 已经小到只有一条序列，长度也只有 128 个 token。按日志，卡上还剩 79.94 MiB。

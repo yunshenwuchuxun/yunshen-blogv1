@@ -3,8 +3,9 @@ title: 'Claude Code 的记忆系统是怎么设计的：CLAUDE.md、Auto Memory 
 publishedAt: '2026-08-04T10:00:00'
 summary: '拆解 Claude Code 的记忆架构：两套正交系统加一层 API 原语。从目录树遍历、拼接优先级、注入位置，到索引加载预算与写后自检回路，讲清每个设计选择背后的取舍，以及自己实现时值得照抄的四条。'
 draft: false
+category: 'agent-harness'
 image: '/static/blog/claude-code-memory/memory-overview.svg'
-tags: [AI, Agent, Tooling, Tech Blog]
+tags: [Agent, Harness]
 ---
 
 每次打开 Claude Code，上下文都是空的。可它却知道这个仓库用 pnpm、知道测试要先起 Redis、知道你上周纠正过的那个写法。这些信息是从哪回来的？

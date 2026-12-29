@@ -3,8 +3,9 @@ title: '上下文经济学：Agent 的工具输出如何不炸掉上下文'
 publishedAt: '2026-08-04T18:00:00'
 summary: '上下文是预算，工具输出是最大的开销项。从工具层节流、程序化工具调用与子 agent 隔离，到剪枝与摘要的区别，拆解四层节流手段，以及贯穿其中的省上下文与保缓存之争。'
 draft: false
+category: 'agent-harness'
 image: '/static/blog/claude-code-context-economics/context-budget-overview.svg'
-tags: [AI, Agent, Tooling, Tech Blog]
+tags: [Agent, Harness]
 ---
 
 上一篇讲工具边界时留了个尾巴：把动作拆成专用工具，harness 就获得了审批、校验、渲染和并行的能力。但工具带来的另一件事没提 —— <strong>它们的返回值要占上下文，而且一旦进来就赖着不走</strong>。

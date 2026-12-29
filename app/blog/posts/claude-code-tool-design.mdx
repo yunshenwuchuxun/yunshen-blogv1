@@ -3,8 +3,9 @@ title: '一个 Bash 就能做完的事，Claude Code 为什么拆成六个工具
 publishedAt: '2026-08-04T15:00:00'
 summary: '给 agent 一个 bash 就理论上万能，但 Claude Code 偏偏把读写、搜索、提问都提升成独立工具。拆解背后的四条判据：安全边界、新鲜度检查、渲染、并行调度，以及为什么默认答案应该是「不提升」。'
 draft: false
+category: 'agent-harness'
 image: '/static/blog/claude-code-tool-design/tool-split-overview.svg'
-tags: [AI, Agent, Tooling, Tech Blog]
+tags: [Agent, Harness]
 ---
 
 给 agent 一个 `bash` 工具，它理论上什么都能干：读文件用 `cat`，改文件用 `sed`，搜代码用 `grep`，列目录用 `ls`。一个工具，无限能力，schema 还只有一个字段。

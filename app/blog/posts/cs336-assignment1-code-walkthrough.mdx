@@ -3,8 +3,9 @@ title: 'CS336 作业 1 代码导读：从 token 到训练与生成'
 publishedAt: '2026-10-29'
 summary: '沿着文本、token、Transformer、损失、参数更新和自回归生成这条数据流，读懂 CS336 作业 1 的核心实现。用张量形状、小例子和关键代码，讲清注意力、RoPE、梯度累积、检查点与采样如何接在一起。'
 draft: false
+category: 'post-training'
 image: '/static/blog/cs336-assignment1-code-walkthrough/cover.svg'
-tags: [DL, LLM, PyTorch, Tech Blog]
+tags: [Transformer, PyTorch, Training]
 ---
 
 从零训练语言模型，最容易卡住的地方，是每个组件单独看都懂，接起来却不知道数据走到了哪里：分词器输出的整数怎样变成向量？模型明明一次输入整段文本，为什么还能学习“预测下一个词”？`backward()`、梯度裁剪和 `step()` 又分别做了什么？

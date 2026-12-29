@@ -3,8 +3,9 @@ title: 'YOLOv5 虫害检测优化解析：注意力、损失函数与多尺度�
 publishedAt: '2026-04-18'
 summary: '围绕复杂背景、小目标定位和尺度变化三类核心难点，系统解释在 YOLOv5 基线之上引入 CBAM、Alpha-IoU 与 ASPP 的设计动机、原理机制及其互补关系。'
 draft: false
+category: 'papers'
 image: '/static/blog/yolov5-pest-detection-optimization/overview.svg'
-tags: [CV, DL]
+tags: [CV, Training]
 ---
 
 在农业虫害检测场景中，直接套用通用目标检测器往往并不理想。问题通常不在于基线模型“不够大”，而在于任务本身具有非常鲜明的特征：目标尺寸小、背景干扰多、尺度变化大，而且数据规模通常有限。在这种前提下，盲目增加模型容量未必会稳定提升效果，反而可能带来更强的过拟合风险和更高的部署成本。

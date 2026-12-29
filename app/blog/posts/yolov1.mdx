@@ -3,8 +3,9 @@ title: 'YOLOv1 详解：统一目标检测的起点'
 publishedAt: '2026-04-16'
 summary: '从检测范式演进出发，系统梳理 YOLOv1 的预测方式、网络结构、损失函数、后处理流程与核心局限。'
 draft: false
+category: 'papers'
 image: '/static/blog/yolov1/image8.png'
-tags: [Paper, DL, CV]
+tags: [CV]
 ---
 
 YOLOv1 由 Joseph Redmon 等人于 2015 年提出，第一次系统性地把目标检测重新表述为<strong>单次前向传播完成的统一回归问题</strong>：模型不再先生成候选框、再逐个分类，而是直接从整张图像回归出边界框位置与类别概率。这篇工作并不是把当时检测精度做到极致，却彻底改变了人们设计检测器的方式，成为 one-stage detector 路线真正意义上的起点。

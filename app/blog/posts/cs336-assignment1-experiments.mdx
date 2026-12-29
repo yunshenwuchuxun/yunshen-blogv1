@@ -3,8 +3,9 @@ title: 'CS336 作业 1 实验复盘：在 MacBook 上从零训练一个小语言
 publishedAt: '2026-10-20'
 summary: '在一台 16GB 内存的 M2 Pro MacBook 上，按讲义的低资源配置跑完 CS336 作业 1 第 7 节的全部实验：学习率扫描、批大小、文本生成、四个架构消融和 OpenWebText 主实验，本机累计训练约 9 小时，没用云 GPU。复盘每组实验的设置与结果，以及梯度裁剪如何把“发散”变成“停滞”、为什么 RMSNorm 的价值主要体现在训练稳定性上等结论。'
 draft: false
+category: 'post-training'
 image: '/static/blog/cs336-assignment1-experiments/cover.svg'
-tags: [DL, LLM, Training, Tech Blog]
+tags: [Transformer, Training, Evaluation]
 ---
 
 CS336 作业 1 的前半部分是"造零件"：BPE 分词器、Transformer 的每一层、交叉熵、AdamW、学习率调度、训练循环。第 7 节才真正"开炉"——用自己写的这套代码训练语言模型，并通过一组实验回答几个很实际的问题：<strong>学习率该怎么找？批大小怎么选？Transformer 里那些标准组件拆掉会怎样？换一个更难的数据集，同样的配置还够不够？</strong>

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { readingSeries } from './blog/series';
 import { getAllTags, getPosts } from './blog/utils';
 import { absoluteUrl } from './lib/site';
 import { projectDetails, projects } from './projects/constants';
@@ -10,6 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			? [`/projects/${encodeURIComponent(project.slug)}`]
 			: [],
 	);
+	const seriesPages = readingSeries.map(
+		(series) => `/blog/series/${encodeURIComponent(series.slug)}`,
+	);
 	const tagPages = getAllTags().map(
 		({ tag }) => `/tags/${encodeURIComponent(tag)}`,
 	);
@@ -19,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
 	// Omit lastModified until a reliable content-update date is maintained.
 	return [
-		...new Set([...routes, ...projectPages, ...tagPages, ...blogPages]),
+		...new Set([
+			...routes,
+			...projectPages,
+			...seriesPages,
+			...tagPages,
+			...blogPages,
+		]),
 	].map((path) => ({ url: absoluteUrl(path) }));
 }

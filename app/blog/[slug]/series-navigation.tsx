@@ -62,18 +62,18 @@ export default function SeriesNavigation({
 
 	return (
 		<nav
-			aria-label={`${series.tag} 系列阅读`}
+			aria-label={`${series.title} 系列阅读`}
 			className='mt-8 border-t border-neutral-200 pt-4 dark:border-neutral-800'
 		>
 			<div className='mb-3 flex flex-wrap items-center justify-between gap-x-4'>
 				<div className='flex items-baseline gap-2'>
-					<span className='text-lg font-semibold'>{series.tag}</span>
+					<span className='text-lg font-semibold'>{series.title}</span>
 					<span className='text-sm text-neutral-500 dark:text-neutral-400'>
-						共 {chapters.length} 篇
+						第 {index + 1} / {chapters.length} 篇
 					</span>
 				</div>
 				<Link
-					href={`/tags/${encodeURIComponent(series.tag)}`}
+					href={`/blog/series/${series.slug}`}
 					className='inline-flex min-h-11 items-center gap-2 rounded text-sm font-medium text-primary-600 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 dark:text-primary-400'
 				>
 					<svg

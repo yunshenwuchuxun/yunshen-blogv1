@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getAllTags, getPostsByTag } from '../../blog/utils';
+import { getAllTags, getPostsByTag, toPostSummary } from '../../blog/utils';
 import Header from '../../components/header';
 import BackNavigation from '../../components/layouts/back-navigation';
 import PageContainer from '../../components/layouts/page-container';
@@ -34,7 +34,7 @@ export async function generateMetadata(props: {
 	return createPageMetadata({
 		path: `/tags/${encodeURIComponent(tag)}`,
 		title: `${tag} - Tags`,
-		description: `Articles tagged with ${tag} - Yun Shen`,
+		description: `带有 ${tag} 标签的文章 - Yun Shen`,
 	});
 }
 
@@ -43,7 +43,7 @@ export default async function TagPage(props: {
 }) {
 	const params = await props.params;
 	const tag = decodeTag(params.tag);
-	const posts = getPostsByTag(tag);
+	const posts = getPostsByTag(tag).map(toPostSummary);
 
 	if (posts.length === 0) {
 		notFound();
@@ -51,12 +51,12 @@ export default async function TagPage(props: {
 
 	return (
 		<PageContainer>
-			<BackNavigation href='/tags' />
+			<BackNavigation href='/tags' label='Tags' />
 			<Header title={tag} />
 			<div className='space-y-6'>
 				<p className='text-lg text-gray-500 dark:text-gray-400'>
-					{posts.length} {posts.length === 1 ? 'article' : 'articles'} tagged
-					with <span className='text-primary-500 font-medium'>{tag}</span>
+					共 {posts.length} 篇带有{' '}
+					<span className='font-medium text-primary-500'>{tag}</span> 标签的文章
 				</p>
 				<Thoughts posts={posts} />
 			</div>

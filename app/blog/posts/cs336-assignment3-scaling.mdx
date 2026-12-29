@@ -3,8 +3,9 @@ title: 'CS336 作业 3 实验复盘：给定算力，该训练多大的模型？
 publishedAt: '2026-11-18'
 summary: '从 72 条合成记录拟合 IsoFLOPs 缩放规律，再用 Mac 上的 24 次训练检验外推。预算从 4×10¹¹ 增至 9.6×10¹² FLOPs，四个候选中表现最好的模型从 13.2 万参数变为 38.2 万。'
 draft: false
+category: 'post-training'
 image: '/static/blog/cs336-assignment3-scaling/budget-loss.png'
-tags: [DL, LLM, Training, Tech Blog]
+tags: [Training, Evaluation]
 ---
 
 在 Mac 上给四个 Transformer 各分配 4×10¹¹ FLOPs，13.2 万参数的 `tiny` 取得了最低验证损失。把每个模型的预算提高到 24 倍，胜出的是 38.2 万参数的 `small`。<strong>能不能只看小预算的实验，就提前选对大预算下的模型？</strong> 这是第三次作业要学会回答的问题。

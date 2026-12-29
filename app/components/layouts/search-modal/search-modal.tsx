@@ -8,6 +8,9 @@ import { inReadingOrder, readingSeries } from '../../../blog/series';
 interface Post {
 	title: string;
 	summary: string;
+	category: string;
+	seriesSlug?: string;
+	seriesTitle?: string;
 	tags: string[];
 	publishedAt: string;
 	slug: string;
@@ -103,10 +106,14 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 			.trim()
 			.toLowerCase()
 			.replace(/[-_\s]+/g, ' ');
-		const series = readingSeries.find(({ tag }) => tag.toLowerCase() === term);
+		const series = readingSeries.find((item) => {
+			const normalizedTitle = item.title.toLowerCase().replace(/[-_\s]+/g, ' ');
+			const normalizedSlug = item.slug.replace(/[-_]+/g, ' ');
+			return normalizedSlug === term || normalizedTitle === term;
+		});
 		if (series) {
 			setResults(
-				inReadingOrder(posts.filter((post) => post.tags.includes(series.tag))),
+				inReadingOrder(posts.filter((post) => post.seriesSlug === series.slug)),
 			);
 			setSelectedIndex(0);
 			return;
@@ -117,9 +124,10 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 				const Fuse = (await import('fuse.js')).default;
 				fuseInstance = new Fuse(posts, {
 					keys: [
-						{ name: 'title', weight: 0.6 },
-						{ name: 'tags', weight: 0.25 },
-						{ name: 'summary', weight: 0.15 },
+						{ name: 'title', weight: 0.55 },
+						{ name: 'seriesTitle', weight: 0.15 },
+						{ name: 'tags', weight: 0.2 },
+						{ name: 'summary', weight: 0.1 },
 					],
 					threshold: 0.4,
 					ignoreLocation: true,

@@ -3,8 +3,9 @@ title: 'YOLOv5 详解：从检测器走向工程化框架'
 publishedAt: '2026-04-16'
 summary: '从 YOLOv4 之后的工程现实出发，系统梳理 YOLOv5 在 PyTorch 实现、CSP/C3 与 SPPF 结构、训练增强、模型缩放和部署生态上的关键特点，以及它在 YOLO 系列中的实际位置。'
 draft: false
+category: 'papers'
 image: '/static/blog/yolov5/overview.svg'
-tags: [Paper, DL, CV]
+tags: [CV]
 ---
 
 YOLOv5 由 Ultralytics 在 2020 年开源发布。它和 YOLOv1、YOLOv2、YOLOv3 这类以论文为核心载体的版本不太一样：<strong>YOLOv5 更像一个围绕实际训练、推理、部署流程持续演化的工程化实现，而不只是一次单点结构创新</strong>。也正因为这一点，它在很多讨论里总会伴随一个有点特殊的问题——它到底算不算“正统版本”的一次方法突破，还是一次把已有设计真正做得更可用的系统整合。

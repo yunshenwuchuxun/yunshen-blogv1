@@ -3,8 +3,9 @@ title: 'CS336 作业 5 代码导读：16 个回答全对，GRPO 的梯度为什�
 publishedAt: '2026-12-17'
 summary: '从 OLMo 1B 在 GSM8K 上的第 132 步读起。跟着一道题的四个回答，算出组内优势，找准第一个回答 token 的位置，再看两张 GPU 怎样完成一次更新，以及跳过零优势样本后该除以谁。'
 draft: false
+category: 'rl'
 image: '/static/blog/cs336-assignment5-grpo/cover.svg'
-tags: [DL, LLM, RL, PyTorch, Tech Blog]
+tags: [RL, PyTorch, Training]
 ---
 
 在 CS336 作业 5 里，我把种子 336 那次 GRPO 训练的日志按奖励从高到低排，第 132 步特别显眼。模型一次做四道题，每道题答四遍，16 个回答全拿到了 1 分。再往右看，损失是 0，梯度范数是 0，连记录下来的 token 熵也是 0。

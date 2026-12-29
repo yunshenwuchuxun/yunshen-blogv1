@@ -3,8 +3,9 @@ title: 'CS336 作业 2 代码导读：从零实现 FlashAttention'
 publishedAt: '2026-12-17'
 summary: '只读到半行分数，怎么知道 softmax 的分母？用四个数手算一次在线更新，再沿着 Triton 代码把反向梯度推回来。在 B200 上把序列拉到 65,536，改写反向后，BF16 峰值从 48.10 GiB 降到 104.50 MiB，FP32 反向用时却变成了原来的 3.8 倍。'
 draft: false
+category: 'post-training'
 image: '/static/blog/cs336-assignment2-flashattention/cover.svg'
-tags: [DL, GPU, LLM, PyTorch, Tech Blog]
+tags: [GPU, PyTorch, Transformer]
 ---
 
 [上一篇实验复盘](/blog/cs336-assignment2-experiments)里，我在 T4 上把注意力前向拆开，发现光是一份分数矩阵就占 96 MiB。手写 softmax 在 12 层里累计花了 39.66 ms，比它前后两次矩阵乘的核函数加起来还久。

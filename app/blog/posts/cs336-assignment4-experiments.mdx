@@ -3,8 +3,9 @@ title: 'CS336 作业 4 实验复盘：清洗网页，模型就能学得更好吗
 publishedAt: '2026-12-17'
 summary: '用两份各 240 万 token 的语料，在 Mac 上做四组配对训练。四次都是过滤后的验证损失更低，可是把优势最大的一组原样重跑，结果反了。沿着采样窗口、梯度范数和一次单批实验，看看一个随机种子能固定什么。'
 draft: false
+category: 'post-training'
 image: '/static/blog/cs336-assignment4-experiments/cover.svg'
-tags: [DL, LLM, PyTorch, Training, Tech Blog]
+tags: [Training, PyTorch, Evaluation]
 ---
 
 第一次跑完种子 338，用清洗过的网页训练，验证损失低了约 0.50。第二次，数据文件没换，训练参数没动，连随机种子也一样，清洗后的损失反而**高了约 0.46**。
