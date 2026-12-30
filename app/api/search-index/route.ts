@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getPosts } from '../../blog/utils';
 
+export const dynamic = 'force-static';
+
 export async function GET() {
 	const posts = getPosts().map((post) => ({
 		title: post.metadata.title,

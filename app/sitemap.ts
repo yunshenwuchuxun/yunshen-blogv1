@@ -4,6 +4,8 @@ import { getAllTags, getPosts } from './blog/utils';
 import { absoluteUrl } from './lib/site';
 import { projectDetails, projects } from './projects/constants';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
 	const routes = ['/', '/blog', '/projects', '/about', '/tags'];
 	const projectPages = projects.flatMap((project) =>

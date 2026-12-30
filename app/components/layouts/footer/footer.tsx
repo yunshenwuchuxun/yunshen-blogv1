@@ -63,6 +63,17 @@ export default function Footer({
 						<div className='text-center text-xs text-gray-500 dark:text-gray-500 opacity-70'>
 							<p>Built with Next.js & Tailwind CSS</p>
 						</div>
+
+						<div className='text-center text-xs text-gray-500 dark:text-gray-500'>
+							<a
+								href='https://beian.miit.gov.cn/'
+								target='_blank'
+								rel='noreferrer'
+								className='transition-colors hover:text-gray-800 dark:hover:text-gray-300'
+							>
+								豫ICP备2026013520号-1
+							</a>
+						</div>
 					</>
 				)}
 			</div>

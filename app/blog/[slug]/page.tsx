@@ -11,6 +11,12 @@ import { formatDate, getPostFromSlug, getPosts } from '../utils';
 import PageTitle from './page-title';
 import SeriesNavigation from './series-navigation';
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+	return getPosts().map((post) => ({ slug: post.slug }));
+}
+
 const getPublishedPost = cache(async (slug: string) => {
 	const posts = getPosts();
 	const summary = posts.find((post) => post.slug === slug);

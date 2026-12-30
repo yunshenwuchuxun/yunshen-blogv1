@@ -17,6 +17,16 @@ export default function Contact() {
 					</span>
 				</a>
 			</div>
+			<footer className='absolute bottom-6 left-0 right-0 flex justify-center px-4 text-xs text-neutral-500 dark:text-neutral-500'>
+				<a
+					href='https://beian.miit.gov.cn/'
+					target='_blank'
+					rel='noreferrer'
+					className='transition-colors hover:text-neutral-800 dark:hover:text-neutral-300'
+				>
+					豫ICP备2026013520号-1
+				</a>
+			</footer>
 		</section>
 	);
 }
