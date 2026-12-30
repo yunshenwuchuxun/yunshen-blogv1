@@ -4,6 +4,13 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - 'README.md'
+      - 'CLAUDE.md'
+      - 'deploy/**'
+      - 'docs/**'
+      - 'papers/**'
+      - '.claude/**'
   workflow_dispatch:
 
 concurrency:
@@ -16,19 +23,46 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Lint changed files with Biome
+        if: github.event_name == 'push'
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          BASE="$BEFORE_SHA"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+              BASE="HEAD~1"
+            else
+              echo "No previous commit to diff against; skipping Biome check."
+              exit 0
+            fi
+          fi
+
+          mapfile -t CHANGED_FILES < <(git diff --name-only --diff-filter=ACMR "$BASE" HEAD -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.json')
+          if [ "${#CHANGED_FILES[@]}" -eq 0 ]; then
+            echo "No JS/TS/JSON files changed; skipping Biome check."
+            exit 0
+          fi
+
+          printf 'Checking %d changed file(s) with Biome...\n' "${#CHANGED_FILES[@]}"
+          pnpm exec biome check --no-errors-on-unmatched "${CHANGED_FILES[@]}"
 
       - name: Build static site
         env:
@@ -68,3 +102,24 @@ jobs:
             --chmod=Du=rwx,Dg=rx,Do=rx,Fu=rw,Fg=r,Fo=r \
             -e "ssh $SSH_OPTS" \
             out/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
+
+      - name: Smoke test live site
+        run: |
+          set -euo pipefail
+
+          HOME_BODY="$(curl -fsSL --retry 3 --retry-delay 2 https://yunshen.online/)"
+          grep -q '豫ICP备2026013520号-1' <<< "$HOME_BODY"
+          grep -q 'https://beian.miit.gov.cn/' <<< "$HOME_BODY"
+
+          WWW_STATUS="$(curl -sS --retry 3 --retry-delay 2 -o /dev/null -w '%{http_code}' https://www.yunshen.online/)"
+          test "$WWW_STATUS" = "301"
+
+          SEARCH_JSON="$(curl -fsSL --retry 3 --retry-delay 2 https://yunshen.online/api/search-index)"
+          node -e '
+            const data = JSON.parse(process.argv[1]);
+            if (!Array.isArray(data.posts) || data.posts.length === 0) {
+              console.error("Invalid search-index payload");
+              process.exit(1);
+            }
+            console.log(`Smoke test passed: ${data.posts.length} posts indexed.`);
+          ' "$SEARCH_JSON"
