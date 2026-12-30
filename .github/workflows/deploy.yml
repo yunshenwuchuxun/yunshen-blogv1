@@ -61,10 +61,10 @@ jobs:
           printf '%s\n' "$DEPLOY_SSH_KEY" > "$KEY_FILE"
           chmod 600 "$KEY_FILE"
 
-          SSH_OPTS="-i $KEY_FILE -p $DEPLOY_PORT -o StrictHostKeyChecking=accept-new"
+          SSH_OPTS="-i $KEY_FILE -p $DEPLOY_PORT -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ServerAliveCountMax=6"
 
           ssh $SSH_OPTS "$DEPLOY_USER@$DEPLOY_HOST" "mkdir -p '$DEPLOY_PATH'"
-          rsync -az --delete \
+          rsync -rlzc --delete --partial --timeout=180 \
             --chmod=Du=rwx,Dg=rx,Do=rx,Fu=rw,Fg=r,Fo=r \
             -e "ssh $SSH_OPTS" \
             out/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
