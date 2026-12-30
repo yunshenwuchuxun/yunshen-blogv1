@@ -14,13 +14,13 @@ interface DeployedProject {
 
 export const projects: Project[] = [
 	{
-		title: 'Ofox Desktop',
-		src: 'ofox-desktop.webp',
+		title: 'Ofox Agent',
+		src: 'ofox-agent-home.webp',
 		color: '#ffedd5',
-		slug: 'ofox-desktop',
-		role: 'AI Workspace',
+		slug: 'ofox-agent',
+		role: 'AI Agent Workspace',
 		summary:
-			'400+ OAuth 授权用户 · 接入 18 个 AI 工具，统一管理原生配置、会话、资源与用量，交付 macOS / Windows 应用',
+			'OfoxAI 在线 AI Agent 工作台，一句话生成 PPT、报告、表格与网页代码，内置 375+ 灵感模板预览，并与图像、视频生成及资料库打通',
 	},
 	{
 		title: 'Ofox Design',
@@ -30,6 +30,15 @@ export const projects: Project[] = [
 		role: 'AI Canvas & Media Studio',
 		summary:
 			'接入 24 款图像模型与 15 款视频模型的 Web 创作台，带节点画布、图上编辑、提示词库与 R2 私有 CDN',
+	},
+	{
+		title: 'Ofox Desktop',
+		src: 'ofox-desktop.webp',
+		color: '#ffedd5',
+		slug: 'ofox-desktop',
+		role: 'AI Workspace',
+		summary:
+			'400+ OAuth 授权用户 · 接入 18 个 AI 工具，统一管理原生配置、会话、资源与用量，交付 macOS / Windows 应用',
 	},
 	{
 		title: 'Ofox Skills',
@@ -48,15 +57,6 @@ export const projects: Project[] = [
 		role: 'Developer Docs Platform',
 		summary:
 			'OfoxAI 10 语开发文档站（1,360 篇 MDX），基于 Next.js 16 + Nextra 4 部署在 Cloudflare Workers，支持静态直出与 llms.txt',
-	},
-	{
-		title: 'Ofox Agent',
-		src: 'ofox-agent-home.webp',
-		color: '#ffedd5',
-		slug: 'ofox-agent',
-		role: 'AI Agent Workspace',
-		summary:
-			'OfoxAI 在线 AI Agent 工作台，一句话生成 PPT、报告、表格与网页代码，内置 375+ 灵感模板预览，并与图像、视频生成及资料库打通',
 	},
 	{
 		title: 'Smart Drawio',
