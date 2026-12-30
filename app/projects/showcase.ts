@@ -1,5 +1,5 @@
 export interface ProjectShowcase {
-	metrics: { value: string; label: string; url: string; context: string }[];
+	metrics: { value: string; label: string; url?: string; context: string }[];
 	dataNote: string;
 	advantages: { title: string; description: string }[];
 	listings: { label: string; url: string }[];
@@ -125,11 +125,16 @@ export const projectShowcases: Record<string, ProjectShowcase> = {
 	'ofox-desktop': {
 		metrics: [
 			{
-				value: '10',
-				label: 'AI 工具接入',
-				url: 'https://ofox.ai/zh/desktop',
+				value: '400+',
+				label: 'OAuth 授权用户',
+				context: 'Ofox Desktop OAuth 授权登录用户数已超 400，统计于 2026-12-29',
+			},
+			{
+				value: '18',
+				label: '可接入 AI 工具',
+				url: 'https://github.com/ofoxai/ofox-desktop/blob/main/docs/agent-wiring.md',
 				context:
-					'v1.5.0 支持矩阵：含 Claude Code、Codex、OpenCode、Gemini CLI 等工具',
+					'10 个核心全功能工具（接入/会话/用量/MCP/Skills）+ 8 个扩展绑定工具，核验于 2026-12-29',
 			},
 			{
 				value: '2',
@@ -137,19 +142,14 @@ export const projectShowcases: Record<string, ProjectShowcase> = {
 				url: 'https://ofox.ai/zh/desktop#desktop-install',
 				context: 'macOS Apple Silicon 与 Windows x64',
 			},
-			{
-				value: '3',
-				label: '资源统一分发',
-				url: 'https://github.com/ofoxai/ofox-desktop/blob/main/docs/library-workbench.md',
-				context: '指令、MCP、Skills；各客户端支持范围见项目文档',
-			},
 		],
-		dataNote: '当前发布版 v1.5.6 · 官网工具支持矩阵 v1.5.0 · 核验于 2026.12.17',
+		dataNote:
+			'当前发布版 v1.5.7 · OAuth 授权用户 400+ · 10 个核心工具支持会话/用量/MCP/Skills，另 8 个支持原生接入 · 核验于 2026.12.29',
 		advantages: [
 			{
 				title: '打通多工具配置',
 				description:
-					'自动发现客户端、管理工具专属 Key、写入原生配置，把冲突检查和变更预览放进接入流程。',
+					'接入 18 个 AI 工具，自动发现客户端、管理工具专属 Key、写入原生配置，支持冲突检查、批量解绑与保留数据的卸载。',
 			},
 			{
 				title: '连接工作上下文',
@@ -159,7 +159,49 @@ export const projectShowcases: Record<string, ProjectShowcase> = {
 			{
 				title: '交付完整产品体验',
 				description:
-					'从双平台安装、更新到多模态助手、用量分析，把原生集成和日常交互一起打磨到可用。',
+					'从双平台安装、签名校验更新，到多模态助手、视频导演、PPT 生成与用量分析，都在一个桌面端里完成。',
+			},
+		],
+		listings: [],
+	},
+	'ofox-design': {
+		metrics: [
+			{
+				value: '39',
+				label: '图像与视频模型',
+				context:
+					'24 款图像模型（Google / OpenAI / 火山引擎 / 阿里百炼 / 微软）+ 15 款视频模型（Seedance / 通义万相 / HappyWan / MiniMax 海螺）',
+			},
+			{
+				value: '16',
+				label: '最高参考图与 GIF 帧数',
+				context:
+					'GPT Image 2.6 支持最多 16 张静态参考图与自定义 2–16 帧 GIF 动图；视频支持图/视/音混合参考',
+			},
+			{
+				value: '4',
+				label: '全站多语言',
+				context:
+					'简体中文、English、日本語、Русский 四语 SSR 自动判定与实时切换',
+			},
+		],
+		dataNote:
+			'线上运行（d.ofox.ai）· 节点画布 + 39 款模型 · Next.js 16 + Go + PostgreSQL + Valkey + R2 / Workers · 2026.12.29',
+		advantages: [
+			{
+				title: '画布上直接做多步迭代',
+				description:
+					'从单图生成延伸到节点画布，支持局部重绘、扩图、去背景、首帧转视频与版本并排对比，每步产物都保留来源关系。',
+			},
+			{
+				title: '模型规则与计价一处维护',
+				description:
+					'39 款模型的尺寸、参考图上限和视频费率由后端 profile 统一派生，避免前后端漂移，高价视频提交前先做余额校验与二次确认。',
+			},
+			{
+				title: '媒体直出与边缘鉴权',
+				description:
+					'公开封面走 CDN，私有图经 Cloudflare Worker Ed25519 验签后回源 R2 并支持 KV 秒级吊销，应用服务器不中转媒体流量。',
 			},
 		],
 		listings: [],

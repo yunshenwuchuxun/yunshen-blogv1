@@ -59,7 +59,7 @@ export function DesktopIntroduction() {
 	);
 }
 
-const tools = [
+const coreTools = [
 	['Claude Code', '阅读 / 导出 / 续聊', '支持安装与更新'],
 	['Codex', '阅读 / 导出 / 续聊', '支持安装与更新'],
 	['ChatGPT（Codex 模式）', '与 Codex 共用本地记录', '安装 / 原生更新'],
@@ -72,18 +72,54 @@ const tools = [
 	['Pi', '阅读 / 导出 / 续聊', '支持安装与更新'],
 ] as const;
 
+const extendedTools = [
+	[
+		'Grok Build',
+		'原生配置绑定 / 模型与区域同步 / 诊断',
+		'支持自动安装；macOS 支持保留配置卸载',
+	],
+	[
+		'MiniMax Code（mcode）',
+		'原生配置绑定 / 模型与区域同步 / 诊断',
+		'支持自动安装',
+	],
+	['Kimi Code（kimi）', '原生配置绑定 / 模型与区域同步 / 诊断', '支持自动安装'],
+	['Oh My Pi（omp）', '原生配置绑定 / 模型与区域同步 / 诊断', '支持自动安装'],
+	[
+		'GitHub Copilot CLI',
+		'BYOK 原生配置绑定 / 模型与区域同步 / 诊断',
+		'支持自动安装',
+	],
+	[
+		'Claude Desktop',
+		'第三方网关配置 / 部署模式检测与诊断',
+		'官网安装 / 原生更新',
+	],
+	[
+		'Antigravity CLI（agy）',
+		'独立 Ofox Profile 接入（Gemini 目录）',
+		'官网安装 / 手动配置',
+	],
+	[
+		'Antigravity App',
+		'本地回环网关接入（2.15.0+，Gemini 目录）',
+		'官网安装 / 原生更新',
+	],
+] as const;
+
 export function DesktopCompatibility() {
 	return (
 		<section className='space-y-6'>
 			<h2 className='text-2xl font-semibold'>围绕常用 AI 工具构建</h2>
 			<p className='text-sm leading-7 text-gray-600 dark:text-gray-400'>
-				官网支持矩阵列出的十个工具均可接入 Ofox，并提供用量、MCP 与 Skills
-				支持。 会话和安装能力按工具区分，沿用各自原生格式与运行方式。
+				目前可接入 18 个 AI 工具：10 个核心工具完整支持接入、会话、用量与
+				MCP/Skills；另外 8
+				个可在「添加工具」里做原生配置绑定、模型与区域同步、批量解绑和诊断。
 			</p>
 			<div className='overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700'>
 				<table className='w-full min-w-[580px] text-left text-sm'>
 					<caption className='sr-only'>
-						Ofox Desktop v1.5.0 工具支持矩阵
+						Ofox Desktop v1.5.7 核心工具支持矩阵
 					</caption>
 					<thead className='border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-900'>
 						<tr>
@@ -99,7 +135,7 @@ export function DesktopCompatibility() {
 						</tr>
 					</thead>
 					<tbody>
-						{tools.map(([name, sessions, installation]) => (
+						{coreTools.map(([name, sessions, installation]) => (
 							<tr
 								key={name}
 								className='border-b border-gray-200 last:border-b-0 dark:border-gray-700'
@@ -118,10 +154,62 @@ export function DesktopCompatibility() {
 					</tbody>
 				</table>
 			</div>
+			<div className='space-y-3'>
+				<h3 className='text-lg font-semibold'>扩展接入工具（8 个）</h3>
+				<div className='overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700'>
+					<table className='w-full min-w-[580px] text-left text-sm'>
+						<caption className='sr-only'>
+							Ofox Desktop v1.5.7 扩展接入工具列表
+						</caption>
+						<thead className='border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-900'>
+							<tr>
+								<th scope='col' className='px-4 py-3 font-medium'>
+									工具
+								</th>
+								<th scope='col' className='px-4 py-3 font-medium'>
+									接入与管理能力
+								</th>
+								<th scope='col' className='px-4 py-3 font-medium'>
+									安装与生命周期
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							{extendedTools.map(([name, capability, lifecycle]) => (
+								<tr
+									key={name}
+									className='border-b border-gray-200 last:border-b-0 dark:border-gray-700'
+								>
+									<th scope='row' className='px-4 py-3 font-medium'>
+										{name}
+									</th>
+									<td className='px-4 py-3 text-gray-600 dark:text-gray-400'>
+										{capability}
+									</td>
+									<td className='px-4 py-3 text-gray-600 dark:text-gray-400'>
+										{lifecycle}
+									</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			</div>
 			<p className='text-xs leading-6 text-gray-500 dark:text-gray-400'>
 				ChatGPT 普通云端聊天不在接入范围内；dsh 需 0.2+ 并完成首次初始化。
 				指令分发支持 Claude Code、Codex、Gemini CLI、OpenCode 与 Hermes。
-				具体能力以{' '}
+				扩展接入工具主要覆盖「工具接入、模型与区域同步、批量解绑与诊断」，详见{' '}
+				<a
+					href='https://github.com/ofoxai/ofox-desktop/blob/main/docs/agent-wiring.md#additional-desktop-bindings'
+					target='_blank'
+					rel='noopener noreferrer'
+					className='text-primary-500 hover:underline'
+				>
+					docs/agent-wiring.md
+				</a>
+				。安装目录另提供 Cline CLI、Crush、CodeBuddy Code CLI、DevEco Code /
+				CLI、Aider 与 Goose CLI 的本机检测与手动安装命令参考（不参与 Ofox
+				绑定）。核心工具具体能力以{' '}
 				<a
 					href={`${readmeUrl}#compatibility`}
 					target='_blank'

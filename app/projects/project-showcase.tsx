@@ -5,7 +5,7 @@ export function ProjectHighlights({ project }: { project: ProjectShowcase }) {
 		<>
 			<section className='space-y-6'>
 				<h2 className='text-2xl font-semibold'>
-					{project.listings.length > 0 ? '项目影响力' : '项目覆盖'}
+					{project.listings.length > 0 ? '项目影响力' : '项目数据与覆盖'}
 				</h2>
 				<dl className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
 					{project.metrics.map((metric) => (
@@ -17,19 +17,28 @@ export function ProjectHighlights({ project }: { project: ProjectShowcase }) {
 								{metric.label}
 							</dt>
 							<dd className='mt-2'>
-								<a
-									href={metric.url}
-									title={metric.context}
-									target='_blank'
-									rel='noopener noreferrer'
-									aria-label={`${metric.label} ${metric.value}，查看数据来源`}
-									className='inline-flex items-center gap-2 text-3xl font-semibold text-primary-500 transition-colors hover:text-primary-600'
-								>
-									{metric.value}
-									<span aria-hidden='true' className='text-sm'>
-										↗
+								{metric.url ? (
+									<a
+										href={metric.url}
+										title={metric.context}
+										target='_blank'
+										rel='noopener noreferrer'
+										aria-label={`${metric.label} ${metric.value}，查看数据来源`}
+										className='inline-flex items-center gap-2 text-3xl font-semibold text-primary-500 transition-colors hover:text-primary-600'
+									>
+										{metric.value}
+										<span aria-hidden='true' className='text-sm'>
+											↗
+										</span>
+									</a>
+								) : (
+									<span
+										title={metric.context}
+										className='inline-flex items-center gap-2 text-3xl font-semibold text-primary-500'
+									>
+										{metric.value}
 									</span>
-								</a>
+								)}
 							</dd>
 						</div>
 					))}

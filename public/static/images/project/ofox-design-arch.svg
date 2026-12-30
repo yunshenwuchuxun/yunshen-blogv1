@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+	<title id="title">ofox.design System Architecture</title>
+	<desc id="desc">Full-stack architecture of ofox.design: Next.js 16 React Flow infinite canvas and BFF, Go API and async workers, OfoxAI gateway (24 image + 15 video models), Cloudflare R2 dual buckets, and Ed25519 Edge Private CDN.</desc>
+	<defs>
+		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#f7fefb"/>
+			<stop offset="1" stop-color="#e9f8f1"/>
+		</linearGradient>
+		<linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#10b981"/>
+			<stop offset="1" stop-color="#059669"/>
+		</linearGradient>
+		<linearGradient id="slate" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#1e293b"/>
+			<stop offset="1" stop-color="#0f172a"/>
+		</linearGradient>
+		<filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+			<feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#065f46" flood-opacity="0.06"/>
+		</filter>
+		<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+			<path d="m2 1 4 4-4 4" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+		</marker>
+		<marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+			<path d="m2 1 4 4-4 4" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+		</marker>
+	</defs>
+
+	<rect width="1200" height="720" rx="32" fill="url(#bg)"/>
+	<rect x="22" y="22" width="1156" height="676" rx="22" fill="none" stroke="#ccebd9"/>
+
+	<g font-family="Arial, Helvetica, sans-serif">
+		<!-- Header -->
+		<rect x="64" y="56" width="42" height="42" rx="12" fill="url(#emerald)"/>
+		<path d="M77 77l8-8 8 8-8 8z" fill="#ecfdf5"/>
+		<circle cx="85" cy="77" r="3" fill="#059669"/>
+		<text x="122" y="83" fill="#047857" font-size="16" font-weight="700" letter-spacing="2.6">OFOX / FULL-STACK AIGC ARCHITECTURE</text>
+
+		<text x="64" y="156" fill="#0f172a" font-size="52" font-weight="700" letter-spacing="-1.6">ofox.design System Flow</text>
+		<text x="66" y="192" fill="#475569" font-size="21">Control plane via BFF &amp; Go workers · Zero-egress media delivery at the Cloudflare edge</text>
+
+		<!-- Three main columns -->
+		<g filter="url(#shadow)">
+			<rect x="64" y="228" width="320" height="266" rx="20" fill="#ffffff" stroke="#ccebd9"/>
+			<rect x="440" y="228" width="320" height="266" rx="20" fill="#ffffff" stroke="#ccebd9"/>
+			<rect x="816" y="228" width="320" height="266" rx="20" fill="#ffffff" stroke="#ccebd9"/>
+		</g>
+
+		<!-- Arrows between columns -->
+		<path d="M394 361h36" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow)"/>
+		<path d="M770 361h36" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+		<!-- Column 1: Web & BFF -->
+		<g transform="translate(92 258)">
+			<rect width="144" height="26" rx="13" fill="#d1fae5"/>
+			<text x="72" y="18" text-anchor="middle" fill="#047857" font-size="12" font-weight="700" letter-spacing="1.2">01 · WEB &amp; BFF</text>
+			<text y="62" fill="#0f172a" font-size="24" font-weight="700">Next.js 16 + React 19</text>
+			<rect y="84" width="264" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+			<text x="14" y="111" fill="#1e293b" font-size="14" font-weight="600">React Flow Canvas · Konva · BFF</text>
+			<rect y="138" width="264" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+			<text x="14" y="165" fill="#1e293b" font-size="14" font-weight="600">OAuth2 PKCE · X-Internal-Secret</text>
+			<rect y="192" width="264" height="32" rx="8" fill="#ecfdf5"/>
+			<text x="14" y="213" fill="#047857" font-size="13" font-weight="600">4-Language SSR i18n · .ai / .io</text>
+		</g>
+
+		<!-- Column 2: Go Core & Async Workers -->
+		<g transform="translate(468 258)">
+			<rect width="196" height="26" rx="13" fill="#d1fae5"/>
+			<text x="98" y="18" text-anchor="middle" fill="#047857" font-size="12" font-weight="700" letter-spacing="1.2">02 · GO CORE &amp; QUEUE</text>
+			<text y="62" fill="#0f172a" font-size="24" font-weight="700">Go API (chi · sqlc · pgx)</text>
+			<rect y="84" width="264" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+			<text x="14" y="111" fill="#1e293b" font-size="14" font-weight="600">PostgreSQL 16 + Valkey Queue</text>
+			<rect y="138" width="264" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+			<text x="14" y="165" fill="#1e293b" font-size="14" font-weight="600">Image / GIF / Video Workers</text>
+			<rect y="192" width="264" height="32" rx="8" fill="#ecfdf5"/>
+			<text x="14" y="213" fill="#047857" font-size="13" font-weight="600">Per-Model Profile · Rollback &amp; Cron</text>
+		</g>
+
+		<!-- Column 3: Model & Media Plane -->
+		<g transform="translate(844 258)">
+			<rect width="188" height="26" rx="13" fill="#d1fae5"/>
+			<text x="94" y="18" text-anchor="middle" fill="#047857" font-size="12" font-weight="700" letter-spacing="1.2">03 · MODEL &amp; MEDIA</text>
+			<text y="62" fill="#0f172a" font-size="24" font-weight="700">Gateway &amp; Storage</text>
+			<rect y="84" width="264" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+			<text x="14" y="111" fill="#1e293b" font-size="14" font-weight="600">OfoxAI (24 Image + 15 Video)</text>
+			<rect y="138" width="264" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+			<text x="14" y="165" fill="#1e293b" font-size="14" font-weight="600">Cloudflare R2 Dual Buckets</text>
+			<rect y="192" width="264" height="32" rx="8" fill="#ecfdf5"/>
+			<text x="14" y="213" fill="#047857" font-size="13" font-weight="600">Edge Private CDN (Ed25519 + KV)</text>
+		</g>
+
+		<!-- Bottom media delivery strip -->
+		<g filter="url(#shadow)">
+			<rect x="64" y="528" width="1072" height="134" rx="20" fill="url(#slate)"/>
+		</g>
+		<text x="96" y="562" fill="#34d399" font-size="13" font-weight="700" letter-spacing="1.8">MEDIA DELIVERY PLANE · ZERO RAILWAY EGRESS</text>
+
+		<!-- Browser node -->
+		<rect x="96" y="582" width="144" height="54" rx="12" fill="#1e293b" stroke="#334155"/>
+		<text x="168" y="606" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Browser</text>
+		<text x="168" y="625" text-anchor="middle" fill="#94a3b8" font-size="12">Direct Media Load</text>
+
+		<!-- Top lane: Public CDN -->
+		<path d="M250 594h56" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+		<rect x="316" y="578" width="380" height="32" rx="8" fill="#0f172a" stroke="#334155"/>
+		<text x="506" y="599" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Public CDN · Covers &amp; Landing Assets</text>
+		<path d="M706 594h58" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+		<rect x="774" y="578" width="328" height="32" rx="8" fill="#0f172a" stroke="#475569"/>
+		<text x="938" y="599" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="600">Public R2 · CDN Direct (Zero Egress)</text>
+
+		<!-- Bottom lane: Edge Private CDN -->
+		<path d="M250 634h56" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)"/>
+		<rect x="316" y="618" width="380" height="32" rx="8" fill="#064e3b" stroke="#10b981"/>
+		<text x="506" y="639" text-anchor="middle" fill="#d1fae5" font-size="13" font-weight="600">Edge Worker · Ed25519 Verify + KV Revoke</text>
+
+		<path d="M706 634h58" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)"/>
+		<rect x="774" y="618" width="328" height="32" rx="8" fill="#1e293b" stroke="#34d399"/>
+		<text x="938" y="639" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="600">Private R2 · 302 Direct Download</text>
+	</g>
+</svg>

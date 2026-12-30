@@ -20,7 +20,16 @@ export const projects: Project[] = [
 		slug: 'ofox-desktop',
 		role: 'AI Workspace',
 		summary:
-			'把 10 个 AI 工具接入同一工作台，打通原生配置、会话、资源与用量，交付 macOS / Windows 双平台应用',
+			'400+ OAuth 授权用户 · 接入 18 个 AI 工具，统一管理原生配置、会话、资源与用量，交付 macOS / Windows 应用',
+	},
+	{
+		title: 'Ofox Design',
+		src: 'ofox-design-home.webp',
+		color: '#d1fae5',
+		slug: 'ofox-design',
+		role: 'AI Canvas & Media Studio',
+		summary:
+			'接入 24 款图像模型与 15 款视频模型的 Web 创作台，带节点画布、图上编辑、提示词库与 R2 私有 CDN',
 	},
 	{
 		title: 'Ofox Skills',
@@ -185,7 +194,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
 		subtitle: '一键接入 AI 工具，让配置、会话、资源与创作在同一工作台中衔接',
 		description: `当 Claude Code、Codex、Gemini CLI 等工具同时进入日常工作，真正耗费精力的往往是它们之间的缝隙：同一个模型服务要重复配置，上一段会话散落在不同客户端，MCP 与 Skills 需要逐处维护，用量记录也难以放在一起理解。
 
-	Ofox Desktop 从这些具体问题出发，把工具接入、会话管理、资源分发、内置助手与用量分析组织成一条完整工作流。用户可以先接入工具，再沿着项目继续之前的对话，复用同一组资源，最后回看任务消耗。它覆盖 10 个 AI 工具，并交付 macOS 与 Windows 桌面应用。
+	Ofox Desktop 从这些具体问题出发，把工具接入、会话管理、资源分发、内置助手与用量分析组织成一条完整工作流。用户可以先接入工具，再沿着项目继续之前的对话，复用同一组资源，最后回看任务消耗。目前已有 400+ OAuth 授权用户，可接入 18 个 AI 工具（10 个核心工具覆盖完整工作流，另 8 个支持原生配置接入与管理），并交付 macOS 与 Windows 桌面应用。
 
 	这个项目的工程重点，是适配各工具真实的原生配置与本地数据：区分安装和绑定状态，处理配置冲突，保留用户改动，并把不同来源的会话与用量整理成可理解的界面。外部工具仍直接连接各自配置的服务，关闭 Desktop 后也能继续使用已保存的接入配置。`,
 		featureTitle: '工程设计与实现',
@@ -195,7 +204,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
 				title: '一键接入：把原生配置的复杂度收进清晰的操作流程',
 				body: `第一次使用时，用户先登录 Ofox，再从自动检测到的本机客户端中选择目标。点击开始绑定后，工作台为选中的工具管理专属 API Key，写入各自要求的接入配置，并逐项呈现成功、冲突或失败结果。未安装的客户端可以先走受支持的安装流程或官方下载入口。
 
-	安装、绑定和模型选择分别记录，避免把“安装好了”和“已经可以调用模型”混为一谈。已有配置出现冲突时会明确提示，缺失配置可以显式恢复，解绑前也能先预览变更。这让多工具接入成为一个可查看、可检查的产品流程。`,
+	安装、绑定和模型选择分别记录，避免把“安装好了”和“已经可以调用模型”混为一谈。已有配置出现冲突时会明确提示，缺失配置可以显式恢复，解绑前也能先预览变更；也支持批量解绑，并在 macOS 与 Windows 上统一了客户端卸载流程（来源可确认时直接卸载，保留原有配置与会话）。这让多工具接入成为一个可查看、可检查的产品流程。`,
 				video: '/static/images/project/ofox-desktop-onboarding.mp4',
 				videoPoster: '/static/images/project/ofox-desktop.webp',
 				mediaCaption: '官方一键接入演示 · 无音轨 · 使用虚构演示数据',
@@ -215,7 +224,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
 				title: '资源库与发现：一次整理能力，预览后分发到目标工具',
 				body: `指令、MCP 和 Skills 可以集中维护。工作台发现已有的原生配置，将内容整理为草稿，比较差异，再由用户选择需要应用的客户端。发现页提供精选 MCP 与 Skills 入口，让“找到能力”与“把能力接到工具里”能够衔接起来。
 
-	这里的关键是分发过程可见：保存资源、写入目标配置与连接验证是不同状态，同名冲突和部分成功需要分别处理。各客户端沿用自己的配置格式和协议规则，Codex 与 ChatGPT 的 Codex 模式共享同一个物理配置目标，减少重复写入和配置漂移。`,
+	这里的关键是分发过程可见：保存资源、写入目标配置与连接验证是不同状态，同名冲突和部分成功需要分别处理。各客户端沿用自己的配置格式和协议规则，Codex 与 ChatGPT 的 Codex 模式共享同一个物理配置目标，减少重复写入和配置漂移。除 10 个核心外部客户端外，内置 Ofox 助手也作为独立的 Skills 与 MCP 目标接入。`,
 				image: '/static/images/project/ofox-desktop-library.webp',
 				imageAlt:
 					'Ofox Desktop 资源库中集中维护 MCP、Skills 和指令，并选择目标客户端',
@@ -232,19 +241,44 @@ export const projectDetails: Record<string, ProjectDetail> = {
 				title: '内置助手：从信息处理到多模态创作，在同一段对话中推进',
 				body: `助手把模型对话、文件附件、联网搜索和本地历史放在一起，支持会话分叉与导出，以及语音输入和朗读。用户可以在讨论需求的过程中继续生成图片、视频或语音，让想法、参考资料和创作结果留在同一条工作线上。
 
-	媒体操作提供对应的模型与参数选择：图片可选择尺寸、质量和数量，视频可设置时长、分辨率、画面比例与音轨选项。具体能力由所选模型与账号提供，界面中的控制项服务于实际的创作决策。`,
+	除了按需选择参数生成图片（部分模型支持 SVG）、视频和语音，助手也支持多镜头视频制作与 PPT 生成：视频导演可以按需求先出分镜、角色和费用估算，逐镜决定走本地运镜还是云端生成，最后在本地初剪加字幕导出 MP4；演示稿支持 25 种风格，逐页生成可编辑的图表、公式与配图并预览。具体可用项以所选模型、系统环境和账号为准。`,
 				image: '/static/images/project/ofox-desktop-assistant.webp',
 				imageAlt: 'Ofox Desktop 助手界面，展示本地对话、模型选择和示例回复',
 				gallery: [
 					{
 						image: '/static/images/project/ofox-desktop-assistant-image.webp',
 						alt: 'Ofox Desktop 图片生成的模型、尺寸、质量与数量选择界面',
-						caption: '图片生成：按任务选择模型、尺寸、质量与数量。',
+						caption:
+							'图片生成：按任务选择模型、尺寸、质量与数量（部分模型支持 SVG）。',
 					},
 					{
 						image: '/static/images/project/ofox-desktop-assistant-video.webp',
 						alt: 'Ofox Desktop 视频生成的时长、分辨率、画面比例与音轨设置界面',
 						caption: '视频生成：配置时长、分辨率、画面比例与音轨。',
+					},
+					{
+						image: '/static/images/project/ofox-desktop-assistant-speech.webp',
+						alt: 'Ofox Desktop 语音生成的音色与输出格式选择界面',
+						caption: '语音生成：为旁白、解说与朗读选择音色与输出格式。',
+					},
+					{
+						image: '/static/images/project/ofox-desktop-director.webp',
+						alt: 'Ofox Desktop 视频导演的多镜头广告分镜示例',
+						caption:
+							'视频导演：同一条广告的多镜头分镜规划、角色衔接与混合制作。',
+					},
+					{
+						image:
+							'/static/images/project/ofox-desktop-presentation-styles.webp',
+						alt: 'Ofox Desktop 助手生成的 25 种 PPT 演示稿风格封面总览',
+						caption: 'PPT 风格库：助手支持 25 种演示稿视觉风格。',
+					},
+					{
+						image:
+							'/static/images/project/ofox-desktop-presentation-pages.webp',
+						alt: 'Ofox Desktop 助手生成的论文分享、新品发布与课堂讲课 PPT 内页',
+						caption:
+							'PPT 内页交付：涵盖公式论文分享、新品发布配图与课堂讲课等场景。',
 					},
 				],
 			},
@@ -253,7 +287,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
 				title: '配置诊断：把出错后的下一步也纳入产品体验',
 				body: `工具无法使用时，用户可以点击“用不了？让助手看看”，进入带有工具背景的诊断对话。发送请求后，助手可检查配置、运行环境和 Ofox 接入状态，在用户所选权限范围内执行修改，再验证修复结果。
 
-	这个入口把接入、诊断、修改和验证连成闭环。配置失败不再只留下一个报错；用户能够沿着当前工具的问题继续处理，未解决的部分仍然明确呈现。`,
+	这个入口把接入、诊断、修改和验证连成闭环，核心工具和扩展接入工具都适用，像 Claude Desktop 这类桌面端还会检查部署模式和当前 Profile。配置失败不再只留下一个报错；用户能够沿着当前工具的问题继续处理，未解决的部分仍然明确呈现。`,
 			},
 			{
 				id: 'desktop-usage',
@@ -275,7 +309,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
 			{
 				title: '配置所有权与可恢复操作',
 				description:
-					'区分接入前的值、工作台写入值和用户后续修改；变更前预览与冲突检查，让解绑和恢复具有明确边界。',
+					'区分接入前的值、工作台写入值和用户后续修改；配合预览、冲突检查、批量解绑和保留数据的卸载流程。',
 			},
 			{
 				title: '多来源本地数据整理',
@@ -295,7 +329,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
 			{
 				title: '跨平台桌面交付',
 				description:
-					'基于 Tauri 2、Rust 与 React 组织桌面能力，交付 macOS / Windows 安装包，提供应用内更新检查。',
+					'基于 Tauri 2、Rust 与 React 构建，交付 macOS / Windows 安装包，更新包走签名清单与 SHA-256 校验。',
 			},
 		],
 		techStack: [
@@ -332,6 +366,187 @@ export const projectDetails: Record<string, ProjectDetail> = {
 			'个人用户 - 需要统一整理本地会话、工具配置与用量记录',
 		],
 		license: 'MIT License – 可在保留版权声明的前提下自由使用、复制与分发',
+	},
+	'ofox-design': {
+		slug: 'ofox-design',
+		title: 'Ofox Design',
+		subtitle: '把多模型生图、视频生成与节点画布放进同一个 Web 创作台',
+		description: `Ofox Design（d.ofox.ai）是一个基于 Next.js 16 和 Go 开发的 AI 图像与视频创作台，通过 OAuth2 与 Ofox 共用账号和余额。日常用起来有两条路径：在首页写一句话直接出图或借提示词库做同款，或者进 /canvas 节点画布，把原图、局部修改、多版海报和派生视频串在一起迭代。
+
+	目前接入了 24 款图像模型（Google、OpenAI、火山引擎、阿里百炼、微软）和 15 款视频模型（Seedance、通义万相、HappyWan、MiniMax 海螺），支持最多 16 张参考图、2–16 帧自定义 GIF，以及图、视、音混合参考生视频。
+
+	工程上主要解决三类实际问题：各家模型的像素上限、参考图限制和计费口径差异很大，全部收敛在 Go 后端 profile 里由接口下发，前端不再维护第二份规则；视频任务一旦提交就无法中途取消，因此用厘（$0.001）做精确估价，高价任务先走余额预检和二次确认；媒体流量不经过应用服务器，公开图走 CDN，私有图经 Cloudflare Worker 用 Ed25519 验签后从 R2 回源。`,
+		featureTitle: '工程设计与实现',
+		overviewSections: [
+			{
+				title: '首页与提示词库',
+				body: '首页直接从一句描述开始，顶部切换图片和视频；未登录也能先试，登录回来会自动填回草稿。下方是按模型和题材整理的提示词库（12 类图片、8 类视频和每周精选），看到合适的点「一键同款」就能带参数接着改。',
+				image: '/static/images/project/ofox-design-home.webp',
+				imageAlt:
+					'Ofox Design 首页，展示一句话创作框、图片/视频切换、左侧画布入口与提示词库',
+			},
+			{
+				title: '节点画布与图上编辑',
+				body: `基于 React Flow 和 Konva 做了 /canvas 节点画布，专门应付需要反复改图、出多版海报再转视频的场景。参考图、生成图和视频节点通过连线保留来源关系，场景保存带单调 revision 校验，防止多标签页互相覆盖；单张图上直接支持局部重绘、扩图、物体移除、浏览器侧去背景、换光、放大、裁剪和切图。
+
+	多步海报可以先生成可编辑的创作计划，逐项确认再执行；从选定海报锁住首帧生视频后，不同版本可以并排对比，也能把参数一键复制回草稿。画布任务带 operationId 去重，刷新、断网重试或清空画布后仍能从运行记录找回。`,
+				image: '/static/images/project/ofox-design-canvas.webp',
+				imageAlt:
+					'Ofox Design 节点画布，展示海报节点与视频节点连线、底部工具坞、缩放控件与小地图',
+				gallery: [
+					{
+						image: '/static/images/project/ofox-design-canvas-plan.webp',
+						alt: 'Ofox Design 画布创作计划面板，展示多步海报生成链路与原版/新版并排对比',
+						caption:
+							'创作计划：把多步海报拆成可确认的步骤，原版和新版并排对比。',
+					},
+					{
+						image: '/static/images/project/ofox-design-canvas-video.webp',
+						alt: 'Ofox Design 画布视频运行记录面板，展示锁定首帧生成的多分辨率视频并排对比与估价',
+						caption:
+							'视频记录：从选定海报锁首帧生成不同清晰度，保留估价并支持历史恢复。',
+					},
+				],
+			},
+			{
+				title: '模型参数、GIF 与视频控制',
+				body: `参数面板不写死模型规则，全部读后端 capabilities 接口动态渲染——每个模型支持哪些清晰度（标准 / 1.5K / 2K / 4K）、比例和参考图上限，不支持的组合不会展示给用户。小红书、抖音、B站等常用画幅做成了一键场景预设。
+
+	图像侧支持 GPT Image 2.6 自定义 2–16 帧 GIF 和 GPT Image 1.5 透明背景，OpenAI 线路支持故障自动切换；视频侧覆盖 15 款模型与图、视、音混合参考，因为上游提交即冻结额度且不可取消，费用精确到厘（$0.001），超过 $5 会先弹二次确认。`,
+				image: '/static/images/project/ofox-design-params-v2.webp',
+				imageAlt:
+					'Ofox Design 参数面板，展示 PNG 与 GIF 动图切换、画质、场景尺寸预设与比例选择',
+			},
+			{
+				title: '多参考图与图上标注修改',
+				body: '不同模型对参考图数量要求不一（1 到 16 张不等），选择器把推荐参考、最近上传和个人图库放在一起，后端拉取远程参考图时带 SSRF 校验。除了画遮罩做局部重绘，也可以直接在画面上打编号标注、写明这一处怎么改，再配合提示词扩写继续迭代。',
+				gallery: [
+					{
+						image: '/static/images/project/ofox-design-refs.webp',
+						alt: 'Ofox Design 多参考图选择器，显示已选 16/16 张参考图与分类图库',
+						caption:
+							'参考图选择：GPT Image 2.6 最多挂 16 张参考图，可从推荐、上传或图库里挑。',
+					},
+					{
+						image: '/static/images/project/ofox-design-annotate.webp',
+						alt: 'Ofox Design 图上标注编辑界面，在生成图上添加编号标注并输入修改说明',
+						caption:
+							'图上标注：直接在画面上点编号写修改意见，定向重绘局部细节。',
+					},
+				],
+			},
+			{
+				title: '作品详情与图库管理',
+				body: '生成的图片、GIF 和视频会自动入库，支持按文件夹归类、收藏、筛选和批量操作。落库时后端顺手生成 512px 缩略图并读取文件头里的真实像素，不按请求参数估算；详情页支持 GIF 倍速预览、复制提示词和跳回原对话，下载通过 302 跳转直连 R2。',
+				gallery: [
+					{
+						image: '/static/images/project/ofox-design-detail.webp',
+						alt: 'Ofox Design 作品详情弹窗，展示提示词、标签、所属对话、模型参数与 GIF 倍速播放控制',
+						caption:
+							'作品详情：查看提示词、模型和真实像素，支持 GIF 倍速预览与再次生成。',
+					},
+					{
+						image: '/static/images/project/ofox-design-assets.webp',
+						alt: 'Ofox Design 个人资产库，展示文件夹分类、筛选工具栏与作品网格',
+						caption:
+							'个人资产：按文件夹和类型整理创作记录，支持收藏与批量管理。',
+					},
+				],
+			},
+			{
+				title: '后端队列与边缘私有 CDN',
+				body: `Next.js 16 这一层同时承担 BFF 代理，把请求转给内网的 Go 服务，浏览器只持 httpOnly cookie，不直接暴露后端也没有 CORS 问题。生成任务进 Valkey 异步队列由 Worker 消费，不支持原生多图的模型在后端做并发 fan-out，任务中途出错会自动回滚已写入的对象和数据库记录。
+
+	媒体流量刻意绕开应用服务器：公开封面直连 CDN，用户私有图由 Cloudflare Worker 做 Ed25519 验签后再从 R2 回源。Worker 只放公钥，配合 KV 吊销名单，登出后原有图链立刻失效，并同一套配置支持 .ai 和 .io 双域名镜像。`,
+				image: '/static/images/project/ofox-design-arch.svg',
+				imageAlt:
+					'Ofox Design 架构图，展示 Next.js 16 节点画布与 BFF、Go 服务与队列、OfoxAI 网关、R2 双桶及 Ed25519 边缘私有 CDN',
+			},
+		],
+		features: [
+			{
+				title: '节点画布与版本对比',
+				description:
+					'基于 React Flow 与 Konva 串起参考图、多版海报与派生视频，支持并排对比、revision 防覆盖和任务幂等恢复。',
+			},
+			{
+				title: '后端统一维护模型能力',
+				description:
+					'39 款模型的尺寸、清晰度、参考图上限与费率集中在后端 profile，前端动态渲染，不维护两份规则。',
+			},
+			{
+				title: 'Ed25519 边缘私有 CDN',
+				description:
+					'Cloudflare Worker 用公钥验签后回源 R2，配合 KV 实现登出秒级吊销，图片与下载流量都不经过应用服务器。',
+			},
+			{
+				title: '视频事前确认与厘级估价',
+				description:
+					'针对上游视频任务不可取消的约束，按厘（$0.001）估算费用（含参考视频时长），超 $5 强制二次确认。',
+			},
+			{
+				title: '异步队列与自动回滚',
+				description:
+					'Go Worker 消费 Valkey 队列并支持多图并发 fan-out，OpenAI / Azure 线路故障自动切换，失败自动清理残留数据。',
+			},
+			{
+				title: '四语 SSR 与周更提示词库',
+				description:
+					'支持中/英/日/俄四语服务端判定和 .ai / .io 双域镜像，独立 cron 任务每周增量同步图片与视频提示词库。',
+			},
+		],
+		techStack: [
+			{
+				category: '前端与画布',
+				items: [
+					'Next.js 16 (App Router)',
+					'React 19 + TypeScript',
+					'@xyflow/react (React Flow)',
+					'Konva + @huggingface/transformers',
+					'Tailwind CSS v4',
+				],
+			},
+			{
+				category: '后端服务',
+				items: ['Go 1.27', 'chi v5', 'sqlc + pgx v5', 'Redis / Valkey 8'],
+			},
+			{
+				category: '数据与存储',
+				items: ['PostgreSQL 16', 'Cloudflare R2 双桶', 'MinIO (本地开发)'],
+			},
+			{
+				category: '边缘安全',
+				items: [
+					'Cloudflare Workers',
+					'Ed25519 JWT 验签',
+					'Workers KV 吊销名单',
+				],
+			},
+			{
+				category: '模型与媒体',
+				items: ['24 款图像模型', '15 款视频模型', '2–16 帧 GIF / FFmpeg HEVC'],
+			},
+			{
+				category: '工程与部署',
+				items: ['OAuth2 + PKCE', 'Railway Docker', '四语 SSR i18n'],
+			},
+		],
+		links: [
+			{ label: '在线体验', url: 'https://d.ofox.ai', primary: true },
+			{ label: 'OfoxAI 官网', url: 'https://ofox.ai/zh' },
+		],
+		usage: [
+			'打开 d.ofox.ai，用 Ofox 账号通过 OAuth2 登录（共享余额）',
+			'在首页写描述或从提示词库点「一键同款」，按需选模型和参数',
+			'进 /canvas 节点画布连线改图、做创作计划审批、锁首帧生视频并并排对比版本',
+			'在图库按文件夹整理作品，预览 GIF 或直链下载',
+		],
+		targetUsers: [
+			'设计师与内容创作者 - 需要多模型出图、参考图编辑和图转视频',
+			'电商与运营 - 用场景预设和提示词库批量产出海报与素材',
+			'开发者 - 关注多模型能力治理、异步队列和边缘私有 CDN 实践',
+		],
+		license: '私有项目（OfoxAI 商业产品，源码未公开）',
 	},
 	'ofox-skills': {
 		slug: 'ofox-skills',
