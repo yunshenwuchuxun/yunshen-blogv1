@@ -261,4 +261,48 @@ export const projectShowcases: Record<string, ProjectShowcase> = {
 			},
 		],
 	},
+	'ofox-docs': {
+		metrics: [
+			{
+				value: '10',
+				label: '完整支持语言',
+				url: 'https://ofox.ai/zh/docs',
+				context:
+					'en / zh / zh-TW / ja / ko / ru / es / fr / de / pt 十种语言，构建期强制校验界面词条一致',
+			},
+			{
+				value: '1,360',
+				label: '本地化文档页',
+				url: 'https://ofox.ai/zh/docs/integrations',
+				context:
+					'每种语言 136 篇 MDX（开发指南 66、工具集成 37、API 参考 31、更新日志与首页），共 1,360 篇',
+			},
+			{
+				value: '12 MiB',
+				label: '裁剪后 Worker 体积',
+				context:
+					'构建后用 Acorn AST 剥离 10 语 MDX 正文模块（~33 MB → ~12 MiB），不随文档页数增长',
+			},
+		],
+		dataNote:
+			'线上运行（ofox.ai/zh/docs）· Next.js 16 + Nextra 4 + OpenNext Cloudflare Workers + Pagefind · 2026.12.30',
+		advantages: [
+			{
+				title: '预渲染静态直出，不唤醒 Worker',
+				description:
+					'构建后把预渲染 HTML/RSC 导出到 /__s/ 静态目录，命中直接由 Cloudflare Static Assets 返回，绕开冷启动。',
+			},
+			{
+				title: '把 MDX 正文剥出 Worker',
+				description:
+					'用 Acorn 解析 Turbopack 产物，将 1,360 个 MDX 正文模块替换为空壳，Worker 从逼近 64 MiB 上限降到约 12 MiB。',
+			},
+			{
+				title: '面向开发者与 AI Agent 的双读体验',
+				description:
+					'支持 10 语 Pagefind 全文检索与单页 Copy Markdown，同时在构建期自动生成 llms.txt 与 llms-full.txt。',
+			},
+		],
+		listings: [],
+	},
 };

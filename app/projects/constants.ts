@@ -41,6 +41,15 @@ export const projects: Project[] = [
 			'20 个创作与工具技能，npm 累计下载 3,481 次，已被 Skills.sh、ClawHub 等平台收录',
 	},
 	{
+		title: 'Ofox Docs',
+		src: 'ofox-docs.webp',
+		color: '#ffedd5',
+		slug: 'ofox-docs',
+		role: 'Developer Docs Platform',
+		summary:
+			'OfoxAI 10 语开发文档站（1,360 篇 MDX），基于 Next.js 16 + Nextra 4 部署在 Cloudflare Workers，支持静态直出与 llms.txt',
+	},
+	{
 		title: 'Smart Drawio',
 		src: 'smart-drawio.png',
 		color: '#dbeafe',
@@ -633,6 +642,149 @@ export const projectDetails: Record<string, ProjectDetail> = {
 			'技能开发者 - 需要参考场景技能与共享执行层的组织方式',
 		],
 		license: 'MIT License – 可在保留版权声明的前提下自由使用、复制与分发',
+	},
+	'ofox-docs': {
+		slug: 'ofox-docs',
+		title: 'Ofox Docs',
+		subtitle:
+			'面向 100+ 大模型网关的 10 语开发者文档站，跑在 Cloudflare 边缘节点',
+		description: `Ofox Docs（ofox.ai/zh/docs）是 OfoxAI 统一 API 网关的官方文档站，基于 Next.js 16 和 Nextra 4 搭建，覆盖 OpenAI、Anthropic、Gemini 三大协议、图像与视频接口、计费与路由规则，以及 30+ 个编程工具和客户端的接入教程。
+
+	站点同步维护 10 种语言（中/繁/英/日/韩/俄/西/法/德/葡），每种语言 136 篇 MDX，共 1,360 个页面。构建阶段用 check-i18n-parity 检查 10 语界面词条是否漏翻，并自动生成 Pagefind 全文搜索索引、llms.txt、llms-full.txt 和单页 Markdown 接口。
+
+	工程难点主要在 Cloudflare Workers 上承载大规模多语言 Nextra 站点：十语 MDX 正文原本会让 Worker 体积逼近 64 MiB 上限，冷启动也要 1–2 秒。通过在构建链路上剥离 MDX 正文模块，并把预渲染结果导出到 /__s/ 静态资产直出，既把 Worker 压到约 12 MiB，也让绝大多数文档请求不再唤醒 Worker。`,
+		featureTitle: '工程设计与实现',
+		overviewSections: [
+			{
+				title: '首页与三协议接入入口',
+				body: '首页直接给出 OpenAI、Anthropic、Gemini 三套协议的最小可运行示例，按快速开始、工具集成、API 参考、模型用法和更新日志分组导航。顶栏带 Pagefind 快捷键检索（Ctrl K）与 10 语切换，并在 .ai 和 .io 双域名下自动改写站内与控制台链接。',
+				image: '/static/images/project/ofox-docs.webp',
+				imageAlt:
+					'Ofox Docs 中文首页，展示三协议代码示例、栏目导航、搜索框与语言切换',
+			},
+			{
+				title: '工具集成与 API 参考',
+				body: '工具集成区整理了 Ofox Desktop、Ofox Design、Claude Code、Codex CLI、Gemini CLI、OpenCode、Cursor、Copilot、Cline 等 30+ 个工具的逐步配置文档；API 参考封装了 Endpoint、ParamField 与多语言代码标签页，覆盖对话补全、Responses API、图像与异步视频接口。每页右上角都带「Copy page」菜单，可直接复制整页原始 Markdown 喂给 AI 助手。',
+				gallery: [
+					{
+						image: '/static/images/project/ofox-docs-integrations.webp',
+						alt: 'Ofox Docs 工具集成总览页，展示 Ofox 产品与编程助手接入卡片',
+						caption:
+							'工具集成：按 Ofox 产品、编程助手与聊天客户端整理 30+ 篇接入教程。',
+					},
+					{
+						image: '/static/images/project/ofox-docs-api.webp',
+						alt: 'Ofox Docs Chat Completions API 参考页，展示端点标识、参数表与 Copy page 入口',
+						caption:
+							'API 参考：统一呈现端点、参数表、迁移提示与单页 Markdown 复制入口。',
+					},
+				],
+			},
+			{
+				title: '面向 AI Agent 的文档出口与多语言守卫',
+				body: '除了面向人阅读，构建前还会运行 generate-llms-full.mjs，按侧边栏目录顺序把英文文档序列化为 llms.txt 与 llms-full.txt（剔除 JSX 包装和无关属性，保留正文、表格与代码块），并通过 /api/page-md/[lang]/[[...path]] 提供任意页面的原始 Markdown。多语言侧由 check-i18n-parity.mjs 守住全部 10 种语言的界面词条一致性，漏翻或多余键直接让构建失败。',
+			},
+			{
+				title: 'Cloudflare Workers 瘦身与静态直出',
+				body: `生产经 @opennextjs/cloudflare 部署在 Cloudflare Workers，前端由主站反代到 ofox.ai/docs。因为 Nextra 的 importPage 会把 10 语 MDX 全量编译进同一个 SSR chunk（约 33 MB），我们利用「文档页 100% 预渲染」的前提，在 next build 后用 Acorn 解析 Turbopack 产物，把 1,360 个正文模块换成轻量空壳，将 Worker 稳定在约 12 MiB，并用构建断言防止升级框架时静默失效。
+
+	进一步，export-static-pages.mjs 会把 .open-next/cache 里的预渲染 HTML 和 RSC 分段导出为 .open-next/assets/__s/ 静态文件，由前置代理按请求头路由到 Cloudflare Static Assets 直接响应，避开 Worker 冷启动。`,
+				image: '/static/images/project/ofox-docs-arch.svg',
+				imageAlt:
+					'Ofox Docs 构建与边缘分发架构图，展示 10 语 MDX 校验、Acorn AST 剥离正文模块与 /__s/ 静态直出链路',
+			},
+		],
+		features: [
+			{
+				title: '10 语同步与漏翻拦截',
+				description:
+					'覆盖中/繁/英/日/韩/俄/西/法/德/葡 10 种语言（1,360 篇），构建期脚本强校验界面词条，漏翻或多余键直接报错。',
+			},
+			{
+				title: 'Worker 正文剥离（~33 MB → ~12 MiB）',
+				description:
+					'用 Acorn AST 将预渲染后的 MDX 正文模块替换为空壳，解决 10 语文档逼近 Cloudflare Worker 64 MiB 上限的问题。',
+			},
+			{
+				title: '预渲染 /__s/ 静态直出',
+				description:
+					'将 HTML 与 RSC 分段导出到 Cloudflare Static Assets，配合前置代理直接命中静态文件，不唤醒 Worker。',
+			},
+			{
+				title: 'llms.txt 与单页 Markdown API',
+				description:
+					'构建期自动生成 llms.txt / llms-full.txt，并提供 /api/page-md 与 Copy page 入口，方便开发者和 Coding Agent 读取。',
+			},
+			{
+				title: 'Pagefind 全文检索与 Shiki 瘦身',
+				description:
+					'构建后生成 10 语静态搜索索引（Ctrl K），并预生成 Shiki 样式与定制 Nextra patch 控制包体积。',
+			},
+			{
+				title: '双域感知与 SEO 适配',
+				description:
+					'通过 HostAwareLinks、Geo 识别与 middleware 支持 .ai / .io 双域镜像、自动语言跳转、Sitemap 与 JSON-LD。',
+			},
+		],
+		techStack: [
+			{
+				category: '文档框架',
+				items: [
+					'Next.js 16 (App Router)',
+					'Nextra 4.6',
+					'React 19',
+					'TypeScript 5.9',
+				],
+			},
+			{
+				category: '样式与搜索',
+				items: ['Tailwind CSS v4', 'Pagefind 全文检索', 'Shiki 代码高亮'],
+			},
+			{
+				category: '边缘部署',
+				items: [
+					'Cloudflare Workers',
+					'@opennextjs/cloudflare',
+					'Static Assets (/__s/)',
+				],
+			},
+			{
+				category: '构建工程',
+				items: ['Acorn AST 剥离脚本', 'i18n 一致性守卫', 'pnpm patch'],
+			},
+			{
+				category: 'Agent 生态',
+				items: [
+					'llms.txt / llms-full.txt',
+					'Copy Page Markdown',
+					'/api/page-md',
+				],
+			},
+			{
+				category: '内容规模',
+				items: ['10 种语言', '1,360 篇 MDX', '30+ 工具集成教程'],
+			},
+		],
+		links: [
+			{
+				label: '在线文档（中文）',
+				url: 'https://ofox.ai/zh/docs',
+				primary: true,
+			},
+			{ label: 'English Docs', url: 'https://ofox.ai/docs' },
+			{ label: 'llms.txt', url: 'https://ofox.ai/docs/llms.txt' },
+		],
+		usage: [
+			'访问 ofox.ai/zh/docs 或 ofox.ai/docs，按协议、模型或集成工具查找文档',
+			'按 Ctrl K 使用 Pagefind 全文搜索，或在顶部菜单切换 10 种语言',
+			'在任意文档页右上角点击 Copy page 获取原始 Markdown，或直接把 ofox.ai/docs/llms.txt 提供给 AI Agent',
+		],
+		targetUsers: [
+			'API 开发者 - 查阅 OpenAI / Anthropic / Gemini 协议差异、模型参数与路由规则',
+			'AI 工具用户 - 按步完成 Claude Code、Codex、OpenCode、Cursor 等 30+ 客户端接入',
+			'前端与文档工程实践者 - 关注多语言 Nextra 在 Cloudflare Workers 上的体积裁剪与静态直出方案',
+		],
+		license: '私有项目（OfoxAI 官方文档站，源码未公开）',
 	},
 	'smart-drawio': {
 		slug: 'smart-drawio',
