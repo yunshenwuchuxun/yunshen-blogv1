@@ -50,6 +50,15 @@ export const projects: Project[] = [
 			'OfoxAI 10 语开发文档站（1,360 篇 MDX），基于 Next.js 16 + Nextra 4 部署在 Cloudflare Workers，支持静态直出与 llms.txt',
 	},
 	{
+		title: 'Ofox Agent',
+		src: 'ofox-agent.svg',
+		color: '#fef3c7',
+		slug: 'ofox-agent',
+		role: 'AI Support & Ops Agent',
+		summary:
+			'面向团队协作与技术支持的 AI Agent，在群聊中完成工单排查、只读查询、回复草稿生成与人工确认执行',
+	},
+	{
 		title: 'Smart Drawio',
 		src: 'smart-drawio.png',
 		color: '#dbeafe',
@@ -785,6 +794,59 @@ export const projectDetails: Record<string, ProjectDetail> = {
 			'前端与文档工程实践者 - 关注多语言 Nextra 在 Cloudflare Workers 上的体积裁剪与静态直出方案',
 		],
 		license: '私有项目（OfoxAI 官方文档站，源码未公开）',
+	},
+	'ofox-agent': {
+		slug: 'ofox-agent',
+		title: 'Ofox Agent',
+		subtitle: '在聊天协作中完成问题排查、资料查询与人工确认执行的 AI Agent',
+		description: `Ofox Agent 是面向团队协作与客户支持场景的 AI Agent，接入群聊后可通过自然语言或快捷指令直接发起任务。
+
+	它围绕日常技术支持流程，把待办巡检、问题排查、只读信息查询、回复草稿起草与定时汇总串在一起；所有对外回复、建单与状态变更操作都会先给出清晰预览，经人工确认后再执行，在提升处理效率的同时守住安全边界。`,
+		overviewSections: [
+			{
+				title: '从消息触发到人工确认的协作闭环',
+				body: '用户在群聊中发出需求或由定时任务触发后，Ofox Agent 会自动完成资料检索、初步排查与结果整理，并把建议回复或变更内容整理成可核对的预览；只有在人工确认后，才会执行对外发送、任务创建或登记等操作，并在结束后同步处理摘要。',
+				image: '/static/images/project/ofox-agent.svg',
+				imageAlt: 'Ofox Agent 的问题排查、只读查询与人工确认执行功能示意',
+			},
+		],
+		features: [
+			{
+				title: '自动巡检与问题排查',
+				description:
+					'定时发现待处理问题并开展初步排查，整理问题现象、定位原因与处理建议，支持按反馈多轮补充复查。',
+			},
+			{
+				title: '只读数据与文档查询',
+				description:
+					'在群聊中按工单、账户或时间范围检索关联记录与官方文档，辅助快速核对细节，查询过程严格只读。',
+			},
+			{
+				title: '回复草稿与说明生成',
+				description:
+					'自动起草面向用户的回复内容及配套说明文档，先在群内展示完整预览，经人工确认后再正式发出。',
+			},
+			{
+				title: '任务创建与退款登记',
+				description:
+					'支持基于排查结论预览并创建跟踪任务，同时覆盖周期性退款事项的登记、核销与汇总提醒。',
+			},
+			{
+				title: '批量处理与周期汇总',
+				description:
+					'支持批量触发同类任务、随时中断或调整排队队列，并按周期输出处理统计与待办摘要。',
+			},
+			{
+				title: '日常协作与能力扩展',
+				description:
+					'除技术支持外，也支持群聊问答、进度反馈、长期记忆、定时任务与按需扩展技能，并内置操作边界与安全确认。',
+			},
+		],
+		techStack: [],
+		links: [],
+		usage: [],
+		targetUsers: [],
+		license: '内部项目（源码未公开）',
 	},
 	'smart-drawio': {
 		slug: 'smart-drawio',

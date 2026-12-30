@@ -241,28 +241,30 @@ export default async function ProjectDetailPage(props: {
 					</div>
 				</section>
 
-				<section className='space-y-6'>
-					<h2 className='text-2xl font-semibold'>技术栈</h2>
-					<div className='grid gap-4 md:grid-cols-2 lg:grid-cols-3'>
-						{detail.techStack.map((stack) => (
-							<div key={stack.category} className='space-y-2'>
-								<h3 className='font-medium text-gray-900 dark:text-gray-100'>
-									{stack.category}
-								</h3>
-								<ul className='space-y-1'>
-									{stack.items.map((item) => (
-										<li
-											key={item}
-											className='text-sm text-gray-600 dark:text-gray-400'
-										>
-											• {item}
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-					</div>
-				</section>
+				{detail.techStack.length > 0 ? (
+					<section className='space-y-6'>
+						<h2 className='text-2xl font-semibold'>技术栈</h2>
+						<div className='grid gap-4 md:grid-cols-2 lg:grid-cols-3'>
+							{detail.techStack.map((stack) => (
+								<div key={stack.category} className='space-y-2'>
+									<h3 className='font-medium text-gray-900 dark:text-gray-100'>
+										{stack.category}
+									</h3>
+									<ul className='space-y-1'>
+										{stack.items.map((item) => (
+											<li
+												key={item}
+												className='text-sm text-gray-600 dark:text-gray-400'
+											>
+												• {item}
+											</li>
+										))}
+									</ul>
+								</div>
+							))}
+						</div>
+					</section>
+				) : null}
 
 				{isDesktop ? <DesktopGettingStarted /> : null}
 

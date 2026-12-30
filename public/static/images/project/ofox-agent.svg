@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+	<title id="title">Ofox Agent overview</title>
+	<desc id="desc">Chat-native support, triage, and human-in-the-loop workflows. Trigger, investigate, and confirm.</desc>
+	<defs>
+		<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#fffaf3"/>
+			<stop offset="1" stop-color="#f5eadc"/>
+		</linearGradient>
+		<linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#f89043"/>
+			<stop offset="1" stop-color="#df6023"/>
+		</linearGradient>
+		<filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+			<feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#7a4321" flood-opacity="0.055"/>
+		</filter>
+		<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+			<path d="m2 1 4 4-4 4" fill="none" stroke="#cba88c" stroke-width="1.5"/>
+		</marker>
+	</defs>
+	<rect width="1200" height="720" rx="32" fill="url(#paper)"/>
+	<rect x="22" y="22" width="1156" height="676" rx="22" fill="none" stroke="#e8d7c7"/>
+	<g font-family="Arial, Helvetica, sans-serif">
+		<rect x="64" y="62" width="42" height="42" rx="12" fill="url(#orange)"/>
+		<path d="m75 75 10 6 10-6-3 17H78z" fill="#fffaf3"/>
+		<text x="122" y="90" fill="#96562f" font-size="17" font-weight="700" letter-spacing="3">OFOX / SUPPORT &amp; OPS AGENT</text>
+		<text x="64" y="180" fill="#34281f" font-size="64" font-weight="700" letter-spacing="-2">Ofox Agent</text>
+		<text x="66" y="219" fill="#8b7768" font-size="23">Chat-native support, triage, and human-in-the-loop workflows.</text>
+
+		<g filter="url(#shadow)">
+			<rect x="64" y="264" width="340" height="264" rx="22" fill="#fffdf9" stroke="#e9d8c7"/>
+			<rect x="430" y="264" width="340" height="264" rx="22" fill="#fffdf9" stroke="#e9d8c7"/>
+			<rect x="796" y="264" width="340" height="264" rx="22" fill="#fffdf9" stroke="#e9d8c7"/>
+		</g>
+
+		<g transform="translate(96 296)">
+			<rect width="72" height="72" rx="19" fill="#fff0df"/>
+			<path d="M21 22h30a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H33l-10 7v-7h-2a4 4 0 0 1-4-4V26a4 4 0 0 1 4-4Z" fill="none" stroke="#e67631" stroke-width="3" stroke-linejoin="round"/>
+			<path d="M27 32h18M27 40h11" stroke="#e67631" stroke-width="3" stroke-linecap="round"/>
+			<text y="120" fill="#34281f" font-size="32" font-weight="700">Triage</text>
+			<text y="156" fill="#8b7768" font-size="19">Auto-inspect issues,</text>
+			<text y="183" fill="#8b7768" font-size="19">gather evidence, and draft replies.</text>
+		</g>
+		<g transform="translate(462 296)">
+			<rect width="72" height="72" rx="19" fill="#fff0df"/>
+			<circle cx="33" cy="33" r="14" fill="none" stroke="#e67631" stroke-width="3"/>
+			<path d="m43 43 11 11" stroke="#e67631" stroke-width="3" stroke-linecap="round"/>
+			<path d="M27 33h12M33 27v12" stroke="#e67631" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+			<text y="120" fill="#34281f" font-size="32" font-weight="700">Query</text>
+			<text y="156" fill="#8b7768" font-size="19">Read-only lookup across</text>
+			<text y="183" fill="#8b7768" font-size="19">logs, accounts, and docs.</text>
+		</g>
+		<g transform="translate(828 296)">
+			<rect width="72" height="72" rx="19" fill="#fff0df"/>
+			<path d="M36 17 53 23v14c0 10.5-7.4 17.7-17 20.5-9.6-2.8-17-10-17-20.5V23l17-6Z" fill="none" stroke="#e67631" stroke-width="3" stroke-linejoin="round"/>
+			<path d="m28 36 5.5 5.5 11-11" fill="none" stroke="#e67631" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+			<text y="120" fill="#34281f" font-size="32" font-weight="700">Approve</text>
+			<text y="156" fill="#8b7768" font-size="19">Preview before sending,</text>
+			<text y="183" fill="#8b7768" font-size="19">creating tasks, or logging refunds.</text>
+		</g>
+
+		<g transform="translate(0 615)">
+			<path d="M382 0h98" stroke="#cba88c" stroke-width="2" marker-end="url(#arrow)"/>
+			<path d="M750 0h78" stroke="#cba88c" stroke-width="2" marker-end="url(#arrow)"/>
+			<g transform="translate(230)">
+				<circle cx="0" cy="0" r="18" fill="#e67631"/>
+				<path d="m-5-7 12 7-12 7V-7Z" fill="#fffdf9"/>
+				<text x="31" y="8" fill="#6b4f3b" font-size="25" font-weight="700">Trigger</text>
+			</g>
+			<g transform="translate(534)">
+				<circle cx="0" cy="0" r="18" fill="#e67631"/>
+				<circle cx="-1" cy="-1" r="6" fill="none" stroke="#fffdf9" stroke-width="2.5"/>
+				<path d="m4 4 4 4" stroke="#fffdf9" stroke-width="2.5" stroke-linecap="round"/>
+				<text x="31" y="8" fill="#6b4f3b" font-size="25" font-weight="700">Investigate</text>
+			</g>
+			<g transform="translate(866)">
+				<circle cx="0" cy="0" r="18" fill="#e67631"/>
+				<path d="m-6 0 4 4 8-8" fill="none" stroke="#fffdf9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+				<text x="31" y="8" fill="#6b4f3b" font-size="25" font-weight="700">Confirm</text>
+			</g>
+		</g>
+	</g>
+</svg>
