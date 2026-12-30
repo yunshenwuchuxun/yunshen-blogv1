@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { WorkContainer } from './work-container';
 import { WorkLeft } from './work-left';
 import { WorkRight } from './work-right';
@@ -63,12 +64,14 @@ interface WorkContentProps {
 
 export default function WorkContent({ work, progress = 0 }: WorkContentProps) {
 	const {
+		slug,
 		title,
 		description,
 		image,
 		previewImages,
 		previewLayout = 'stacked',
 	} = work;
+	const href = `/projects/${slug}`;
 	const previews = previewImages?.length ? previewImages.slice(0, 3) : [image];
 	const isStacked = previews.length > 1;
 	const positions =
@@ -79,30 +82,50 @@ export default function WorkContent({ work, progress = 0 }: WorkContentProps) {
 	return (
 		<WorkContainer>
 			<WorkLeft progress={progress}>
-				<div className='text-2xl font-medium md:text-3xl xl:text-4xl'>
-					{description}
-				</div>
-				<span className='text-4xl font-bold tracking-tight md:text-5xl xl:text-6xl'>
-					{title}
-				</span>
+				<Link
+					href={href}
+					className='group inline-flex flex-col items-start transition-opacity hover:opacity-90'
+				>
+					<div className='text-2xl font-medium md:text-3xl xl:text-4xl'>
+						{description}
+					</div>
+					<span className='text-4xl font-bold tracking-tight md:text-5xl xl:text-6xl'>
+						{title}
+					</span>
+					<span className='mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-white/70 transition-colors group-hover:text-white md:text-base'>
+						查看详情
+						<span
+							aria-hidden='true'
+							className='inline-block transition-transform duration-200 group-hover:translate-x-0.5'
+						>
+							&#8599;
+						</span>
+					</span>
+				</Link>
 			</WorkLeft>
 			<WorkRight progress={progress}>
-				{isStacked ? (
-					<div className='relative mx-auto mt-10 aspect-[11/9] w-full max-w-[42rem] sm:mt-12 lg:mt-0'>
-						{previews.map((preview, index) => (
-							<div
-								className={`absolute ${positions[index] ?? TRIPLE_PREVIEW_POSITIONS.stacked[TRIPLE_PREVIEW_POSITIONS.stacked.length - 1]}`}
-								key={preview.src}
-							>
-								<PreviewCard preview={preview} title={title} />
-							</div>
-						))}
-					</div>
-				) : (
-					<div className='mx-auto mt-10 w-full max-w-[42rem] drop-shadow-2xl sm:mt-12 lg:mt-0'>
-						<PreviewCard preview={previews[0]} title={title} />
-					</div>
-				)}
+				<Link
+					href={href}
+					aria-label={`查看 ${title} 项目详情`}
+					className='block transition-transform duration-300 hover:scale-[1.01]'
+				>
+					{isStacked ? (
+						<div className='relative mx-auto mt-10 aspect-[11/9] w-full max-w-[42rem] sm:mt-12 lg:mt-0'>
+							{previews.map((preview, index) => (
+								<div
+									className={`absolute ${positions[index] ?? TRIPLE_PREVIEW_POSITIONS.stacked[TRIPLE_PREVIEW_POSITIONS.stacked.length - 1]}`}
+									key={preview.src}
+								>
+									<PreviewCard preview={preview} title={title} />
+								</div>
+							))}
+						</div>
+					) : (
+						<div className='mx-auto mt-10 w-full max-w-[42rem] drop-shadow-2xl sm:mt-12 lg:mt-0'>
+							<PreviewCard preview={previews[0]} title={title} />
+						</div>
+					)}
+				</Link>
 			</WorkRight>
 		</WorkContainer>
 	);

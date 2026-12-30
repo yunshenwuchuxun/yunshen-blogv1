@@ -21,12 +21,15 @@ export const Tile = ({ page, children }: TileProps) => {
 		opacity = Math.max(0, (1.0 - progress) * 4);
 	}
 
+	const isInteractive = opacity > 0.1;
+
 	return (
 		<div
 			className='absolute top-0 w-full'
 			style={{
 				opacity,
-				pointerEvents: progress >= 0 || progress >= 1 ? 'none' : undefined,
+				pointerEvents: isInteractive ? 'auto' : 'none',
+				zIndex: isInteractive ? 10 : 0,
 			}}
 		>
 			{cloneElement(children, {
