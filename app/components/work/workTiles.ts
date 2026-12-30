@@ -5,15 +5,12 @@ export type WorkTileImage = {
 	alt?: string;
 };
 
-export type WorkTilePreviewLayout = 'stacked' | 'feature-bottom';
-
 export type WorkTile = {
 	slug: string;
 	title: string;
 	description: string;
 	image: WorkTileImage;
 	previewImages?: WorkTileImage[];
-	previewLayout?: WorkTilePreviewLayout;
 };
 
 export const workTiles: WorkTile[] = [
@@ -28,6 +25,12 @@ export const workTiles: WorkTile[] = [
 		},
 		previewImages: [
 			{
+				src: '/static/images/project/ofox-agent-home.webp',
+				width: 1313,
+				height: 640,
+				alt: 'Ofox Agent chat workspace',
+			},
+			{
 				src: '/static/images/project/ofox-agent-templates.webp',
 				width: 1313,
 				height: 640,
@@ -39,14 +42,7 @@ export const workTiles: WorkTile[] = [
 				height: 640,
 				alt: 'Ofox Agent live code template preview',
 			},
-			{
-				src: '/static/images/project/ofox-agent-home.webp',
-				width: 1313,
-				height: 640,
-				alt: 'Ofox Agent chat workspace',
-			},
 		],
-		previewLayout: 'stacked',
 	},
 	{
 		slug: 'ofox-design',
@@ -65,19 +61,18 @@ export const workTiles: WorkTile[] = [
 				alt: 'Ofox Design creation studio',
 			},
 			{
-				src: '/static/images/project/ofox-design-canvas-video.webp',
-				width: 1440,
-				height: 917,
-				alt: 'Ofox Design video derivation canvas',
-			},
-			{
 				src: '/static/images/project/ofox-design-canvas.webp',
 				width: 1440,
 				height: 917,
 				alt: 'Ofox Design infinite node canvas',
 			},
+			{
+				src: '/static/images/project/ofox-design-canvas-video.webp',
+				width: 1440,
+				height: 917,
+				alt: 'Ofox Design video derivation canvas',
+			},
 		],
-		previewLayout: 'feature-bottom',
 	},
 	{
 		slug: 'ofox-desktop',
@@ -90,6 +85,12 @@ export const workTiles: WorkTile[] = [
 		},
 		previewImages: [
 			{
+				src: '/static/images/project/ofox-desktop.webp',
+				width: 2880,
+				height: 1800,
+				alt: 'Ofox Desktop workspace overview',
+			},
+			{
 				src: '/static/images/project/ofox-desktop-sessions.webp',
 				width: 2880,
 				height: 1800,
@@ -101,14 +102,7 @@ export const workTiles: WorkTile[] = [
 				height: 1800,
 				alt: 'Ofox Desktop MCP and Skills library',
 			},
-			{
-				src: '/static/images/project/ofox-desktop.webp',
-				width: 2880,
-				height: 1800,
-				alt: 'Ofox Desktop workspace overview',
-			},
 		],
-		previewLayout: 'stacked',
 	},
 	{
 		slug: 'smart-drawio',
@@ -139,6 +133,5 @@ export const workTiles: WorkTile[] = [
 				alt: 'Smart Drawio style toolkit example',
 			},
 		],
-		previewLayout: 'feature-bottom',
 	},
 ];

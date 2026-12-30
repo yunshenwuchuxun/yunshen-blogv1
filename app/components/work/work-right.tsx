@@ -13,7 +13,7 @@ export function WorkRight({ children, progress }: WorkProps) {
 			className='flex h-screen flex-1 justify-center lg:items-center'
 			style={{ transform: `translateY(${translateY}px)` }}
 		>
-			<div className='w-full max-w-[42rem] px-6 pt-8 sm:px-10 sm:pt-10 md:px-0 lg:pt-0'>
+			<div className='w-full max-w-[46rem] px-5 pt-6 sm:px-8 lg:px-10 lg:pt-0'>
 				{children}
 			</div>
 		</div>
