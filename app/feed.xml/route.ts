@@ -41,9 +41,9 @@ ${categories}
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>Yun Shen</title>
+<title>Yun</title>
 <link>${escapeXml(`${siteUrl}/`)}</link>
-<description>Yun Shen 的技术博客与项目实践</description>
+<description>Yun 的技术博客与项目实践</description>
 <language>zh-cn</language>
 <atom:link href="${escapeXml(absoluteUrl('/feed.xml'))}" rel="self" type="application/rss+xml" />
 ${items.join('\n')}

@@ -13,8 +13,8 @@ import './tailwind.css';
 
 export const metadata: Metadata = {
 	title: {
-		template: '%s | Yun Shen',
-		default: 'Yun Shen',
+		template: '%s | Yun',
+		default: 'Yun',
 	},
 	description: '记录思考、感悟与成长',
 	metadataBase: new URL(siteUrl),

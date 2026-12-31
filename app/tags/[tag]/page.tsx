@@ -34,7 +34,7 @@ export async function generateMetadata(props: {
 	return createPageMetadata({
 		path: `/tags/${encodeURIComponent(tag)}`,
 		title: `${tag} - Tags`,
-		description: `带有 ${tag} 标签的文章 - Yun Shen`,
+		description: `带有 ${tag} 标签的文章 - Yun`,
 	});
 }
 

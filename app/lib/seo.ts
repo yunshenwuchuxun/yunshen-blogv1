@@ -26,7 +26,7 @@ export function createPageMetadata({
 			title,
 			description,
 			url: canonical,
-			siteName: 'Yun Shen',
+			siteName: 'Yun',
 			type: 'website',
 			locale: 'zh_CN',
 			images: [{ url: image, width: 1200, height: 630, alt: title }],

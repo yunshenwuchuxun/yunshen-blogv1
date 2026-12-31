@@ -85,7 +85,7 @@ export const projects: Project[] = [
 		summary: '智能动力学系统分析平台，可视化相图、混沌吸引子与分岔图',
 	},
 	{
-		title: 'Yun Shen Blog',
+		title: 'Yun Blog',
 		src: 'yunshen-blog.png',
 		color: '#f3e8ff',
 		slug: 'yunshen-blog',
@@ -1164,17 +1164,17 @@ export const projectDetails: Record<string, ProjectDetail> = {
 	},
 	'yunshen-blog': {
 		slug: 'yunshen-blog',
-		title: 'Yun Shen Blog',
+		title: 'Yun Blog',
 		subtitle: '基于 Next.js 16 与 React 19 构建的现代个人博客平台',
-		description: `Yun Shen Blog 是一款精心打造的个人博客平台，采用 Next.js 16 App Router 与 React 19 构建，结合 Tailwind CSS v4 实现响应式设计。博客以 MDX 作为内容格式，支持丰富的代码高亮与自定义组件渲染。
+		description: `Yun Blog 是一款精心打造的个人博客平台，采用 Next.js 16 App Router 与 React 19 构建，结合 Tailwind CSS v4 实现响应式设计。博客以 MDX 作为内容格式，支持丰富的代码高亮与自定义组件渲染。
 
 	平台集成了 Lenis 平滑滚动、GSAP 与 Motion 动画库，配合 View Transition API 实现的主题切换，带来流畅的浏览体验。部署于 Vercel，内置 Analytics 与 Speed Insights，兼顾性能与用户体验。`,
 		overviewSections: [
 			{
 				title: '博客首页与设计风格预览',
-				body: `Yun Shen Blog 以现代个人博客为目标，整体围绕简洁排版、流畅动效与稳定内容呈现展开。封面图展示的是项目首页的整体视觉风格，也对应这个博客最核心的产品形态：把内容、导航、动画和主题体验整合到一个统一界面里。`,
+				body: `Yun Blog 以现代个人博客为目标，整体围绕简洁排版、流畅动效与稳定内容呈现展开。封面图展示的是项目首页的整体视觉风格，也对应这个博客最核心的产品形态：把内容、导航、动画和主题体验整合到一个统一界面里。`,
 				image: '/static/images/project/yunshen-blog.png',
-				imageAlt: 'Yun Shen Blog 封面图',
+				imageAlt: 'Yun Blog 封面图',
 			},
 		],
 		features: [

@@ -8,7 +8,7 @@ import { getPosts, getSeriesSummaries, toPostSummary } from './utils';
 export const metadata = createPageMetadata({
 	path: '/blog',
 	title: 'Blog',
-	description: 'My Blog - Yun Shen',
+	description: 'My Blog - Yun',
 });
 
 export default function ThoughtsPage() {

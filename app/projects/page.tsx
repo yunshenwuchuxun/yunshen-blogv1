@@ -6,7 +6,7 @@ import { createPageMetadata } from '../lib/seo';
 export const metadata = createPageMetadata({
 	path: '/projects',
 	title: 'Projects',
-	description: '我的项目作品集 - Yun Shen',
+	description: '我的项目作品集 - Yun',
 });
 
 export default function Page() {

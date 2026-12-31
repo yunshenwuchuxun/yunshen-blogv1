@@ -8,10 +8,10 @@ import { createPageMetadata } from './lib/seo';
 export const metadata = {
 	...createPageMetadata({
 		path: '/',
-		title: 'Yun Shen',
+		title: 'Yun',
 		description: '记录思考、感悟与成长',
 	}),
-	title: { absolute: 'Yun Shen' },
+	title: { absolute: 'Yun' },
 };
 
 export default function Home() {

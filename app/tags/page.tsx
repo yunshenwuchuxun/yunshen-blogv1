@@ -9,7 +9,7 @@ import { createPageMetadata } from '../lib/seo';
 export const metadata = createPageMetadata({
 	path: '/tags',
 	title: 'Tags',
-	description: '按主题标签浏览文章 - Yun Shen',
+	description: '按主题标签浏览文章 - Yun',
 });
 
 export default function TagsPage() {

@@ -50,7 +50,7 @@ export async function generateMetadata(props: {
 			type: 'article',
 			url: url,
 			publishedTime: metadata.publishedAt,
-			authors: ['Yun Shen'],
+			authors: ['Yun'],
 			images: [
 				{
 					url: ogImage,

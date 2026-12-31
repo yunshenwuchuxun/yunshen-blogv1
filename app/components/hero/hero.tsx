@@ -20,7 +20,7 @@ export default function Hero() {
 					<div className='md:absolute md:top-[20%] max-w-4xl flex-col space-y-8 md:space-y-10 justify-center px-8 md:px-24 lg:ml-14 flex-1 flex md:flex-none pt-28 md:pt-0 pb-8 md:pb-0'>
 						<header className='space-y-3'>
 							<h1 className='text-3xl font-bold md:text-5xl tracking-tight'>
-								我是 Yun Shen
+								我是 Yun
 							</h1>
 							<p className='text-lg md:text-xl text-neutral-600 dark:text-neutral-400'>
 								UESTC 研究生，平时写代码、做 AI 应用和开源工具。

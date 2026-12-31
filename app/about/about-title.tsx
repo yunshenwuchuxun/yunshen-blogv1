@@ -14,7 +14,7 @@ export default function AboutTitle() {
 				<div className='w-32 h-32 rounded-full overflow-hidden ring-2 ring-neutral-200 dark:ring-neutral-700'>
 					<Image
 						src='/static/images/avatar.webp'
-						alt='Yun Shen'
+						alt='Yun'
 						width={128}
 						height={128}
 						className='w-full h-full object-cover'
@@ -28,7 +28,7 @@ export default function AboutTitle() {
 			<section className='text-center mb-8'>
 				<h1 className='text-2xl font-bold mb-4'>Hi, there 👋</h1>
 				<p className='text-neutral-700 dark:text-neutral-300 leading-relaxed'>
-					我是 <span className='whitespace-nowrap'>Yun Shen</span>
+					我是 <span className='whitespace-nowrap'>Yun</span>
 					，一名就读于电子科技大学的人工智能硕士研究生。这个博客诞生于我的学生时代，是我与时间对话的一种方式。在这里，我记录自己的思考、感悟与成长。
 				</p>
 			</section>
