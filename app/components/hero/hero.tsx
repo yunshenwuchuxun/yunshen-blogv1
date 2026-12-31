@@ -23,33 +23,29 @@ export default function Hero() {
 								我是 Yun Shen
 							</h1>
 							<p className='text-lg md:text-xl text-neutral-600 dark:text-neutral-400'>
-								一名就读于 UESTC 的研究生，正在探索学术与生活交织的无限可能。
+								UESTC 研究生，平时写代码、做 AI 应用和开源工具。
 							</p>
 						</header>
 						<section className='relative z-10 space-y-6'>
 							<div>
 								<h2 className='text-sm font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-500 mb-3'>
-									关于这里
+									这里有什么
 								</h2>
 								<p className='text-base leading-relaxed text-justify text-neutral-700 dark:text-neutral-300'>
-									博客诞生于我的学生时代，是我与时间对话的一种方式。这里，我记录自己的思考、感悟与成长。每篇文章都凝聚了我对生活的观察与体验——它们或许稚嫩，却真诚；或许零散，却饱含热忱。
+									放着 100
+									多篇论文笔记和工程复盘，也整理了我做过和正在维护的项目——从
+									Agent 工作台、多模态画布到桌面端与开源工具。
 								</p>
 							</div>
 							<div>
 								<h2 className='text-sm font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-500 mb-3'>
-									写给你
+									近况
 								</h2>
 								<p className='text-base leading-relaxed text-justify text-neutral-700 dark:text-neutral-300'>
-									如果你恰好路过，并愿意在这里停留片刻，我由衷地感到高兴。希望这些文字能为你带来一丝温度，或一点共鸣。
+									关注大模型训练、Agentic RL 和 AI
+									工程化落地，有想聊的或发现文章有误，欢迎邮件联系。
 								</p>
 							</div>
-							<p className='text-base italic text-neutral-600 dark:text-neutral-400 pt-2'>
-								欢迎来到我的
-								<span className='border-b border-neutral-400 dark:border-neutral-500'>
-									小小世界
-								</span>
-								。
-							</p>
 						</section>
 					</div>
 					<div className='md:absolute md:bottom-20 left-0 right-0 z-10 pb-10 md:pb-0'>
